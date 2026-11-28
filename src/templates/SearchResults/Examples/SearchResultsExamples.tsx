@@ -6,17 +6,20 @@ import { SearchCombobox } from '../../../components/FormControls/SearchCombobox/
 import { Pagination } from '../../../components/Navigations/Pagination/Pagination';
 import { Breadcrumbs } from '../../../components/Navigations/Breadcrumbs/Breadcrumbs';
 import Status from '../../../components/ContentFeedback/Status/Status';
+import { LoadingSpinner } from '../../../components/ContentFeedback/LoadingSpinner';
 
 import { searchResources } from '../../../data/searchResults';
 
 const RESULTS_PER_PAGE = 5;
+const DEBOUNCE_DELAY = 300;
+const LOADING_DELAY = 800;
 
 export function SearchResultsExamples() {
   const idPrefix = useId().replace(/:/g, '');
 
   const [searchTerm, setSearchTerm] = useState('');
   const [currentPage, setCurrentPage] = useState(1);
-
+  const [isLoading, setIsLoading] = useState(false);
   const [announcement, setAnnouncement] = useState('');
 
   const resultsHeadingRef = useRef<HTMLHeadingElement>(null);
@@ -62,8 +65,9 @@ export function SearchResultsExamples() {
 
   const currentResults = filteredResources.slice(startIndex, endIndex);
 
+  // Focus the results heading after loading completes.
   useEffect(() => {
-    if (shouldFocusResultsRef.current) {
+    if (!isLoading && shouldFocusResultsRef.current) {
       resultsHeadingRef.current?.focus({ preventScroll: true });
 
       resultsHeadingRef.current?.scrollIntoView({
@@ -73,10 +77,24 @@ export function SearchResultsExamples() {
 
       shouldFocusResultsRef.current = false;
     }
-  }, [currentPage]);
+  }, [isLoading, currentPage]);
 
+  // Debounce search input before displaying the loading spinner.
   useEffect(() => {
-    const timeoutId = window.setTimeout(() => {
+    const debounceTimeoutId = window.setTimeout(() => {
+      setIsLoading(true);
+    }, DEBOUNCE_DELAY);
+
+    return () => window.clearTimeout(debounceTimeoutId);
+  }, [searchTerm, currentPage]);
+
+  // Simulate the time required to retrieve search results.
+  useEffect(() => {
+    if (!isLoading) {
+      return;
+    }
+
+    const loadingTimeoutId = window.setTimeout(() => {
       const message =
         totalResults === 0
           ? 'No matching resources found.'
@@ -87,24 +105,38 @@ export function SearchResultsExamples() {
               : `Showing results ${startIndex + 1} to ${endIndex} of ${totalResults}.`;
 
       setAnnouncement(message);
-    }, 500);
+      setIsLoading(false);
+    }, LOADING_DELAY);
 
-    return () => window.clearTimeout(timeoutId);
-  }, [searchTerm, totalResults, startIndex, endIndex, totalPages]);
+    return () => window.clearTimeout(loadingTimeoutId);
+  }, [
+    isLoading,
+    searchTerm,
+    currentPage,
+    totalResults,
+    totalPages,
+    startIndex,
+    endIndex,
+  ]);
 
   const handleSearchChange = (value: string) => {
     setSearchTerm(value);
     setCurrentPage(1);
+    setAnnouncement('');
   };
 
   const handlePageChange = (page: number) => {
     shouldFocusResultsRef.current = true;
     setCurrentPage(page);
+    setAnnouncement('Loading search results.');
+    setIsLoading(true);
   };
 
   const handleClearSearch = () => {
     setSearchTerm('');
     setCurrentPage(1);
+    setAnnouncement('Loading search results.');
+    setIsLoading(true);
   };
 
   return (
@@ -151,7 +183,9 @@ export function SearchResultsExamples() {
         />
       </div>
 
-      <div className={styles.resultsSection}>
+      <Status visuallyHidden>{announcement}</Status>
+
+      <div className={styles.resultsSection} aria-busy={isLoading}>
         <div className={styles.resultsHeader}>
           <h3
             id={`${idPrefix}-results-heading`}
@@ -162,13 +196,22 @@ export function SearchResultsExamples() {
           </h3>
 
           <span className={styles.resultCount}>
-            {totalResults} {totalResults === 1 ? 'result' : 'results'}
+            {isLoading
+              ? 'Loading...'
+              : `${totalResults} ${totalResults === 1 ? 'result' : 'results'}`}
           </span>
         </div>
 
-        <Status visuallyHidden>{announcement}</Status>
-
-        {totalResults > 0 ? (
+        {isLoading ? (
+          <div className={styles.loadingState}>
+            <LoadingSpinner
+              variant="spinner"
+              size="medium"
+              label="Loading search results"
+              showLabel
+            />
+          </div>
+        ) : totalResults > 0 ? (
           <>
             <ul className={styles.resultsList}>
               {currentResults.map((resource) => (

@@ -6,8 +6,9 @@ export function SearchResultsPage() {
     <PageLayout title="Search and Results Page">
       <p>
         An example search and results page that combines accessible search,
-        pagination, breadcrumbs, and status components to help users find
-        relevant information and navigate through search results.
+        pagination, breadcrumbs, status announcements, and loading feedback to
+        help users find relevant information and navigate through search
+        results.
       </p>
 
       <p>
@@ -18,7 +19,9 @@ export function SearchResultsPage() {
       <div className="stack">
         <h3>Components</h3>
 
-        <p>Search Combobox, Pagination, Breadcrumbs and Status.</p>
+        <p>
+          Search Combobox, Pagination, Breadcrumbs, Status, and Loading Spinner.
+        </p>
 
         <h3>Data sources</h3>
 
@@ -38,12 +41,21 @@ export function SearchResultsPage() {
             Matching search terms against resource titles, descriptions,
             categories, and keywords.
           </li>
+          <li>Debouncing search input before displaying loading feedback.</li>
+          <li>Simulating asynchronous searches with a loading spinner.</li>
+          <li>
+            Indicating when search results are being updated using the
+            <code> aria-busy </code> attribute.
+          </li>
           <li>
             Displaying search results across multiple pages using pagination.
           </li>
           <li>Resetting pagination when the search criteria change.</li>
           <li>Providing clear navigation through breadcrumbs.</li>
-          <li>Communicating search result counts and completion status.</li>
+          <li>
+            Communicating loading states, search result counts, and completion
+            status through accessible status announcements.
+          </li>
           <li>
             Displaying a helpful message when no matching resources are found.
           </li>
@@ -54,7 +66,10 @@ export function SearchResultsPage() {
           <li>
             Supporting keyboard navigation throughout the search experience.
           </li>
-          <li>Managing focus when users navigate between result pages.</li>
+          <li>
+            Managing focus when users navigate between result pages after
+            loading completes.
+          </li>
         </ul>
       </div>
 
