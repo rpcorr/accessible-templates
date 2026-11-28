@@ -202,6 +202,8 @@ to create accessible interface patterns.
 | ---------------------------------------------------------------------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | [Registration Form](docs/templates/FormTemplates/registration-form.md) | Complete | Configuration-driven fields and field groups, multiple field types, configurable validation and character limits, password requirements, accessible error summary, focus management, keyboard accessibility, and screen reader feedback |
 
+| [Search Results](docs/templates/SearchResults/search-results.md) | Complete | Accessible search and filtering, debounced input, simulated asynchronous loading, loading spinner, pagination, breadcrumbs, live status announcements, `aria-busy` state, empty state messaging, keyboard accessibility, and focus management |
+
 Each component aims to include:
 
 - Accessibility-focused implementation
