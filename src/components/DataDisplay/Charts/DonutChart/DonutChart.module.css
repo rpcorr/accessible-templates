@@ -180,3 +180,24 @@
     border-color: CanvasText;
   }
 }
+
+@media (max-width: 320px) {
+  .legend {
+    grid-template-columns: 1fr;
+  }
+
+  .legendItem {
+    grid-template-columns: 1rem minmax(0, 1fr) auto;
+    gap: 0.625rem;
+  }
+
+  .legendLabel {
+    white-space: nowrap;
+    overflow-wrap: normal;
+  }
+
+  .legendValue {
+    grid-column: auto;
+    text-align: right;
+  }
+}

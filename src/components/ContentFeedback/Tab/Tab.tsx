@@ -21,7 +21,12 @@ export function Tabs({
   orientation = 'horizontal',
   onTabChange,
 }: TabsProps) {
-  const [activeTab, setActiveTab] = useState(0);
+  const [activeTab, setActiveTab] = useState(() =>
+    Math.max(
+      0,
+      tabs.findIndex((tab) => !tab.disabled),
+    ),
+  );
   const [showRightFade, setShowRightFade] = useState(false);
 
   const tabsId = useId();
@@ -33,6 +38,10 @@ export function Tabs({
   const enabledTabIndexes = tabs
     .map((tab, index) => (tab.disabled ? -1 : index))
     .filter((index) => index !== -1);
+
+  const currentActiveTab = enabledTabIndexes.includes(activeTab)
+    ? activeTab
+    : (enabledTabIndexes[0] ?? -1);
 
   useEffect(() => {
     const tabList = tabListRef.current;
@@ -148,9 +157,13 @@ export function Tabs({
         { once: true },
       );
 
+      const prefersReducedMotion = window.matchMedia(
+        '(prefers-reduced-motion: reduce)',
+      ).matches;
+
       tabList.scrollBy({
         left: scrollAmount,
-        behavior: 'smooth',
+        behavior: prefersReducedMotion ? 'instant' : 'smooth',
       });
     } else {
       // Also check when no scrolling is necessary.
@@ -299,9 +312,9 @@ export function Tabs({
                 id={tabId}
                 type="button"
                 role="tab"
-                aria-selected={activeTab === index}
+                aria-selected={currentActiveTab === index}
                 aria-controls={panelId}
-                tabIndex={activeTab === index ? 0 : -1}
+                tabIndex={currentActiveTab === index ? 0 : -1}
                 disabled={tab.disabled}
                 className={styles.tab}
                 onClick={() => {
@@ -330,7 +343,7 @@ export function Tabs({
             role="tabpanel"
             aria-labelledby={tabId}
             tabIndex={0}
-            hidden={activeTab !== index}
+            hidden={currentActiveTab !== index}
             className={styles.tabPanel}
           >
             {tab.content}

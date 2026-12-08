@@ -2,28 +2,6 @@
 
 ## Accessible Templates – Planned Templates
 
-### 2. Search and Results Page
-
-**Components:** Search Combobox, Pagination, Breadcrumbs and Status.
-
-**Demonstrates:**
-- Searching and filtering content using an interactive search field.
-- Displaying search results across multiple pages.
-- Providing clear navigation through breadcrumbs.
-- Communicating result status, such as loading, no results or completed searches.
-- Maintaining keyboard accessibility throughout the search experience.
-
-### 3. Financial Dashboard
-
-**Components:** Data Table, Tabs, Progress Indicator and Toast.
-
-**Demonstrates:**
-- Presenting financial information in an organized data table.
-- Grouping dashboard information into separate tabbed sections.
-- Displaying financial goals, budgets or savings progress.
-- Providing temporary feedback for completed actions.
-- Making financial information easier to scan and understand.
-
 ### 4. Booking Form
 
 **Components:** Date Picker, Date Range Picker, Time Picker and Multi-Step Form.
@@ -128,3 +106,6 @@ Pattern	Implementation	Status
 Fieldset / Form Group	Group related form controls using semantic <fieldset> and <legend> elements, with appropriate accessible labelling. Demonstrate in Registration and Job Application Forms.	Planned
 Validation / Error Summary	Provide form-level validation, an accessible error summary, links to invalid fields, and associated inline error messages. Demonstrate in Registration and Job Application Forms.	Planned
 Confirm Password	Compare password and confirmation fields, provide accessible mismatch feedback, and prevent submission until both values match. Demonstrate in Registration Form using two Password Input components.	Planned
+
+
+You have 384 characters remaining

@@ -1,0 +1,134 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  width: 100%;
+}
+
+.overview {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.summaryGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.summaryCard,
+.chartCard,
+.goalCard {
+  padding: var(--space-4);
+  border: 1px solid var(--color-border, #d1d5db);
+  border-radius: var(--radius-md, 0.5rem);
+  background: var(--color-surface, #ffffff);
+}
+
+.summaryCard h4,
+.chartCard h4,
+.goalCard h4 {
+  margin-top: 0;
+}
+
+.summaryValue {
+  margin: var(--space-2) 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.chartsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.chartCard {
+  min-width: 0;
+}
+
+.chartCard:last-child {
+  grid-column: 1 / -1;
+}
+
+.goalCard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.goalCard p {
+  margin: 0;
+}
+
+.budgetGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.budgetCard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+  padding: var(--space-4);
+  border: 1px solid var(--color-border, #d1d5db);
+  border-radius: var(--radius-md, 0.5rem);
+  background: var(--color-surface, #ffffff);
+}
+
+.budgetCard h4 {
+  margin: 0;
+}
+
+.budgetDetails {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.budgetDetails p {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.budgetPercentage {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+}
+
+/* .savingsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+} */
+
+@media (max-width: 1024px) {
+  .chartsGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .chartCard:last-child {
+    grid-column: auto;
+  }
+}
+
+@media (max-width: 640px) {
+  .summaryGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .budgetGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .savingsGrid {
+    grid-template-columns: 1fr;
+  }
+}

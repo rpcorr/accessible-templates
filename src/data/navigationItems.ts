@@ -317,6 +317,11 @@ export const navigationItems: NavigationItem[] = [
         href: '/templates/registration-form',
       },
       {
+        id: 'financial-dashboard',
+        label: 'Financial Dashboard',
+        href: '/templates/financial-dashboard',
+      },
+      {
         id: 'search-results',
         label: 'Search Results Form',
         href: '/templates/search-results-form',

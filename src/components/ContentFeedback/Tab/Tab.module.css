@@ -55,6 +55,13 @@
   opacity: 0.6;
 }
 
+.tab:focus-visible {
+  outline: 3px solid var(--color-focus, #f59e0b);
+  outline-offset: 3px;
+  position: relative;
+  z-index: 1;
+}
+
 .tabPanel {
   margin-top: var(--space-0);
   padding: var(--space-4);

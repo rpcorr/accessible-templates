@@ -1,4 +1,5 @@
 import styles from './BarChart.module.css';
+import { useId } from 'react';
 import type { CSSProperties } from 'react';
 
 export interface BarChartData {
@@ -66,44 +67,6 @@ export interface BarChartProps {
   className?: string;
 }
 
-export interface BarChartProps {
-  /**
-   * Accessible title for the chart.
-   */
-  title: string;
-
-  /**
-   * Data values displayed in the chart.
-   */
-  data: BarChartData[];
-
-  /**
-   * Optional description providing additional context.
-   */
-  description?: string;
-
-  /**
-   * Optional label for the values.
-   */
-  valueLabel?: string;
-
-  /**
-   * Whether to display grid lines and a numerical axis.
-   * Defaults to false.
-   */
-  showGridLines?: boolean;
-
-  /**
-   * Bar orientation. Defaults to vertical.
-   */
-  orientation?: 'vertical' | 'horizontal';
-
-  /**
-   * Optional class name for custom styling.
-   */
-  className?: string;
-}
-
 const getNiceInterval = (maxValue: number): number => {
   const roughInterval = maxValue / 4;
   const magnitude = 10 ** Math.floor(Math.log10(roughInterval || 1));
@@ -126,12 +89,25 @@ export const BarChart = ({
   orientation = 'vertical',
   className,
 }: BarChartProps) => {
-  const titleId = `${title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-title`;
-  const descriptionId = `${titleId}-description`;
+  const chartId = useId();
+  const titleId = `${chartId}-title`;
+  const descriptionId = `${chartId}-description`;
   const tableCaption = `${title} data`;
+  const chartDatasets = datasets ?? [];
+  const hasDatasets = chartDatasets.length > 0;
 
-  const allValues = datasets
-    ? datasets.flatMap((dataset) => dataset.values)
+  if (hasDatasets) {
+    chartDatasets.forEach((dataset) => {
+      if (dataset.values.length !== data.length) {
+        console.warn(
+          `BarChart "${title}": Dataset "${dataset.label}" has ${dataset.values.length} values, but ${data.length} categories were provided.`,
+        );
+      }
+    });
+  }
+
+  const allValues = hasDatasets
+    ? chartDatasets.flatMap((dataset) => dataset.values)
     : data.map((item) => item.value);
 
   const maxValue = Math.max(...allValues, 0);
@@ -164,9 +140,9 @@ export const BarChart = ({
         )}
       </figcaption>
 
-      {datasets && datasets.length > 0 && (
-        <ul className={styles.legend} aria-label="Chart data series">
-          {datasets.map((dataset, index) => (
+      {hasDatasets && (
+        <ul className={styles.legend} aria-hidden="true">
+          {chartDatasets.map((dataset, index) => (
             <li key={`${dataset.label}-${index}`} className={styles.legendItem}>
               <span className={styles.legendSwatch} aria-hidden="true" />
               <span>{dataset.label}</span>
@@ -175,7 +151,7 @@ export const BarChart = ({
         </ul>
       )}
 
-      <div className={styles.chart}>
+      <div className={styles.chart} aria-hidden="true">
         {showGridLines && (
           <div className={styles.axis} aria-hidden="true">
             {ticks.map((tick) => (
@@ -196,7 +172,7 @@ export const BarChart = ({
           )}
 
           <div className={styles.bars}>
-            {datasets
+            {hasDatasets
               ? data.map((item, index) => {
                   const scaleMax = showGridLines ? axisMax : maxValue;
 
@@ -210,7 +186,7 @@ export const BarChart = ({
                       )}
 
                       <div className={styles.barContainer}>
-                        {datasets.map((dataset, datasetIndex) => {
+                        {chartDatasets.map((dataset, datasetIndex) => {
                           const value = dataset.values[index] ?? 0;
                           const percentage =
                             scaleMax > 0 ? (value / scaleMax) * 100 : 0;
@@ -312,8 +288,8 @@ export const BarChart = ({
         <thead>
           <tr>
             <th scope="col">Category</th>
-            {datasets && datasets.length > 0 ? (
-              datasets.map((dataset, index) => (
+            {hasDatasets ? (
+              chartDatasets.map((dataset, index) => (
                 <th key={`${dataset.label}-${index}`} scope="col">
                   {dataset.label}
                 </th>
@@ -327,8 +303,8 @@ export const BarChart = ({
           {data.map((item, index) => (
             <tr key={`${item.label}-${index}`}>
               <th scope="row">{item.label}</th>
-              {datasets && datasets.length > 0 ? (
-                datasets.map((dataset, datasetIndex) => (
+              {hasDatasets ? (
+                chartDatasets.map((dataset, datasetIndex) => (
                   <td key={`${dataset.label}-${datasetIndex}`}>
                     {dataset.values[index] ?? 0}
                   </td>

@@ -198,8 +198,10 @@ The following components have been implemented with accessibility as a first-cla
 The following templates demonstrate how reusable components can be combined
 to create accessible interface patterns.
 
-| Template                                                               | Status   | Accessibility Features                                                                                                                                                                                                                  |
-| ---------------------------------------------------------------------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Template                                                                        | Status   | Accessibility Features                                                                                                                                                                                     |
+| ------------------------------------------------------------------------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Financial Dashboard](docs/templates/FinancialDashboard/financial-dashboard.md) | Complete | Accessible data table with sortable transactions, keyboard-accessible tabs, progress indicators, bar, donut and line charts with accessible data alternatives, responsive layouts, and toast notifications |
+
 | [Registration Form](docs/templates/FormTemplates/registration-form.md) | Complete | Configuration-driven fields and field groups, multiple field types, configurable validation and character limits, password requirements, accessible error summary, focus management, keyboard accessibility, and screen reader feedback |
 
 | [Search Results](docs/templates/SearchResults/search-results.md) | Complete | Accessible search and filtering, debounced input, simulated asynchronous loading, loading spinner, pagination, breadcrumbs, live status announcements, `aria-busy` state, empty state messaging, keyboard accessibility, and focus management |

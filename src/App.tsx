@@ -311,6 +311,12 @@ const SearchResultsPage = lazy(() =>
   })),
 );
 
+const FinancialDashboardPage = lazy(() =>
+  import('./templates/FinancialDashboard/FinancialDashboard').then((m) => ({
+    default: m.FinancialDashboardPage,
+  })),
+);
+
 function App() {
   const { pathname } = useLocation();
 
@@ -489,6 +495,11 @@ function App() {
             <Route
               path="/templates/search-results-form"
               element={<SearchResultsPage />}
+            />
+
+            <Route
+              path="/templates/financial-dashboard"
+              element={<FinancialDashboardPage />}
             />
 
             <Route path="*" element={<NotFoundPage />} />
