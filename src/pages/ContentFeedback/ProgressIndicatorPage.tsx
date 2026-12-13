@@ -9,8 +9,9 @@ export function ProgressIndicatorPage() {
         ongoing operations, with support for determinate and indeterminate
         progress, accessible labels, optional visible progress values, multiple
         visual presentations including linear, circular, icon, and
-        fill-container progress, customizable colour variants, and an optional
-        wavy leading edge for linear and fill progress.
+        fill-container progress, customizable colour variants, an optional wavy
+        leading edge for linear and fill progress, and optional animation when
+        the indicator enters the viewport.
       </p>
 
       <p>
@@ -97,6 +98,28 @@ export function ProgressIndicatorPage() {
           Use indeterminate progress when the operation is ongoing but its
           completion percentage cannot be determined. Omitting the
           <code>value</code> prop creates an indeterminate progress indicator.
+        </p>
+
+        <h3>Animate on View</h3>
+
+        <p>
+          The optional <code>animateOnView</code> prop animates a determinate
+          progress indicator when it enters the viewport. The visual progress
+          starts at zero and transitions to its actual value when the indicator
+          becomes visible.
+        </p>
+
+        <p>
+          The animation is triggered once when the indicator enters the
+          viewport. By default, <code>animateOnView</code> is <code>false</code>
+          , so existing progress indicators display their values without this
+          entrance animation.
+        </p>
+
+        <p>
+          Animation respects the user's <code>prefers-reduced-motion</code>
+          setting. When reduced motion is enabled, the indicator displays its
+          final progress value without the entrance animation.
         </p>
 
         <h3>Keyboard Support</h3>

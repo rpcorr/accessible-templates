@@ -239,6 +239,7 @@ export function FinancialDashboardExamples() {
           variant="linear"
           colour="success"
           showValue
+          animateOnView
         />
       </section>
     </section>
@@ -321,6 +322,7 @@ export function FinancialDashboardExamples() {
                 max={budget.limit}
                 variant="linear"
                 showValue
+                animateOnView
               />
 
               <p className={styles.budgetPercentage}>
@@ -370,6 +372,7 @@ export function FinancialDashboardExamples() {
                 variant="linear"
                 colour="success"
                 showValue
+                animateOnView
               />
 
               <p>

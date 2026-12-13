@@ -210,6 +210,48 @@ export const ProgressIndicatorExamples = () => {
                     </button>
                   </div>
                 </div>
+
+                <h4>Animate on View</h4>
+
+                <p>
+                  Scroll down to see each progress indicator animate when it
+                  enters the viewport.
+                </p>
+
+                <div className="stack">
+                  <ProgressIndicator
+                    value={35}
+                    label="Linear progress"
+                    showValue
+                    animateOnView
+                  />
+
+                  <ProgressIndicator
+                    value={65}
+                    label="Circular progress"
+                    showValue
+                    variant="circular"
+                    animateOnView
+                  />
+
+                  <ProgressIndicator
+                    value={80}
+                    label="Icon progress"
+                    showValue
+                    variant="icon"
+                    icon="✈️"
+                    animateOnView
+                  />
+
+                  <ProgressIndicator
+                    value={55}
+                    label="Fill progress"
+                    showValue
+                    variant="fill"
+                    colour="info"
+                    animateOnView
+                  />
+                </div>
               </>
             ),
           },

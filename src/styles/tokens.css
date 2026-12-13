@@ -75,4 +75,9 @@
   --text-md: 1rem;
   --text-lg: 1.25rem;
   --text-xl: 1.5rem;
+
+  /* ======================
+     MOTION
+  ====================== */
+  --motion-duration-normal: 0.7s;
 }

@@ -1,4 +1,6 @@
+import { useEffect, useRef, useState } from 'react';
 import type { CSSProperties, ReactNode } from 'react';
+
 import styles from './ProgressIndicator.module.css';
 
 export type ProgressIndicatorVariant = 'linear' | 'circular' | 'icon' | 'fill';
@@ -22,6 +24,7 @@ interface ProgressIndicatorProps {
   wavy?: boolean;
   icon?: ReactNode;
   size?: ProgressIndicatorSize;
+  animateOnView?: boolean;
 }
 
 const ProgressIndicator = ({
@@ -34,15 +37,65 @@ const ProgressIndicator = ({
   wavy = false,
   icon,
   size = 'default',
+  animateOnView = false,
 }: ProgressIndicatorProps) => {
+  const progressRef = useRef<HTMLDivElement>(null);
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(
+    () =>
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+  );
+  const [hasEnteredView, setHasEnteredView] = useState(false);
+
+  const isVisible = !animateOnView || prefersReducedMotion || hasEnteredView;
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    const handleChange = (event: MediaQueryListEvent) => {
+      setPrefersReducedMotion(event.matches);
+    };
+
+    mediaQuery.addEventListener('change', handleChange);
+
+    return () => {
+      mediaQuery.removeEventListener('change', handleChange);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!animateOnView || prefersReducedMotion || hasEnteredView) {
+      return;
+    }
+
+    const element = progressRef.current;
+
+    if (!element) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setHasEnteredView(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.2 },
+    );
+
+    observer.observe(element);
+
+    return () => observer.disconnect();
+  }, [animateOnView, prefersReducedMotion, hasEnteredView]);
+
   const isDeterminate = value !== undefined;
   const percentage = isDeterminate
     ? Math.min(Math.max((value / max) * 100, 0), 100)
     : undefined;
+  const animatedPercentage = animateOnView && !isVisible ? 0 : percentage;
   const accessibleLabel = label || 'Progress';
   if (variant === 'icon') {
     return (
-      <div className={styles.iconContainer}>
+      <div ref={progressRef} className={styles.iconContainer}>
         {label && <span className={styles.iconLabel}>{label}</span>}
         <div
           className={styles.iconProgress}
@@ -62,7 +115,9 @@ const ProgressIndicator = ({
               className={`${styles.iconBar} ${styles[colour]}`}
               style={
                 isDeterminate
-                  ? ({ '--progress': `${percentage}%` } as CSSProperties)
+                  ? ({
+                      '--progress': `${animatedPercentage}%`,
+                    } as CSSProperties)
                   : undefined
               }
             />
@@ -72,7 +127,9 @@ const ProgressIndicator = ({
               className={styles.progressIcon}
               style={
                 isDeterminate
-                  ? ({ '--progress': `${percentage}%` } as CSSProperties)
+                  ? ({
+                      '--progress': `${animatedPercentage}%`,
+                    } as CSSProperties)
                   : undefined
               }
               aria-hidden="true"
@@ -86,7 +143,7 @@ const ProgressIndicator = ({
   }
   if (variant === 'fill') {
     return (
-      <div className={styles.fillContainer}>
+      <div ref={progressRef} className={styles.fillContainer}>
         {label && <span className={styles.fillLabel}>{label}</span>}
         <div
           className={styles.fillProgress}
@@ -106,7 +163,9 @@ const ProgressIndicator = ({
               className={`${styles.fillLevel} ${styles[colour]} ${wavy ? styles.wavy : ''}`}
               style={
                 isDeterminate
-                  ? ({ '--progress': `${percentage}%` } as CSSProperties)
+                  ? ({
+                      '--progress': `${animatedPercentage}%`,
+                    } as CSSProperties)
                   : undefined
               }
             />
@@ -118,9 +177,10 @@ const ProgressIndicator = ({
   if (variant === 'circular') {
     const radius = 45;
     const circumference = 2 * Math.PI * radius;
-    const offset = circumference - ((percentage ?? 0) / 100) * circumference;
+    const offset =
+      circumference - ((animatedPercentage ?? 0) / 100) * circumference;
     return (
-      <div className={styles.circularContainer}>
+      <div ref={progressRef} className={styles.circularContainer}>
         {label && <span className={styles.circularLabel}>{label}</span>}
         <div
           className={styles.circularProgress}
@@ -167,6 +227,7 @@ const ProgressIndicator = ({
   }
   return (
     <div
+      ref={progressRef}
       className={`${styles.container} ${
         size === 'compact' ? styles.compact : ''
       }`}
@@ -191,7 +252,7 @@ const ProgressIndicator = ({
           className={`${styles.bar} ${styles[colour]} ${wavy ? styles.wavy : ''} ${!isDeterminate ? styles.indeterminate : ''}`}
           style={
             isDeterminate
-              ? ({ '--progress': `${percentage}%` } as CSSProperties)
+              ? ({ '--progress': `${animatedPercentage}%` } as CSSProperties)
               : undefined
           }
         />
