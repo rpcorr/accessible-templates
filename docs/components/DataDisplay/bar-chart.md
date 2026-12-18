@@ -14,6 +14,8 @@ The Bar Chart component provides an accessible way to compare numerical values a
 - Requires a chart title and supports an optional description.
 - Supports an optional value label, such as sales, visits, or responses.
 - Supports optional grid lines and a numerical axis through the `showGridLines` prop.
+- Supports optional animation when the chart enters the viewport through the `animateOnView` prop.
+- Animates vertical bars from zero height and horizontal bars from zero width to their actual values. The animation runs once when the chart enters the viewport.
 - Includes a semantic data table containing the underlying categories and values for both single-series and grouped charts.
 - Handles zero values and categories with zero values.
 - Supports custom styling through the `className` prop.
@@ -35,19 +37,21 @@ The Bar Chart component provides an accessible way to compare numerical values a
 - Supports responsive layouts, including horizontal scrolling when required.
 - Uses readable category labels and numerical values at narrow viewport widths.
 - Keeps decorative bars and legend colour swatches from being interpreted as meaningful content by assistive technologies.
+- Respects the user's `prefers-reduced-motion` setting by displaying the final bar values immediately without animation when reduced motion is enabled.
 
 ## Props
 
-| Prop            | Type                         | Required | Default      | Description                                                                                                                                                        |
-| --------------- | ---------------------------- | -------- | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `title`         | `string`                     | Yes      | —            | The chart title, used as its accessible name.                                                                                                                      |
-| `data`          | `BarChartData[]`             | Yes      | —            | An array of category labels and numerical values. For grouped charts, the labels define the categories and the `value` properties are not used to render the bars. |
-| `datasets`      | `BarChartDataset[]`          | No       | —            | Optional named datasets for grouped comparisons. Each dataset contains a label and an array of numerical values corresponding to the categories in `data`.         |
-| `description`   | `string`                     | No       | —            | An optional description providing additional context about the chart.                                                                                              |
-| `valueLabel`    | `string`                     | No       | —            | An optional label appended to each displayed numerical value, such as `sales` or `visits`.                                                                         |
-| `showGridLines` | `boolean`                    | No       | `false`      | When enabled, displays grid lines and a numerical axis to help users compare values.                                                                               |
-| `orientation`   | `'vertical' \| 'horizontal'` | No       | `'vertical'` | Determines whether bars are displayed vertically or horizontally.                                                                                                  |
-| `className`     | `string`                     | No       | —            | An optional CSS class for custom styling.                                                                                                                          |
+| Prop            | Type                         | Required | Default      | Description                                                                                                                                                           |
+| --------------- | ---------------------------- | -------- | ------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `title`         | `string`                     | Yes      | —            | The chart title, used as its accessible name.                                                                                                                         |
+| `data`          | `BarChartData[]`             | Yes      | —            | An array of category labels and numerical values. For grouped charts, the labels define the categories and the `value` properties are not used to render the bars.    |
+| `datasets`      | `BarChartDataset[]`          | No       | —            | Optional named datasets for grouped comparisons. Each dataset contains a label and an array of numerical values corresponding to the categories in `data`.            |
+| `description`   | `string`                     | No       | —            | An optional description providing additional context about the chart.                                                                                                 |
+| `valueLabel`    | `string`                     | No       | —            | An optional label appended to each displayed numerical value, such as `sales` or `visits`.                                                                            |
+| `showGridLines` | `boolean`                    | No       | `false`      | When enabled, displays grid lines and a numerical axis to help users compare values.                                                                                  |
+| `orientation`   | `'vertical' \| 'horizontal'` | No       | `'vertical'` | Determines whether bars are displayed vertically or horizontally.                                                                                                     |
+| `animateOnView` | `boolean`                    | No       | `false`      | When enabled, animates the bars from zero to their actual values when the chart enters the viewport. The animation runs once and respects reduced-motion preferences. |
+| `className`     | `string`                     | No       | —            | An optional CSS class for custom styling.                                                                                                                             |
 
 ## Data Structures
 
@@ -180,6 +184,26 @@ const quarterlyRevenue = [
 
 Grid lines are disabled by default to keep simpler charts visually uncluttered. Their orientation follows the chart layout.
 
+### Animating Bars on Viewport Entry
+
+Set `animateOnView` to enable animation when the chart enters the viewport. Bars start at zero and transition to their actual values when the chart becomes visible.
+
+```tsx
+<BarChart
+  title="Monthly Sales"
+  description="Sales totals for the first four months of the year."
+  data={monthlySales}
+  valueLabel="sales"
+  animateOnView
+/>
+```
+
+The animation works with both vertical and horizontal orientations, as well as grouped bar charts.
+
+Animation is disabled by default. When enabled, it runs once when the chart enters the viewport and does not replay when users scroll away and return.
+
+The component respects the `prefers-reduced-motion` media query. When reduced motion is enabled, the final bar values are displayed immediately without animation.
+
 ## Usage Guidelines
 
 Use a Bar Chart when users need to compare numerical values across distinct categories, such as monthly sales, website visits, survey responses, or registration totals.
@@ -196,6 +220,7 @@ Use a Bar Chart when users need to compare numerical values across distinct cate
 - Enable grid lines when a numerical reference scale improves comparisons.
 - Ensure the underlying data is accurate and understandable without relying on bar colours, grid lines, or visual interpretation alone.
 - Consider horizontal scrolling when displaying several categories or when the chart requires additional space on narrow screens.
+- Use `animateOnView` when a visual transition helps introduce chart data. Keep animation optional and ensure the chart remains understandable without it.
 
 ## Examples
 
@@ -209,6 +234,7 @@ The BarChart examples demonstrate:
 - **Survey Results:** Comparing response counts across satisfaction categories.
 - **Zero Values:** Displaying categories whose values are zero.
 - **Chart Without a Description:** Using the required title without the optional description.
+- **Animate on View:** Demonstrating vertical, horizontal, and grouped bars animating when they enter the viewport, with reduced-motion support.
 
 ## Testing
 
@@ -230,6 +256,11 @@ Automated tests should cover:
 - The accessible data table for both single-series and grouped charts.
 - Horizontal chart layout and alignment of bars with numerical axis ticks.
 - Vertical bar baseline alignment when category labels wrap onto multiple lines.
+- The accessible data table continues to expose actual numerical values before, during, and after animation.
+- Animation is disabled by default.
+- Bars start at zero when `animateOnView` is enabled and animate when the chart enters the viewport.
+- Animation runs only once and does not replay when the chart leaves and re-enters the viewport.
+- Reduced-motion preferences display the final bar values without animation.
 
 Manual accessibility checks include:
 
@@ -241,3 +272,9 @@ Manual accessibility checks include:
 - Verification that vertical bars align with the zero baseline, including when category labels occupy multiple lines.
 - Verification that the legend identifies each dataset correctly.
 - Verification that the underlying data table remains available in both orientations and for grouped comparisons.
+- Verify vertical bars animate from zero height.
+- Verify horizontal bars animate from zero width.
+- Verify grouped bars animate correctly.
+- Verify animation triggers when the chart enters the viewport.
+- Verify scrolling away and returning does not replay the animation.
+- Verify reduced-motion preferences disable the visual animation.

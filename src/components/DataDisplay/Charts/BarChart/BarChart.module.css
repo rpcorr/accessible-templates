@@ -183,6 +183,9 @@
   min-height: 0;
   background-color: var(--color-primary, #2563eb);
   border-radius: 0.25rem 0.25rem 0 0;
+  transition:
+    height var(--motion-duration-normal, 0.7s) ease,
+    width var(--motion-duration-normal, 0.7s) ease;
 }
 
 /* Grouped vertical bar chart */
@@ -478,5 +481,11 @@
 
   .container[data-orientation='horizontal'] .value {
     font-size: 0.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bar {
+    transition: none;
   }
 }

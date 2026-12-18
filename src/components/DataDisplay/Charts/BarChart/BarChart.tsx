@@ -1,5 +1,5 @@
 import styles from './BarChart.module.css';
-import { useId } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import type { CSSProperties } from 'react';
 
 export interface BarChartData {
@@ -65,6 +65,12 @@ export interface BarChartProps {
    * Optional class name for custom styling.
    */
   className?: string;
+
+  /**
+   * Whether bars animate when the chart enters the viewport.
+   * Defaults to false.
+   */
+  animateOnView?: boolean;
 }
 
 const getNiceInterval = (maxValue: number): number => {
@@ -88,6 +94,7 @@ export const BarChart = ({
   showGridLines = false,
   orientation = 'vertical',
   className,
+  animateOnView = false,
 }: BarChartProps) => {
   const chartId = useId();
   const titleId = `${chartId}-title`;
@@ -95,6 +102,59 @@ export const BarChart = ({
   const tableCaption = `${title} data`;
   const chartDatasets = datasets ?? [];
   const hasDatasets = chartDatasets.length > 0;
+
+  const chartRef = useRef<HTMLElement>(null);
+
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(
+    () =>
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+  );
+
+  const [hasEnteredView, setHasEnteredView] = useState(false);
+
+  const isVisible = !animateOnView || prefersReducedMotion || hasEnteredView;
+
+  const getAnimatedPercentage = (percentage: number) =>
+    isVisible ? percentage : 0;
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    const handleChange = (event: MediaQueryListEvent) => {
+      setPrefersReducedMotion(event.matches);
+    };
+
+    mediaQuery.addEventListener('change', handleChange);
+
+    return () => {
+      mediaQuery.removeEventListener('change', handleChange);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!animateOnView || prefersReducedMotion || hasEnteredView) {
+      return;
+    }
+
+    const element = chartRef.current;
+
+    if (!element) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setHasEnteredView(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.2 },
+    );
+
+    observer.observe(element);
+
+    return () => observer.disconnect();
+  }, [animateOnView, prefersReducedMotion, hasEnteredView]);
 
   if (hasDatasets) {
     chartDatasets.forEach((dataset) => {
@@ -123,6 +183,7 @@ export const BarChart = ({
 
   return (
     <figure
+      ref={chartRef}
       className={`${styles.container}${className ? ` ${className}` : ''}`}
       data-orientation={orientation}
       aria-labelledby={titleId}
@@ -190,6 +251,8 @@ export const BarChart = ({
                           const value = dataset.values[index] ?? 0;
                           const percentage =
                             scaleMax > 0 ? (value / scaleMax) * 100 : 0;
+                          const animatedPercentage =
+                            getAnimatedPercentage(percentage);
 
                           return (
                             <div
@@ -197,7 +260,7 @@ export const BarChart = ({
                               className={styles.barSeries}
                               style={
                                 {
-                                  '--bar-width': `${percentage}%`,
+                                  '--bar-width': `${animatedPercentage}%`,
                                 } as CSSProperties
                               }
                             >
@@ -214,11 +277,11 @@ export const BarChart = ({
                                   style={
                                     orientation === 'horizontal'
                                       ? ({
-                                          '--bar-width': `${percentage}%`,
+                                          '--bar-width': `${animatedPercentage}%`,
                                           '--series-index': datasetIndex,
                                         } as CSSProperties)
                                       : ({
-                                          height: `${percentage}%`,
+                                          height: `${animatedPercentage}%`,
                                           '--series-index': datasetIndex,
                                         } as CSSProperties)
                                   }
@@ -240,6 +303,7 @@ export const BarChart = ({
                   const scaleMax = showGridLines ? axisMax : maxValue;
                   const percentage =
                     scaleMax > 0 ? (item.value / scaleMax) * 100 : 0;
+                  const animatedPercentage = getAnimatedPercentage(percentage);
 
                   return (
                     <div
@@ -264,9 +328,9 @@ export const BarChart = ({
                             style={
                               orientation === 'horizontal'
                                 ? ({
-                                    '--bar-width': `${percentage}%`,
+                                    '--bar-width': `${animatedPercentage}%`,
                                   } as CSSProperties)
-                                : { height: `${percentage}%` }
+                                : { height: `${animatedPercentage}%` }
                             }
                             role="presentation"
                           />

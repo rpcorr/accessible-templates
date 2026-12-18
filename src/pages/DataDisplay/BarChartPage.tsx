@@ -40,6 +40,11 @@ export function BarChartPage() {
             <code>showGridLines</code> prop.
           </li>
           <li>
+            Supports optional animation when the chart enters the viewport
+            through the <code>animateOnView</code> prop. Animation is disabled
+            by default.
+          </li>
+          <li>
             Supports custom CSS classes through the <code>className</code> prop.
           </li>
           <li>Handles empty datasets and zero values.</li>
@@ -78,6 +83,10 @@ export function BarChartPage() {
             access the chart information.
           </li>
           <li>
+            Respects the user's reduced-motion preference by displaying the
+            final bar values without animation when reduced motion is enabled.
+          </li>
+          <li>
             Supports responsive layouts and usability at increased zoom levels.
           </li>
         </ul>
@@ -106,6 +115,13 @@ export function BarChartPage() {
         </p>
 
         <p>
+          Enable <code>animateOnView</code> when a chart should animate its bars
+          from zero to their actual values as it enters the viewport. The
+          animation runs once and is disabled by default. The chart displays its
+          final values immediately when reduced motion is preferred.
+        </p>
+
+        <p>
           Provide a descriptive title and, when necessary, a description that
           explains the data and its context. Keep labels concise where possible,
           and ensure the underlying data remains available in an accessible
@@ -118,8 +134,8 @@ export function BarChartPage() {
         <p>
           Explore the examples below to see how the Bar Chart handles vertical
           and horizontal orientations, different datasets, optional
-          descriptions, value labels, zero values, grid lines, and responsive
-          layouts.
+          descriptions, value labels, zero values, grid lines, animation on
+          viewport entry, and responsive layouts.
         </p>
       </div>
 

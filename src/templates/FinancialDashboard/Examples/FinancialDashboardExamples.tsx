@@ -187,6 +187,7 @@ export function FinancialDashboardExamples() {
               },
             ]}
             valueLabel="CAD"
+            animateOnView
           />
         </section>
 

@@ -145,6 +145,43 @@ export default function BarChartExamples() {
           ]}
         />
       </section>
+
+      <section className="stack">
+        <h3>Animate on View</h3>
+
+        <p>
+          Watch the bars animate from zero to their actual values when the
+          charts enter the viewport. The animation runs once and respects
+          reduced-motion preferences.
+        </p>
+
+        <BarChart
+          title="Monthly Sales"
+          description="Sales totals for the first four months of the year. Bars animate when the chart enters the viewport."
+          data={monthlySales}
+          valueLabel="sales"
+          animateOnView
+        />
+
+        <BarChart
+          title="Website Visits by Source"
+          description="Compare website traffic sources using horizontal animated bars."
+          data={websiteTrafficSources}
+          valueLabel="visits"
+          orientation="horizontal"
+          showGridLines
+          animateOnView
+        />
+
+        <BarChart
+          title="Website Visits by Year"
+          description="Compare website traffic sources across 2024, 2025, and 2026 using grouped animated bars."
+          data={websiteTrafficSources}
+          datasets={websiteVisitsByYear}
+          showGridLines
+          animateOnView
+        />
+      </section>
     </div>
   );
 }
