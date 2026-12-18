@@ -32,7 +32,11 @@ describe('SearchResultsExamples', () => {
 
   const advanceAnnouncementTimer = () => {
     act(() => {
-      vi.advanceTimersByTime(500);
+      vi.advanceTimersByTime(300);
+    });
+
+    act(() => {
+      vi.advanceTimersByTime(800);
     });
   };
 
@@ -238,6 +242,8 @@ describe('SearchResultsExamples', () => {
 
     fireEvent.click(screen.getByRole('button', { name: 'Clear search' }));
 
+    advanceAnnouncementTimer();
+
     expect(screen.getByText('18 results')).toBeInTheDocument();
 
     expect(
@@ -253,6 +259,8 @@ describe('SearchResultsExamples', () => {
     renderComponent();
 
     fireEvent.click(screen.getByRole('button', { name: 'Go to page 2' }));
+
+    advanceAnnouncementTimer();
 
     expect(screen.getByText('18 results')).toBeInTheDocument();
 
@@ -278,9 +286,13 @@ describe('SearchResultsExamples', () => {
 
     fireEvent.click(screen.getByRole('button', { name: 'Go to page 2' }));
 
+    advanceAnnouncementTimer();
+
     fireEvent.click(
       screen.getByRole('button', { name: 'Go to previous page' }),
     );
+
+    advanceAnnouncementTimer();
 
     expect(
       screen.getByRole('link', { name: 'Introduction to Web Accessibility' }),
@@ -292,7 +304,11 @@ describe('SearchResultsExamples', () => {
 
     fireEvent.click(screen.getByRole('button', { name: 'Go to page 2' }));
 
+    advanceAnnouncementTimer();
+
     searchResources('Web Development');
+
+    advanceAnnouncementTimer();
 
     expect(
       screen.getByRole('link', { name: 'Semantic HTML for Accessibility' }),
@@ -311,6 +327,8 @@ describe('SearchResultsExamples', () => {
     });
 
     fireEvent.click(screen.getByRole('button', { name: 'Go to page 2' }));
+
+    advanceAnnouncementTimer();
 
     expect(resultsHeading).toHaveFocus();
     expect(Element.prototype.scrollIntoView).toHaveBeenCalledWith({
