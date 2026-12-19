@@ -120,7 +120,7 @@ export const componentGroups: ComponentGroup[] = [
         name: 'Donut Chart',
         path: '/data-display/donut-chart',
         description:
-          'An accessible chart for displaying proportions across categories, with standard and exploded layouts, an optional fade-and-rotation entrance animation, reduced-motion support, a hollow centre, and a visible legend showing category labels, numerical values, and percentages.',
+          'An accessible chart for displaying proportions across categories, with standard and exploded layouts, optional fade-and-rotation or staggered segment entrance animations through animateOnView and animationType, reduced-motion support, a hollow centre, and a visible legend showing category labels, numerical values, and percentages.',
       },
       {
         name: 'Line Chart',

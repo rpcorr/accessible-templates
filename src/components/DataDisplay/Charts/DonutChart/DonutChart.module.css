@@ -32,30 +32,52 @@
   width: 100%;
 }
 
+/* Donut chart */
 .donut {
   display: block;
   width: 100%;
   max-width: 20rem;
   height: auto;
   overflow: visible;
+}
+
+/* Existing rotation animation */
+.donut.animateOnView {
   transform: rotate(-90deg);
   transform-origin: center;
   transition: transform 1.2s ease;
 }
 
-.donut.visible {
+.donut.animateOnView.visible:not(.stagger) {
   transform: rotate(0deg);
 }
 
+/* Default slice appearance */
 .slice {
+  opacity: 1;
+}
+
+/* Existing fade animation */
+.donut.animateOnView:not(.stagger) .slice {
   opacity: 0;
   transition: opacity 1.2s ease;
 }
 
-.donut.visible .slice {
+.donut.animateOnView.visible:not(.stagger) .slice {
   opacity: 1;
 }
 
+/* Staggered segment animation */
+.donut.stagger .slice {
+  opacity: 0;
+  transition: opacity 600ms ease;
+}
+
+.donut.stagger.visible .slice {
+  opacity: 1;
+}
+
+/* Legend */
 .legend {
   display: flex;
   flex-direction: column;
@@ -96,6 +118,7 @@
   overflow-wrap: anywhere;
 }
 
+/* Data table */
 .dataTable {
   width: 100%;
   margin-top: 1.5rem;
@@ -137,6 +160,7 @@
   outline-offset: 3px;
 }
 
+/* Screen reader only */
 .srOnly {
   position: absolute;
   width: 1px;
@@ -149,6 +173,7 @@
   border: 0;
 }
 
+/* Tablet and desktop */
 @media (min-width: 48rem) {
   .chartLayout {
     grid-template-columns: minmax(12rem, 1fr) minmax(12rem, 1fr);
@@ -162,6 +187,7 @@
   }
 }
 
+/* Small screens */
 @media (max-width: 30rem) {
   .legend {
     display: grid;
@@ -186,6 +212,7 @@
   }
 }
 
+/* Forced colors */
 @media (forced-colors: active) {
   .legendSwatch {
     border: 1px solid CanvasText;
@@ -197,6 +224,7 @@
   }
 }
 
+/* Extra-small screens */
 @media (max-width: 320px) {
   .legend {
     grid-template-columns: 1fr;
@@ -218,6 +246,7 @@
   }
 }
 
+/* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   .donut,
   .slice {

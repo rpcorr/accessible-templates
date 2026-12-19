@@ -202,6 +202,7 @@ export function FinancialDashboardExamples() {
             description="A breakdown of November expenses by spending category."
             data={spendingCategories}
             animateOnView
+            animationType="stagger"
           />
         </section>
 

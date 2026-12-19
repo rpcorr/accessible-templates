@@ -8,8 +8,11 @@ The Donut Chart component provides an accessible way to visualize how individual
 - Displays category labels, numerical values, and percentages in a visible legend.
 - Supports a required chart title and an optional description.
 - Supports an exploded presentation through the `exploded` prop, separating segments slightly to help distinguish categories.
-- Supports an optional fade-and-rotation entrance effect through the `animateOnView` prop.
-- Animates the chart when it enters the viewport, fading in the segments while rotating the donut into its normal position.
+- Supports optional entrance animations through the `animateOnView` prop.
+- Provides two animation styles through the `animationType` prop:
+  - `rotate` (default): The entire donut rotates into its normal position while the segments fade in.
+  - `stagger`: Individual segments fade in sequentially in a clockwise direction, starting from the top of the chart.
+- Animates the chart when it enters the viewport.
 - Respects the user's reduced-motion preference by displaying the chart without entrance transitions.
 - Supports custom CSS classes through the `className` prop.
 - Handles empty datasets and datasets containing zero values.
@@ -20,14 +23,15 @@ The Donut Chart component provides an accessible way to visualize how individual
 
 ## Props
 
-| Prop            | Type               | Required | Default     | Description                                                                                                                               |
-| --------------- | ------------------ | -------- | ----------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| `title`         | `string`           | Yes      | —           | The chart title displayed above the chart.                                                                                                |
-| `data`          | `DonutChartData[]` | Yes      | —           | The category data used to generate the chart. Each item contains a `label` and numerical `value`.                                         |
-| `description`   | `string`           | No       | `undefined` | An optional description providing context about the chart.                                                                                |
-| `className`     | `string`           | No       | `undefined` | An optional CSS class applied to the chart container.                                                                                     |
-| `exploded`      | `boolean`          | No       | `false`     | Separates chart segments slightly to help distinguish categories.                                                                         |
-| `animateOnView` | `boolean`          | No       | `false`     | Enables a fade-and-rotation entrance effect when the chart enters the viewport. The effect respects the user's reduced-motion preference. |
+| Prop            | Type                    | Required | Default     | Description                                                                                                                                                                        |
+| --------------- | ----------------------- | -------- | ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `title`         | `string`                | Yes      | —           | The chart title displayed above the chart.                                                                                                                                         |
+| `data`          | `DonutChartData[]`      | Yes      | —           | The category data used to generate the chart. Each item contains a `label` and numerical `value`.                                                                                  |
+| `description`   | `string`                | No       | `undefined` | An optional description providing context about the chart.                                                                                                                         |
+| `className`     | `string`                | No       | `undefined` | An optional CSS class applied to the chart container.                                                                                                                              |
+| `exploded`      | `boolean`               | No       | `false`     | Separates chart segments slightly to help distinguish categories.                                                                                                                  |
+| `animateOnView` | `boolean`               | No       | `false`     | Enables an entrance animation when the chart enters the viewport.                                                                                                                  |
+| `animationType` | `'rotate' \| 'stagger'` | No       | `'rotate'`  | Selects the entrance animation style. `rotate` rotates the entire chart while fading in the segments. `stagger` reveals individual segments sequentially in a clockwise direction. |
 
 ## Data Type
 
@@ -84,9 +88,9 @@ Set `exploded` to separate the segments slightly when additional visual distinct
 <DonutChart title="Browser Usage" data={browserUsage} exploded />
 ```
 
-### Animated Donut Chart
+### Animated Donut Chart — Rotation and Fade
 
-Set `animateOnView` to enable the entrance effect when the chart enters the viewport.
+Set `animateOnView` to enable the default entrance effect when the chart enters the viewport.
 
 ```tsx
 <DonutChart
@@ -98,6 +102,24 @@ Set `animateOnView` to enable the entrance effect when the chart enters the view
 ```
 
 The chart initially appears rotated, then smoothly rotates into its normal position while the segments fade in. The effect runs when the chart enters the viewport.
+
+### Staggered Donut Chart — Individual Segment Reveal
+
+Set `animationType="stagger"` alongside `animateOnView` to reveal individual segments sequentially.
+
+```tsx
+<DonutChart
+  title="Monthly Spending"
+  description="A breakdown of monthly expenses."
+  data={spendingCategories}
+  animateOnView
+  animationType="stagger"
+/>
+```
+
+The chart remains stationary while its individual segments fade in one at a time, moving clockwise from the top of the chart.
+
+Each segment has a staggered transition delay based on its position in the dataset. This creates a sequential reveal rather than fading in the entire chart at once.
 
 The animation is disabled when the user has enabled the operating system's reduced-motion preference.
 
@@ -122,6 +144,7 @@ Use `className` to apply additional styling to the chart container.
 - Avoids duplicating the empty-state message in the SVG's accessible label.
 - Presents category information in text so the data is not communicated through colour alone.
 - Respects the `prefers-reduced-motion` media query by disabling entrance transitions when reduced motion is requested.
+- Displays all segments immediately when reduced motion is preferred.
 - Supports responsive layouts, including a two-column legend at viewport widths of 425px and smaller.
 
 ## Data Handling
@@ -146,7 +169,9 @@ Keep the legend visible so users can access each category's label, value, and pe
 
 Use the exploded presentation sparingly. Excessive separation can make it harder to understand that the segments contribute to a single whole.
 
-Use the entrance animation sparingly, particularly when a page contains multiple charts. Always respect reduced-motion preferences.
+Use the entrance animation sparingly, particularly when a page contains multiple charts. The `rotate` animation is suitable for a gradual chart reveal, while `stagger` provides a sequential reveal of individual segments.
+
+Always respect reduced-motion preferences. Avoid relying on animation to communicate information that is not otherwise available through the chart and legend.
 
 ## Responsive Behaviour
 
@@ -168,6 +193,11 @@ Use the entrance animation sparingly, particularly when a page contains multiple
 - [ ] Supports optional descriptions.
 - [ ] Supports the exploded presentation.
 - [ ] Supports the `animateOnView` entrance effect.
+- [ ] Supports the default `rotate` animation type.
+- [ ] Supports the `stagger` animation type.
+- [ ] Reveals individual segments sequentially in clockwise order when using `stagger`.
+- [ ] Applies the appropriate transition delay to each segment.
+- [ ] Keeps the chart stationary during the staggered animation.
 - [ ] Reveals the chart when it enters the viewport.
 - [ ] Displays the chart immediately when animation is disabled.
 - [ ] Displays the chart immediately when reduced motion is preferred.

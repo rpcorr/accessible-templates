@@ -13,6 +13,7 @@ export interface DonutChartProps {
   className?: string;
   exploded?: boolean;
   animateOnView?: boolean;
+  animationType?: 'rotate' | 'stagger';
 }
 
 const colors = [
@@ -77,6 +78,7 @@ export function DonutChart({
   className,
   exploded = false,
   animateOnView = false,
+  animationType = 'rotate',
 }: DonutChartProps) {
   const chartRef = useRef<HTMLElement>(null);
 
@@ -196,7 +198,14 @@ export function DonutChart({
 
       <div className={styles.chartLayout}>
         <svg
-          className={`${styles.donut} ${isVisible ? styles.visible : ''}`}
+          className={[
+            styles.donut,
+            animateOnView && styles.animateOnView,
+            isVisible && styles.visible,
+            animationType === 'stagger' && styles.stagger,
+          ]
+            .filter(Boolean)
+            .join(' ')}
           viewBox="0 0 200 200"
           shapeRendering="geometricPrecision"
           role="img"
@@ -209,6 +218,11 @@ export function DonutChart({
                   <circle
                     key={`${slice.label}-${index}`}
                     className={styles.slice}
+                    style={
+                      animationType === 'stagger'
+                        ? { transitionDelay: `${index * 300}ms` }
+                        : undefined
+                    }
                     cx={CENTER + slice.offsetX}
                     cy={CENTER + slice.offsetY}
                     r={RADIUS}
@@ -222,6 +236,11 @@ export function DonutChart({
                   <path
                     key={`${slice.label}-${index}`}
                     className={styles.slice}
+                    style={
+                      animationType === 'stagger'
+                        ? { transitionDelay: `${index * 300}ms` }
+                        : undefined
+                    }
                     d={slice.path}
                     fill={slice.color}
                     stroke={

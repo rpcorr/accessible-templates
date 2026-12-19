@@ -35,8 +35,22 @@ export function DonutChartPage() {
             help distinguish categories.
           </li>
           <li>
-            Supports an optional fade-and-rotation entrance effect through the{' '}
+            Supports optional entrance animations through the{' '}
             <code>animateOnView</code> prop when the chart enters the viewport.
+          </li>
+          <li>
+            Provides two animation styles through the <code>animationType</code>{' '}
+            prop:
+            <ul>
+              <li>
+                <code>rotate</code> (default): The entire donut rotates into
+                position while its segments fade in.
+              </li>
+              <li>
+                <code>stagger</code>: Individual segments fade in sequentially
+                in a clockwise direction, starting from the top of the chart.
+              </li>
+            </ul>
           </li>
           <li>
             Respects the user's reduced-motion preference by displaying the
@@ -118,10 +132,16 @@ export function DonutChartPage() {
         </p>
 
         <p>
-          Set <code>animateOnView</code> to enable the fade-and-rotation
-          entrance effect when the chart enters the viewport. Use this effect
-          sparingly, particularly when a page contains multiple charts, and
-          ensure reduced motion preferences are respected.
+          Set <code>animateOnView</code> to enable an entrance animation when
+          the chart enters the viewport. Use <code>animationType</code> to
+          select either the default rotation and fade effect or the staggered
+          segment animation. The staggered animation reveals each segment
+          individually in a clockwise sequence.
+        </p>
+
+        <p>
+          Use entrance animations sparingly, particularly when a page contains
+          multiple charts, and ensure reduced-motion preferences are respected.
         </p>
 
         <p>
@@ -151,8 +171,8 @@ export function DonutChartPage() {
         <p>
           Explore the examples below to see how the Donut Chart handles
           different datasets, category proportions, optional descriptions,
-          exploded segments, entrance animation, zero values, invalid values,
-          and empty datasets.
+          exploded segments, rotation and staggered entrance animations, zero
+          values, invalid values, and empty datasets.
         </p>
       </div>
 
