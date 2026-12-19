@@ -35,6 +35,14 @@ export function DonutChartPage() {
             help distinguish categories.
           </li>
           <li>
+            Supports an optional fade-and-rotation entrance effect through the{' '}
+            <code>animateOnView</code> prop when the chart enters the viewport.
+          </li>
+          <li>
+            Respects the user's reduced-motion preference by displaying the
+            chart without entrance transitions.
+          </li>
+          <li>
             Supports custom CSS classes through the <code>className</code> prop.
           </li>
           <li>
@@ -85,6 +93,10 @@ export function DonutChartPage() {
             display.
           </li>
           <li>
+            Respects the <code>prefers-reduced-motion</code> media query by
+            disabling entrance transitions when reduced motion is requested.
+          </li>
+          <li>
             Supports responsive layouts and usability at increased zoom levels.
           </li>
         </ul>
@@ -103,6 +115,13 @@ export function DonutChartPage() {
           when additional visual distinction between categories is helpful. Keep
           the separation subtle so the chart still communicates that the
           categories contribute to one whole.
+        </p>
+
+        <p>
+          Set <code>animateOnView</code> to enable the fade-and-rotation
+          entrance effect when the chart enters the viewport. Use this effect
+          sparingly, particularly when a page contains multiple charts, and
+          ensure reduced motion preferences are respected.
         </p>
 
         <p>
@@ -132,7 +151,8 @@ export function DonutChartPage() {
         <p>
           Explore the examples below to see how the Donut Chart handles
           different datasets, category proportions, optional descriptions,
-          exploded segments, zero values, invalid values, and empty datasets.
+          exploded segments, entrance animation, zero values, invalid values,
+          and empty datasets.
         </p>
       </div>
 

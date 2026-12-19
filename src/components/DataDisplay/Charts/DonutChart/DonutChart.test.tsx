@@ -1,6 +1,14 @@
-import { render, screen, within } from '@testing-library/react';
+import { act, render, screen, within } from '@testing-library/react';
+import {
+  afterAll,
+  beforeAll,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  vi,
+} from 'vitest';
 import '@testing-library/jest-dom/vitest';
-import { describe, expect, it } from 'vitest';
 import { DonutChart } from './DonutChart';
 
 describe('DonutChart', () => {
@@ -9,6 +17,68 @@ describe('DonutChart', () => {
     { label: 'Mobile', value: 30 },
     { label: 'Tablet', value: 10 },
   ];
+
+  const originalMatchMedia = window.matchMedia;
+
+  const mockObserve = vi.fn();
+  const mockDisconnect = vi.fn();
+
+  const originalIntersectionObserver = globalThis.IntersectionObserver;
+
+  let mockIntersectionCallback: IntersectionObserverCallback | undefined;
+  let mockPrefersReducedMotion = false;
+  let mockMediaQueryChangeHandler:
+    | ((event: MediaQueryListEvent) => void)
+    | undefined;
+
+  beforeAll(() => {
+    window.matchMedia = vi.fn().mockImplementation((query: string) => ({
+      matches: mockPrefersReducedMotion,
+      media: query,
+      onchange: null,
+      addEventListener: vi.fn(
+        (_event: string, listener: EventListenerOrEventListenerObject) => {
+          if (typeof listener === 'function') {
+            mockMediaQueryChangeHandler = listener as (
+              event: MediaQueryListEvent,
+            ) => void;
+          }
+        },
+      ),
+      removeEventListener: vi.fn(),
+      addListener: vi.fn(),
+      removeListener: vi.fn(),
+      dispatchEvent: vi.fn(),
+    }));
+
+    globalThis.IntersectionObserver = class {
+      root = null;
+      rootMargin = '';
+      scrollMargin = '';
+      thresholds: number[] = [];
+
+      observe = mockObserve;
+      unobserve = vi.fn();
+      disconnect = mockDisconnect;
+      takeRecords = vi.fn(() => []);
+
+      constructor(callback: IntersectionObserverCallback) {
+        mockIntersectionCallback = callback;
+      }
+    };
+  });
+
+  beforeEach(() => {
+    vi.clearAllMocks();
+    mockIntersectionCallback = undefined;
+    mockPrefersReducedMotion = false;
+    mockMediaQueryChangeHandler = undefined;
+  });
+
+  afterAll(() => {
+    window.matchMedia = originalMatchMedia;
+    globalThis.IntersectionObserver = originalIntersectionObserver;
+  });
 
   it('renders the chart title', () => {
     render(<DonutChart title="Device Usage" data={sampleData} />);
@@ -193,5 +263,97 @@ describe('DonutChart', () => {
 
     expect(within(legend).getByText('Category A')).toBeInTheDocument();
     expect(within(legend).getByText('Category B')).toBeInTheDocument();
+  });
+
+  it('displays slices immediately when animateOnView is disabled by default', () => {
+    const { container } = render(
+      <DonutChart title="Device Usage" data={sampleData} />,
+    );
+
+    const slices = container.querySelectorAll('[class*="slice"]');
+
+    expect(slices).toHaveLength(3);
+
+    slices.forEach((slice) => {
+      expect(slice).toHaveStyle({ opacity: '1' });
+    });
+  });
+
+  it('starts slices hidden when animateOnView is enabled', () => {
+    const { container } = render(
+      <DonutChart title="Device Usage" data={sampleData} animateOnView />,
+    );
+
+    const slices = container.querySelectorAll('[class*="slice"]');
+
+    expect(slices).toHaveLength(3);
+
+    const donut = container.querySelector('svg');
+
+    expect(donut).not.toHaveClass(/visible/);
+
+    expect(mockObserve).toHaveBeenCalled();
+  });
+  it('reveals slices when the chart enters the viewport', () => {
+    const { container } = render(
+      <DonutChart title="Device Usage" data={sampleData} animateOnView />,
+    );
+
+    const donut = container.querySelector('svg');
+
+    expect(donut).not.toHaveClass(/visible/);
+
+    act(() => {
+      mockIntersectionCallback?.(
+        [{ isIntersecting: true } as IntersectionObserverEntry],
+        {} as IntersectionObserver,
+      );
+    });
+
+    expect(donut).toHaveClass(/visible/);
+  });
+
+  it('displays slices immediately when reduced motion is preferred', () => {
+    mockPrefersReducedMotion = true;
+
+    const { container } = render(
+      <DonutChart title="Device Usage" data={sampleData} animateOnView />,
+    );
+
+    const donut = container.querySelector('svg');
+
+    expect(donut).toHaveClass(/visible/);
+    expect(mockObserve).not.toHaveBeenCalled();
+  });
+
+  it('responds when reduced motion is enabled after rendering', () => {
+    const { container } = render(
+      <DonutChart title="Device Usage" data={sampleData} animateOnView />,
+    );
+
+    const donut = container.querySelector('svg');
+
+    expect(donut).not.toHaveClass(/visible/);
+
+    act(() => {
+      mockMediaQueryChangeHandler?.({
+        matches: true,
+        media: '(prefers-reduced-motion: reduce)',
+      } as MediaQueryListEvent);
+    });
+
+    expect(donut).toHaveClass(/visible/);
+  });
+
+  it('disconnects the observer when the chart unmounts', () => {
+    const { unmount } = render(
+      <DonutChart title="Device Usage" data={sampleData} animateOnView />,
+    );
+
+    expect(mockObserve).toHaveBeenCalled();
+
+    unmount();
+
+    expect(mockDisconnect).toHaveBeenCalled();
   });
 });

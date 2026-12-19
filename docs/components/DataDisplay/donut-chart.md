@@ -8,6 +8,9 @@ The Donut Chart component provides an accessible way to visualize how individual
 - Displays category labels, numerical values, and percentages in a visible legend.
 - Supports a required chart title and an optional description.
 - Supports an exploded presentation through the `exploded` prop, separating segments slightly to help distinguish categories.
+- Supports an optional fade-and-rotation entrance effect through the `animateOnView` prop.
+- Animates the chart when it enters the viewport, fading in the segments while rotating the donut into its normal position.
+- Respects the user's reduced-motion preference by displaying the chart without entrance transitions.
 - Supports custom CSS classes through the `className` prop.
 - Handles empty datasets and datasets containing zero values.
 - Excludes negative and non-finite values from the chart.
@@ -17,13 +20,14 @@ The Donut Chart component provides an accessible way to visualize how individual
 
 ## Props
 
-| Prop          | Type               | Required | Default     | Description                                                                                       |
-| ------------- | ------------------ | -------- | ----------- | ------------------------------------------------------------------------------------------------- |
-| `title`       | `string`           | Yes      | —           | The chart title displayed above the chart.                                                        |
-| `data`        | `DonutChartData[]` | Yes      | —           | The category data used to generate the chart. Each item contains a `label` and numerical `value`. |
-| `description` | `string`           | No       | `undefined` | An optional description providing context about the chart.                                        |
-| `className`   | `string`           | No       | `undefined` | An optional CSS class applied to the chart container.                                             |
-| `exploded`    | `boolean`          | No       | `false`     | Separates chart segments slightly to help distinguish categories.                                 |
+| Prop            | Type               | Required | Default     | Description                                                                                                                               |
+| --------------- | ------------------ | -------- | ----------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| `title`         | `string`           | Yes      | —           | The chart title displayed above the chart.                                                                                                |
+| `data`          | `DonutChartData[]` | Yes      | —           | The category data used to generate the chart. Each item contains a `label` and numerical `value`.                                         |
+| `description`   | `string`           | No       | `undefined` | An optional description providing context about the chart.                                                                                |
+| `className`     | `string`           | No       | `undefined` | An optional CSS class applied to the chart container.                                                                                     |
+| `exploded`      | `boolean`          | No       | `false`     | Separates chart segments slightly to help distinguish categories.                                                                         |
+| `animateOnView` | `boolean`          | No       | `false`     | Enables a fade-and-rotation entrance effect when the chart enters the viewport. The effect respects the user's reduced-motion preference. |
 
 ## Data Type
 
@@ -80,6 +84,23 @@ Set `exploded` to separate the segments slightly when additional visual distinct
 <DonutChart title="Browser Usage" data={browserUsage} exploded />
 ```
 
+### Animated Donut Chart
+
+Set `animateOnView` to enable the entrance effect when the chart enters the viewport.
+
+```tsx
+<DonutChart
+  title="Monthly Spending"
+  description="A breakdown of monthly expenses."
+  data={spendingCategories}
+  animateOnView
+/>
+```
+
+The chart initially appears rotated, then smoothly rotates into its normal position while the segments fade in. The effect runs when the chart enters the viewport.
+
+The animation is disabled when the user has enabled the operating system's reduced-motion preference.
+
 ### Custom Styling
 
 Use `className` to apply additional styling to the chart container.
@@ -100,6 +121,7 @@ Use `className` to apply additional styling to the chart container.
 - Displays an accessible empty-state message when no positive values are available.
 - Avoids duplicating the empty-state message in the SVG's accessible label.
 - Presents category information in text so the data is not communicated through colour alone.
+- Respects the `prefers-reduced-motion` media query by disabling entrance transitions when reduced motion is requested.
 - Supports responsive layouts, including a two-column legend at viewport widths of 425px and smaller.
 
 ## Data Handling
@@ -124,6 +146,8 @@ Keep the legend visible so users can access each category's label, value, and pe
 
 Use the exploded presentation sparingly. Excessive separation can make it harder to understand that the segments contribute to a single whole.
 
+Use the entrance animation sparingly, particularly when a page contains multiple charts. Always respect reduced-motion preferences.
+
 ## Responsive Behaviour
 
 - The chart and legend use a responsive layout that adapts to the available viewport width.
@@ -143,6 +167,12 @@ Use the exploded presentation sparingly. Excessive separation can make it harder
 - [ ] Displays an appropriate empty-state message when no positive values are available.
 - [ ] Supports optional descriptions.
 - [ ] Supports the exploded presentation.
+- [ ] Supports the `animateOnView` entrance effect.
+- [ ] Reveals the chart when it enters the viewport.
+- [ ] Displays the chart immediately when animation is disabled.
+- [ ] Displays the chart immediately when reduced motion is preferred.
+- [ ] Responds when the reduced-motion preference changes.
+- [ ] Disconnects the intersection observer when the chart is unmounted.
 - [ ] Handles zero, negative, and non-finite values.
 - [ ] Handles extremely large finite values without overflowing percentage calculations.
 - [ ] Handles an empty dataset.

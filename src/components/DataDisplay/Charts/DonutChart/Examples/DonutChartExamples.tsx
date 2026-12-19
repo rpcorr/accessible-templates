@@ -38,6 +38,22 @@ export function DonutChartExamples() {
       </section>
 
       <section>
+        <h4>Animated Donut Chart</h4>
+        <p>
+          The animated variant fades in the chart segments while smoothly
+          rotating the donut into its normal position when it enters the
+          viewport. The animation respects reduced-motion preferences.
+        </p>
+
+        <DonutChart
+          title="Monthly Spending"
+          description="Example distribution of monthly spending by category."
+          data={monthlyBudgetBreakdown}
+          animateOnView
+        />
+      </section>
+
+      <section>
         <h4>Zero-Value Data</h4>
         <p>
           When all values are zero, the chart displays an empty state rather

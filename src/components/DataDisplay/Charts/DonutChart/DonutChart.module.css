@@ -38,6 +38,22 @@
   max-width: 20rem;
   height: auto;
   overflow: visible;
+  transform: rotate(-90deg);
+  transform-origin: center;
+  transition: transform 1.2s ease;
+}
+
+.donut.visible {
+  transform: rotate(0deg);
+}
+
+.slice {
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+
+.donut.visible .slice {
+  opacity: 1;
 }
 
 .legend {
@@ -199,5 +215,12 @@
   .legendValue {
     grid-column: auto;
     text-align: right;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .donut,
+  .slice {
+    transition: none;
   }
 }

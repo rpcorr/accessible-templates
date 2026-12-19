@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react';
 import styles from './DonutChart.module.css';
 
 export interface DonutChartData {
@@ -11,6 +12,7 @@ export interface DonutChartProps {
   description?: string;
   className?: string;
   exploded?: boolean;
+  animateOnView?: boolean;
 }
 
 const colors = [
@@ -74,7 +76,58 @@ export function DonutChart({
   description,
   className,
   exploded = false,
+  animateOnView = false,
 }: DonutChartProps) {
+  const chartRef = useRef<HTMLElement>(null);
+
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(
+    () =>
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+  );
+
+  const [hasEnteredView, setHasEnteredView] = useState(false);
+
+  const isVisible = !animateOnView || prefersReducedMotion || hasEnteredView;
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    const handleChange = (event: MediaQueryListEvent) => {
+      setPrefersReducedMotion(event.matches);
+    };
+
+    mediaQuery.addEventListener('change', handleChange);
+
+    return () => {
+      mediaQuery.removeEventListener('change', handleChange);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!animateOnView || prefersReducedMotion || hasEnteredView) {
+      return;
+    }
+
+    const element = chartRef.current;
+
+    if (!element) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setHasEnteredView(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.2 },
+    );
+
+    observer.observe(element);
+
+    return () => observer.disconnect();
+  }, [animateOnView, prefersReducedMotion, hasEnteredView]);
+
   const chartData = data.filter(
     (item) => Number.isFinite(item.value) && item.value > 0,
   );
@@ -135,7 +188,7 @@ export function DonutChart({
     : 'Donut chart.';
 
   return (
-    <figure className={containerClassName}>
+    <figure ref={chartRef} className={containerClassName}>
       <figcaption className={styles.caption}>
         <h2 className={styles.title}>{title}</h2>
         {description && <p className={styles.description}>{description}</p>}
@@ -143,7 +196,7 @@ export function DonutChart({
 
       <div className={styles.chartLayout}>
         <svg
-          className={styles.donut}
+          className={`${styles.donut} ${isVisible ? styles.visible : ''}`}
           viewBox="0 0 200 200"
           shapeRendering="geometricPrecision"
           role="img"
@@ -155,6 +208,7 @@ export function DonutChart({
                 slice.fullCircle ? (
                   <circle
                     key={`${slice.label}-${index}`}
+                    className={styles.slice}
                     cx={CENTER + slice.offsetX}
                     cy={CENTER + slice.offsetY}
                     r={RADIUS}
@@ -167,6 +221,7 @@ export function DonutChart({
                 ) : (
                   <path
                     key={`${slice.label}-${index}`}
+                    className={styles.slice}
                     d={slice.path}
                     fill={slice.color}
                     stroke={
