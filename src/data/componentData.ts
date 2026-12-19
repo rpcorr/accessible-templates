@@ -77,7 +77,7 @@ export const componentGroups: ComponentGroup[] = [
         name: 'Progress Indicator',
         path: '/content-feedback/progress-indicator',
         description:
-          'A component for communicating the progress of an operation or task.',
+          'A component for communicating the progress of an operation or task, with linear and circular presentations, optional animated progress values through animateOnView, and support for reduced-motion preferences.',
       },
       {
         name: 'Status',
@@ -114,13 +114,13 @@ export const componentGroups: ComponentGroup[] = [
         name: 'Bar Chart',
         path: '/data-display/bar-chart',
         description:
-          'An accessible chart for comparing numerical values across categories, with vertical and horizontal orientations, single-series and grouped bar charts for comparing multiple datasets, category labels, numerical values, a series legend, optional grid lines and a numerical axis, and an accessible data table that supports both single and grouped datasets.',
+          'An accessible chart for comparing numerical values across categories, with vertical and horizontal orientations, single-series and grouped bar charts for comparing multiple datasets, category labels, numerical values, a series legend, optional grid lines and a numerical axis, optional animated entrance effects through animateOnView, reduced-motion support, and an accessible data table that supports both single and grouped datasets.',
       },
       {
         name: 'Donut Chart',
         path: '/data-display/donut-chart',
         description:
-          'An accessible chart for displaying proportions across categories, with standard and exploded layouts, a hollow centre, and a visible legend showing category labels, numerical values, and percentages.',
+          'An accessible chart for displaying proportions across categories, with standard and exploded layouts, an optional fade-and-rotation entrance animation, reduced-motion support, a hollow centre, and a visible legend showing category labels, numerical values, and percentages.',
       },
       {
         name: 'Line Chart',
