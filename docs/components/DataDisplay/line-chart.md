@@ -18,7 +18,9 @@ The Line Chart component provides an accessible way to visualize trends and chan
 - Handling of positive, negative, zero, and non-finite numerical values
 - Responsive layout with horizontal scrolling on smaller screens
 - CSS Modules and CSS custom properties for styling
-- Reduced-motion preference support
+- Optional viewport-triggered animation using the `animateOnView` prop
+- Left-to-right line reveal animation when the chart enters the viewport, followed by data marker transitions
+- Respects reduced-motion preferences by displaying the chart immediately without entrance animation
 - Screen reader support
 
 ## Installation
@@ -97,14 +99,15 @@ The legend identifies each dataset. Distinct line styles and markers help users 
 
 ## Component Props
 
-| Prop          | Type                 | Required | Description                                                                           |
-| ------------- | -------------------- | -------- | ------------------------------------------------------------------------------------- |
-| `title`       | `string`             | Yes      | Chart title used to identify the chart.                                               |
-| `data`        | `LineChartData[]`    | Yes      | Category labels and numerical values used to establish the chart's data points.       |
-| `datasets`    | `LineChartDataset[]` | No       | Additional labelled data series for comparing multiple datasets.                      |
-| `description` | `string`             | No       | Additional context about the chart.                                                   |
-| `valueLabel`  | `string`             | No       | Optional label identifying the units or type of values represented in the data table. |
-| `className`   | `string`             | No       | Additional CSS class for custom styling.                                              |
+| Prop            | Type                 | Required | Description                                                                                                                                            |
+| --------------- | -------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `title`         | `string`             | Yes      | Chart title used to identify the chart.                                                                                                                |
+| `data`          | `LineChartData[]`    | Yes      | Category labels and numerical values used to establish the chart's data points.                                                                        |
+| `datasets`      | `LineChartDataset[]` | No       | Additional labelled data series for comparing multiple datasets.                                                                                       |
+| `description`   | `string`             | No       | Additional context about the chart.                                                                                                                    |
+| `valueLabel`    | `string`             | No       | Optional label identifying the units or type of values represented in the data table.                                                                  |
+| `className`     | `string`             | No       | Additional CSS class for custom styling.                                                                                                               |
+| `animateOnView` | `boolean`            | No       | Enables the left-to-right line reveal animation when the chart enters the viewport. Data markers appear after the line animation. Defaults to `false`. |
 
 ### Data Types
 
@@ -175,6 +178,14 @@ The chart is a data visualization rather than an interactive control. It does no
 
 The accompanying semantic data table provides a structured alternative for understanding the chart's values.
 
+### Animation and Reduced Motion
+
+When `animateOnView` is enabled, the line chart reveals its data series from left to right when it enters the viewport. Data markers appear after the line reveal completes.
+
+The animation respects the user's operating system reduced-motion preference. When reduced motion is enabled, the chart is displayed immediately without the entrance animation.
+
+If `animateOnView` is disabled (the default), the chart is displayed without animation.
+
 ## Responsive Behaviour
 
 The Line Chart is designed to remain usable across desktop, tablet, and mobile screen sizes.
@@ -185,7 +196,7 @@ The Line Chart is designed to remain usable across desktop, tablet, and mobile s
 - Axis labels use the project's typography tokens and text colour tokens.
 - The legend can wrap when space is limited.
 - The data table remains available to assistive technologies.
-- Reduced-motion preferences are respected.
+- Viewport-triggered animations respect reduced-motion preferences and do not interfere with chart readability.
 
 When testing at smaller viewport widths, verify that axis labels remain legible, chart content is not clipped, and horizontal scrolling works as expected.
 

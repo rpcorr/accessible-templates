@@ -220,6 +220,7 @@ export function FinancialDashboardExamples() {
               value: item.balance,
             }))}
             valueLabel="CAD"
+            animateOnView
           />
         </section>
       </div>

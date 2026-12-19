@@ -243,12 +243,46 @@
   }
 }
 
+/* Line chart entrance animation */
+.lineReveal {
+  transform: scaleX(0);
+  transform-box: fill-box;
+  transform-origin: left center;
+  transition: transform 1.8s ease-out;
+}
+
+.chartVisible .lineReveal {
+  transform: scaleX(1);
+}
+
+/* Reveal data markers after the lines have drawn */
+.animatedMarker {
+  opacity: 0;
+}
+
+.chartVisible .animatedMarker {
+  opacity: 1;
+  transition: opacity 0.3s ease 1.8s;
+}
+
+/* Respect reduced-motion preferences */
 @media (prefers-reduced-motion: reduce) {
   .chart,
   .chartInner,
   .svg {
     scroll-behavior: auto;
     animation: none;
+    transition: none;
+  }
+
+  .lineReveal {
+    transform: none;
+    transition: none;
+  }
+
+  .animatedMarker,
+  .chartVisible .animatedMarker {
+    opacity: 1;
     transition: none;
   }
 }

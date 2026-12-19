@@ -1,4 +1,4 @@
-import { useId } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import styles from './LineChart.module.css';
 
 export interface LineChartData {
@@ -55,6 +55,12 @@ export interface LineChartProps {
    * Optional class name for custom styling.
    */
   className?: string;
+
+  /**
+   * Whether to animate the chart lines when they enter the viewport.
+   * Defaults to false.
+   */
+  animateOnView?: boolean;
 }
 
 const CHART_WIDTH = 800;
@@ -163,8 +169,23 @@ export const LineChart = ({
   valueLabel,
   showGridLines = true,
   className,
+  animateOnView = false,
 }: LineChartProps) => {
   const uniqueId = useId();
+
+  const chartRef = useRef<HTMLDivElement>(null);
+
+  const [hasEnteredView, setHasEnteredView] = useState(false);
+
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(
+    () =>
+      typeof window !== 'undefined' &&
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+  );
+
+  const isChartVisible =
+    !animateOnView || prefersReducedMotion || hasEnteredView;
   const titleId = `${uniqueId}-title`;
   const descriptionId = `${uniqueId}-description`;
   const tableCaption = `${title} data`;
@@ -206,6 +227,56 @@ export const LineChart = ({
     ? 'Line chart. Category labels and numerical values are available in the accompanying data table.'
     : 'Line chart. No valid numerical data is available.';
 
+  useEffect(() => {
+    if (typeof window.matchMedia !== 'function') {
+      return;
+    }
+
+    const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    const handleChange = (event: MediaQueryListEvent) => {
+      setPrefersReducedMotion(event.matches);
+    };
+
+    mediaQuery.addEventListener('change', handleChange);
+
+    return () => {
+      mediaQuery.removeEventListener('change', handleChange);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!animateOnView || prefersReducedMotion || isChartVisible) {
+      return;
+    }
+
+    const chart = chartRef.current;
+
+    if (!chart) {
+      return;
+    }
+
+    if (!('IntersectionObserver' in window)) {
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setHasEnteredView(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.2 },
+    );
+
+    observer.observe(chart);
+
+    return () => {
+      observer.disconnect();
+    };
+  }, [animateOnView, prefersReducedMotion, isChartVisible]);
+
   return (
     <figure
       className={`${styles.container}${className ? ` ${className}` : ''}`}
@@ -245,15 +316,31 @@ export const LineChart = ({
         </ul>
       )}
 
-      <div className={styles.chart}>
+      <div ref={chartRef} className={styles.chart}>
         <div className={styles.chartInner}>
           <svg
-            className={styles.svg}
+            className={`${styles.svg} ${
+              isChartVisible ? styles.chartVisible : styles.chartHidden
+            }`}
             viewBox={`0 0 ${CHART_WIDTH} ${CHART_HEIGHT}`}
             role="img"
             aria-label={accessibleLabel}
           >
             <title id={`${titleId}-svg-title`}>{title}</title>
+
+            {animateOnView && (
+              <defs>
+                <clipPath id={`${uniqueId}-line-clip`}>
+                  <rect
+                    className={styles.lineReveal}
+                    x={PLOT_LEFT}
+                    y={PLOT_TOP}
+                    width={PLOT_WIDTH}
+                    height={PLOT_HEIGHT}
+                  />
+                </clipPath>
+              </defs>
+            )}
 
             {showGridLines &&
               ticks.map((tick, index) => {
@@ -310,19 +397,32 @@ export const LineChart = ({
 
                 return (
                   <g key={`series-${seriesIndex}`} className={seriesStyle}>
-                    {segments.map((segment, segmentIndex) => (
-                      <path
-                        key={`segment-${segmentIndex}`}
-                        className={`${styles.line} ${lineStyle}`}
-                        d={segment}
-                      />
-                    ))}
+                    {/* Animated data lines */}
+                    <g
+                      clipPath={
+                        animateOnView
+                          ? `url(#${uniqueId}-line-clip)`
+                          : undefined
+                      }
+                    >
+                      {segments.map((segment, segmentIndex) => (
+                        <path
+                          key={`segment-${segmentIndex}`}
+                          className={`${styles.line} ${lineStyle}`}
+                          d={segment}
+                          pathLength={1}
+                        />
+                      ))}
+                    </g>
 
+                    {/* Data markers */}
                     {values.map((value, index) =>
                       value === null ? null : (
                         <circle
                           key={`point-${index}`}
-                          className={styles.marker}
+                          className={`${styles.marker} ${
+                            animateOnView ? styles.animatedMarker : ''
+                          }`}
                           cx={xPositions[index]}
                           cy={getY(value)}
                           r={4}

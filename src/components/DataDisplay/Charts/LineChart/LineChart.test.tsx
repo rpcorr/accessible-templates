@@ -1,6 +1,40 @@
-import { render, screen, within } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { act, render, screen, within } from '@testing-library/react';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { LineChart } from './LineChart';
+import styles from './LineChart.module.css';
+
+const mockObserve = vi.fn();
+const mockDisconnect = vi.fn();
+
+let intersectionCallback: IntersectionObserverCallback;
+
+beforeEach(() => {
+  mockObserve.mockClear();
+  mockDisconnect.mockClear();
+
+  vi.stubGlobal(
+    'IntersectionObserver',
+    vi.fn(function (
+      this: IntersectionObserver,
+      callback: IntersectionObserverCallback,
+    ) {
+      intersectionCallback = callback;
+
+      Object.defineProperties(this, {
+        root: { value: null },
+        rootMargin: { value: '' },
+        thresholds: { value: [] },
+      });
+
+      this.observe = mockObserve;
+      this.disconnect = mockDisconnect;
+      this.unobserve = vi.fn();
+      this.takeRecords = vi.fn();
+
+      return this;
+    }),
+  );
+});
 
 describe('LineChart', () => {
   it('renders the chart title', () => {
@@ -212,5 +246,73 @@ describe('LineChart', () => {
         name: 'Value (%)',
       }),
     ).toBeInTheDocument();
+  });
+
+  it('does not enable animation by default', () => {
+    const { container } = render(
+      <LineChart
+        title="Monthly visitors"
+        data={[{ label: 'January', value: 120 }]}
+      />,
+    );
+
+    const svg = container.querySelector('svg');
+
+    expect(svg).toHaveClass(styles.chartVisible);
+    expect(container.querySelector('clipPath')).not.toBeInTheDocument();
+    expect(mockObserve).not.toHaveBeenCalled();
+  });
+
+  it('observes the chart when animateOnView is enabled', () => {
+    const { container } = render(
+      <LineChart
+        title="Monthly visitors"
+        data={[{ label: 'January', value: 120 }]}
+        animateOnView
+      />,
+    );
+
+    expect(container.querySelector('svg')).toHaveClass(styles.chartHidden);
+    expect(container.querySelector('clipPath')).toBeInTheDocument();
+    expect(mockObserve).toHaveBeenCalledTimes(1);
+
+    act(() => {
+      intersectionCallback(
+        [
+          {
+            isIntersecting: true,
+            target: container.querySelector('div')!,
+            boundingClientRect: {} as DOMRectReadOnly,
+            intersectionRatio: 1,
+            intersectionRect: {} as DOMRectReadOnly,
+            rootBounds: null,
+            time: 0,
+          },
+        ],
+        {} as IntersectionObserver,
+      );
+    });
+
+    expect(container.querySelector('svg')).toHaveClass(styles.chartVisible);
+    expect(mockDisconnect).toHaveBeenCalled();
+  });
+
+  it('displays the chart immediately when reduced motion is preferred', () => {
+    vi.stubGlobal('matchMedia', () => ({
+      matches: true,
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+    }));
+
+    const { container } = render(
+      <LineChart
+        title="Monthly visitors"
+        data={[{ label: 'January', value: 120 }]}
+        animateOnView
+      />,
+    );
+
+    expect(container.querySelector('svg')).toHaveClass(styles.chartVisible);
+    expect(mockObserve).not.toHaveBeenCalled();
   });
 });

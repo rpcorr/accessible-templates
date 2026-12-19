@@ -126,7 +126,7 @@ export const componentGroups: ComponentGroup[] = [
         name: 'Line Chart',
         path: '/data-display/line-chart',
         description:
-          'An accessible chart for displaying trends and changes in numerical values over time or across categories, with support for multiple data series, distinct line styles and markers, a series legend, axis labels, grid lines, and an accessible data table.',
+          'An accessible chart for displaying trends and changes in numerical values over time or across categories, with support for multiple data series, distinct line styles and markers, a series legend, axis labels, grid lines, optional left-to-right line reveal and data marker animations through animateOnView, reduced-motion support, and an accessible data table.',
       },
       {
         name: 'Pie Chart',
