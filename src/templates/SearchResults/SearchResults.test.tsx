@@ -38,7 +38,9 @@ describe('SearchResultsPage', () => {
     ).toBeInTheDocument();
 
     expect(
-      screen.getByText('Search Combobox, Pagination, Breadcrumbs and Status.'),
+      screen.getByText(
+        'Search Combobox, Pagination, Breadcrumbs, Status, and Loading Spinner.',
+      ),
     ).toBeInTheDocument();
   });
 
@@ -69,7 +71,7 @@ describe('SearchResultsPage', () => {
 
     expect(
       screen.getByText(
-        'Managing focus when users navigate between result pages.',
+        'Managing focus when users navigate between result pages after loading completes.',
       ),
     ).toBeInTheDocument();
   });
