@@ -30,6 +30,25 @@ export default function LineChartExamples() {
       </section>
 
       <section className="stack">
+        <h3>Animated Line Chart</h3>
+
+        <p>
+          Animate the line from left to right and reveal data markers when the
+          chart enters the viewport. The animation respects reduced-motion
+          preferences.
+        </p>
+
+        <LineChart
+          title="Monthly Website Visitors"
+          description="Website visitor totals for the first six months of the year, revealed as the chart enters the viewport."
+          data={monthlyVisitors}
+          valueLabel="visitors"
+          showGridLines
+          animateOnView
+        />
+      </section>
+
+      <section className="stack">
         <h3>Line Chart with Grid Lines</h3>
 
         <p>
@@ -61,6 +80,26 @@ export default function LineChartExamples() {
           data={monthlyVisitorCategories}
           datasets={websiteVisitsByYear}
           showGridLines
+        />
+      </section>
+
+      <section className="stack">
+        <h3>Animated Multiple Line Chart</h3>
+
+        <p>
+          Animate multiple data series from left to right as the chart enters
+          the viewport. Data markers appear alongside each line, while distinct
+          line styles help users distinguish between traffic sources. The
+          animation respects reduced-motion preferences.
+        </p>
+
+        <LineChart
+          title="Website Visits by Traffic Source"
+          description="Animated comparison of website visits from different traffic sources over four months."
+          data={monthlyVisitorCategories}
+          datasets={websiteVisitsByYear}
+          showGridLines
+          animateOnView
         />
       </section>
 
