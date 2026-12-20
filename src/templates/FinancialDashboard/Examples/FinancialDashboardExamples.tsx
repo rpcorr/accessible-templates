@@ -238,9 +238,9 @@ export function FinancialDashboardExamples() {
 
         <ProgressIndicator
           label="Savings goal progress"
-          value={savingsGoal.currentAmount}
+          value={Math.min(savingsGoal.currentAmount, savingsGoal.targetAmount)}
           max={savingsGoal.targetAmount}
-          variant="linear"
+          variant="circular"
           colour="success"
           showValue
           animateOnView
@@ -294,7 +294,7 @@ export function FinancialDashboardExamples() {
           const progressValue = Math.min(budget.spent, budget.limit);
           const percentage =
             budget.limit > 0
-              ? Math.round((budget.spent / budget.limit) * 100)
+              ? Math.min(Math.round((budget.spent / budget.limit) * 100), 100)
               : 0;
 
           return (
@@ -355,7 +355,10 @@ export function FinancialDashboardExamples() {
         {savingsGoals.map((goal) => {
           const percentage =
             goal.targetAmount > 0
-              ? Math.round((goal.currentAmount / goal.targetAmount) * 100)
+              ? Math.min(
+                  Math.round((goal.currentAmount / goal.targetAmount) * 100),
+                  100,
+                )
               : 0;
 
           const remaining = goal.targetAmount - goal.currentAmount;
@@ -371,7 +374,7 @@ export function FinancialDashboardExamples() {
 
               <ProgressIndicator
                 label={`${goal.name} progress`}
-                value={goal.currentAmount}
+                value={Math.min(goal.currentAmount, goal.targetAmount)}
                 max={goal.targetAmount}
                 variant="linear"
                 colour="success"
@@ -419,6 +422,7 @@ export function FinancialDashboardExamples() {
             value: item.balance,
           }))}
           valueLabel="CAD"
+          animateOnView
         />
       </section>
     </section>
