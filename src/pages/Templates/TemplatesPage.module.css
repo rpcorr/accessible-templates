@@ -1,5 +1,5 @@
 .intro {
-  max-width: 70ch;
+  font-size: var(--text-md);
 }
 
 .filterSummary {
