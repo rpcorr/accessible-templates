@@ -300,7 +300,7 @@ const NotFoundPage = lazy(() =>
 
 // Templates
 const RegistrationFormPage = lazy(() =>
-  import('./templates/RegistrationForm/RegistrationForm').then((m) => ({
+  import('./templates/RegistrationForm/').then((m) => ({
     default: m.RegistrationFormPage,
   })),
 );
