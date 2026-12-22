@@ -1,8 +1,8 @@
 import { PageLayout } from '../../components/PageLayout/PageLayout';
 import { SearchBox } from '../../components/FormControls/SearchBox/SearchBox';
 import { useComponentFilters } from '../../hooks/useComponentFilters';
-import { CategoryFilter } from './components/CategoryFilter';
-import { ComponentResults } from './components/ComponentResults';
+import { CategoryFilter } from './CategoryFilter';
+import { ComponentResults } from './ComponentResults';
 import styles from './ComponentsPage.module.css';
 
 export function ComponentsPage() {

@@ -10,7 +10,7 @@ const HomePage = lazy(() =>
   import('./pages/Home').then((m) => ({ default: m.HomePage })),
 );
 const ComponentsPage = lazy(() =>
-  import('./pages/ComponentsPage/ComponentsPage').then((m) => ({
+  import('./pages/Components/ComponentsPage').then((m) => ({
     default: m.ComponentsPage,
   })),
 );

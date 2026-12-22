@@ -1,9 +1,6 @@
-import {
-  categories,
-  type ComponentCategory,
-} from '../../../data/componentData';
-import { useHorizontalOverflow } from '../../../hooks/useHorizontalOverflow';
-import styles from '../ComponentsPage.module.css';
+import { categories, type ComponentCategory } from '../../data/componentData';
+import { useHorizontalOverflow } from '../../hooks/useHorizontalOverflow';
+import styles from './ComponentsPage.module.css';
 
 interface CategoryFilterProps {
   selectedCategories: ComponentCategory[];

@@ -1,6 +1,6 @@
-import type { ComponentGroup } from '../../../data/componentData';
+import type { ComponentGroup } from '../../data/componentData';
 import { ComponentGroupCard } from './ComponentGroupCard';
-import styles from '../ComponentsPage.module.css';
+import styles from './ComponentsPage.module.css';
 
 interface ComponentResultsProps {
   groups: ComponentGroup[];
