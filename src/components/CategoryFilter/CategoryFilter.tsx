@@ -1,23 +1,28 @@
-import { categories, type ComponentCategory } from '../../data/componentData';
+import { useId } from 'react';
 import { useHorizontalOverflow } from '../../hooks/useHorizontalOverflow';
-import styles from './ComponentsPage.module.css';
+import styles from './CategoryFilter.module.css';
 
-interface CategoryFilterProps {
-  selectedCategories: ComponentCategory[];
-  onToggleCategory: (category: ComponentCategory) => void;
-  onUpdateCategories: (categories: ComponentCategory[]) => void;
+interface CategoryFilterProps<T extends string> {
+  categories: readonly T[];
+  selectedCategories: T[];
+  onToggleCategory: (category: T) => void;
+  onUpdateCategories: (categories: T[]) => void;
+  heading?: string;
 }
 
-export function CategoryFilter({
+export function CategoryFilter<T extends string>({
+  categories,
   selectedCategories,
   onToggleCategory,
   onUpdateCategories,
-}: CategoryFilterProps) {
+  heading = 'Filter by category',
+}: CategoryFilterProps<T>) {
+  const headingId = useId();
   const { containerRef, showRightFade } = useHorizontalOverflow();
 
   return (
     <div className="stack">
-      <h2 id="category-filter-heading">Filter by category</h2>
+      <h2 id={headingId}>{heading}</h2>
 
       <div
         className={`${styles.filterListContainer} ${
@@ -28,7 +33,7 @@ export function CategoryFilter({
           className={styles.filters}
           ref={containerRef}
           role="group"
-          aria-labelledby="category-filter-heading"
+          aria-labelledby={headingId}
         >
           <button
             type="button"

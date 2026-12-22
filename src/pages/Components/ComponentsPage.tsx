@@ -1,7 +1,8 @@
 import { PageLayout } from '../../components/PageLayout/PageLayout';
 import { SearchBox } from '../../components/FormControls/SearchBox/SearchBox';
 import { useComponentFilters } from '../../hooks/useComponentFilters';
-import { CategoryFilter } from './CategoryFilter';
+import { categories } from '../../data/componentData';
+import { CategoryFilter } from '../../components/CategoryFilter/CategoryFilter';
 import { ComponentResults } from './ComponentResults';
 import styles from './ComponentsPage.module.css';
 
@@ -34,6 +35,7 @@ export function ComponentsPage() {
           />
 
           <CategoryFilter
+            categories={categories}
             selectedCategories={selectedCategories}
             onToggleCategory={toggleCategory}
             onUpdateCategories={updateCategories}
