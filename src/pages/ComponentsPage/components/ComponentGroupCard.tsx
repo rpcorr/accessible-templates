@@ -1,7 +1,7 @@
 import { Link } from 'react-router';
 
 import type { ComponentGroup } from '../../../data/componentData';
-import styles from '../ComponentPage.module.css';
+import styles from '../ComponentsPage.module.css';
 
 interface ComponentGroupCardProps {
   group: ComponentGroup;

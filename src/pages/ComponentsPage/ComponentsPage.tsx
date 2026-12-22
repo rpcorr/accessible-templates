@@ -3,9 +3,9 @@ import { SearchBox } from '../../components/FormControls/SearchBox/SearchBox';
 import { useComponentFilters } from '../../hooks/useComponentFilters';
 import { CategoryFilter } from './components/CategoryFilter';
 import { ComponentResults } from './components/ComponentResults';
-import styles from './ComponentPage.module.css';
+import styles from './ComponentsPage.module.css';
 
-export function ComponentPage() {
+export function ComponentsPage() {
   const {
     searchQuery,
     setSearchQuery,

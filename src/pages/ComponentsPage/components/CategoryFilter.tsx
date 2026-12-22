@@ -3,7 +3,7 @@ import {
   type ComponentCategory,
 } from '../../../data/componentData';
 import { useHorizontalOverflow } from '../../../hooks/useHorizontalOverflow';
-import styles from '../ComponentPage.module.css';
+import styles from '../ComponentsPage.module.css';
 
 interface CategoryFilterProps {
   selectedCategories: ComponentCategory[];

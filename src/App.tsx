@@ -9,9 +9,9 @@ import { navigationItems } from './data/navigationItems';
 const HomePage = lazy(() =>
   import('./pages/HomePage').then((m) => ({ default: m.HomePage })),
 );
-const ComponentPage = lazy(() =>
-  import('./pages/ComponentPage/ComponentPage').then((m) => ({
-    default: m.ComponentPage,
+const ComponentsPage = lazy(() =>
+  import('./pages/ComponentsPage/ComponentsPage').then((m) => ({
+    default: m.ComponentsPage,
   })),
 );
 
@@ -332,10 +332,10 @@ function App() {
 
         <Navigation items={currentNavigationItems} />
 
-        <Suspense fallback={<p>Loading component...</p>}>
+        <Suspense fallback={<p>Loading components...</p>}>
           <Routes>
             <Route path="/" element={<HomePage />} />
-            <Route path="/components" element={<ComponentPage />} />
+            <Route path="/components" element={<ComponentsPage />} />
 
             {/* Components */}
 

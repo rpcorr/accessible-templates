@@ -4,66 +4,88 @@ export function HomePage() {
   return (
     <main className="stack">
       <section aria-labelledby="home-heading">
-        <h2 id="home-heading">Accessible Components</h2>
+        <h2 id="home-heading">Accessible Components &amp; Templates</h2>
 
         <p>
           Explore a collection of reusable, accessible UI components and
-          patterns built with React, TypeScript, and modern web standards.
+          practical page templates built with React, TypeScript, and modern web
+          standards.
         </p>
 
         <p>
-          Accessibility is treated as a core requirement, with a focus on
-          semantic HTML, keyboard interaction, focus management, responsive
-          behaviour, and screen reader support.
-        </p>
-
-        <p>
-          <Link to="/components">Explore All Components</Link>
-        </p>
-      </section>
-
-      <section aria-labelledby="categories-heading">
-        <h3 id="categories-heading">Explore Component Categories</h3>
-
-        <p>
-          Browse the component library by category to find reusable, accessible
-          UI components and patterns.
+          Accessibility is treated as a core requirement throughout the project,
+          with a focus on semantic HTML, keyboard interaction, focus management,
+          responsive behaviour, and screen reader support.
         </p>
 
         <ul>
           <li>
-            <Link to="/components?category=Buttons+%26+Actions">
-              Buttons &amp; Actions
-            </Link>
+            <Link to="/components">Explore Accessible Components</Link>
           </li>
           <li>
-            <Link to="/components?category=Content+%26+Feedback">
-              Content &amp; Feedback
-            </Link>
-          </li>
-          <li>
-            <Link to="/components?category=Data+Display">Data Display</Link>
-          </li>
-          <li>
-            <Link to="/components?category=Form+Controls">Form Controls</Link>
-          </li>
-          <li>
-            <Link to="/components?category=Navigation">Navigation</Link>
-          </li>
-          <li>
-            <Link to="/components?category=Overlays+%26+Menus">
-              Overlays &amp; Menus
-            </Link>
+            <Link to="/templates">Explore Accessible Templates</Link>
           </li>
         </ul>
+      </section>
+
+      <section aria-labelledby="components-heading">
+        <h3 id="components-heading">Accessible Components</h3>
+
+        <p>
+          Browse a collection of reusable UI components and interaction patterns
+          designed to help developers build accessible web interfaces.
+        </p>
+
+        <p>
+          Components are organized into categories to make it easier to find the
+          functionality you need.
+        </p>
+
+        <ul>
+          <li>Buttons &amp; Actions</li>
+          <li>Content &amp; Feedback</li>
+          <li>Data Display</li>
+          <li>Form Controls</li>
+          <li>Navigation</li>
+          <li>Overlays &amp; Menus</li>
+        </ul>
+
+        <p>
+          <Link to="/components">Browse All Components</Link>
+        </p>
+      </section>
+
+      <section aria-labelledby="templates-heading">
+        <h3 id="templates-heading">Accessible Templates</h3>
+
+        <p>
+          Explore practical page templates that bring multiple accessible
+          components together to create complete interface experiences.
+        </p>
+
+        <p>
+          Templates demonstrate how individual components can work together in
+          common web application scenarios, with attention to usability,
+          consistent layouts, and accessible interactions.
+        </p>
+
+        <ul>
+          <li>Registration forms and data entry experiences</li>
+          <li>Search and results pages</li>
+          <li>Financial dashboards and data visualizations</li>
+        </ul>
+
+        <p>
+          <Link to="/templates">Browse All Templates</Link>
+        </p>
       </section>
 
       <section aria-labelledby="accessibility-heading">
         <h3 id="accessibility-heading">Accessibility First</h3>
 
         <p>
-          Components are designed with inclusive interaction and usability in
-          mind. Development and testing consider:
+          Accessibility is considered throughout design, development, and
+          testing. Components and templates are developed with attention to:
         </p>
 
         <ul>
@@ -73,6 +95,7 @@ export function HomePage() {
           <li>Screen reader compatibility</li>
           <li>Responsive layouts and behaviour</li>
           <li>Accessible form controls and validation</li>
+          <li>Reduced motion preferences</li>
         </ul>
 
         <p>
@@ -82,18 +105,19 @@ export function HomePage() {
       </section>
 
       <section aria-labelledby="documentation-heading">
-        <h3 id="documentation-heading">Component Documentation</h3>
+        <h3 id="documentation-heading">Documentation &amp; Examples</h3>
 
         <p>
-          Each component includes practical examples and documentation to help
-          developers understand its implementation and accessibility
-          considerations.
+          Each component and template includes practical examples and supporting
+          information to help developers understand its implementation and
+          accessibility considerations.
         </p>
 
         <ul>
           <li>Interactive examples and usage guidance</li>
           <li>Component properties and configuration</li>
           <li>Accessibility considerations and implementation details</li>
+          <li>Practical demonstrations of components working together</li>
         </ul>
       </section>
 
@@ -102,7 +126,7 @@ export function HomePage() {
 
         <p>
           This project uses React, TypeScript, Vite, CSS Modules, and Vitest to
-          develop, style, and test reusable UI components.
+          develop, style, and test reusable UI components and templates.
         </p>
       </section>
 
@@ -110,11 +134,19 @@ export function HomePage() {
         <h3 id="explore-heading">Explore the Library</h3>
 
         <p>
-          Browse the component collection, review the examples, and explore
-          practical approaches to building more accessible web interfaces.
+          Whether you're looking for an individual UI component or a more
+          complete page example, explore the library for practical approaches to
+          building accessible web interfaces.
         </p>
 
-        <Link to="/components">Browse the Component Library</Link>
+        <ul>
+          <li>
+            <Link to="/components">Browse the Component Library</Link>
+          </li>
+          <li>
+            <Link to="/templates">Browse the Template Library</Link>
+          </li>
+        </ul>
       </section>
     </main>
   );
