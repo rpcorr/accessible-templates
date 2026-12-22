@@ -19,7 +19,11 @@ export function TemplatesPage() {
   } = useTemplateFilters();
 
   return (
-    <PageLayout title="Templates" showCurrentBreadcrumb={false}>
+    <PageLayout
+      title="Templates"
+      showCurrentBreadcrumb={false}
+      parentLabel="Templates"
+    >
       <main className="stack">
         <p className={styles.intro}>
           Explore accessible page templates built with reusable UI components
