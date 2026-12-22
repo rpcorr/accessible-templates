@@ -3,7 +3,11 @@ import { SearchResultsExamples } from './Examples/SearchResultsExamples';
 
 export function SearchResultsPage() {
   return (
-    <PageLayout title="Search and Results Page">
+    <PageLayout
+      title="Search Results Form"
+      parentLabel="Templates"
+      parentHref="/templates"
+    >
       <p>
         An example search and results page that combines accessible search,
         pagination, breadcrumbs, status announcements, and loading feedback to

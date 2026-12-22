@@ -3,7 +3,11 @@ import { FinancialDashboardExamples } from './Examples/FinancialDashboardExample
 
 export function FinancialDashboardPage() {
   return (
-    <PageLayout title="Financial Dashboard">
+    <PageLayout
+      title="Financial Dashboard"
+      parentLabel="Templates"
+      parentHref="/templates"
+    >
       <p>
         An example financial dashboard that combines account summaries,
         financial charts, transaction tables, budget tracking, and savings goals

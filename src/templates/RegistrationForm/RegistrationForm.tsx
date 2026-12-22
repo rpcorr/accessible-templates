@@ -7,7 +7,11 @@ import {
 
 export function RegistrationFormPage() {
   return (
-    <PageLayout title="Registration Form">
+    <PageLayout
+      title="Registration Form"
+      parentLabel="Templates"
+      parentHref="/templates"
+    >
       <p>
         An example registration form that combines accessible form controls to
         collect personal information, validate user input, and provide clear
