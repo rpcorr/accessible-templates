@@ -1,13 +1,13 @@
 import { useEffect, useId, useRef, useState, type FormEvent } from 'react';
 
 import styles from './RegistrationFormExamples.module.css';
-import { Alert } from '../../components/ContentFeedback/Alert';
-import { Button } from '../../components/ButtonsActions/Button';
-import { Checkbox } from '../../components/FormControls/Checkbox';
-import { PasswordInput } from '../../components/FormControls/PasswordInput';
-import { Select } from '../../components/FormControls/Select';
-import { TextInput } from '../../components/FormControls/TextInput';
-import { Textarea } from '../../components/FormControls/Textarea';
+import { Alert } from '../../../components/ContentFeedback/Alert';
+import { Button } from '../../../components/ButtonsActions/Button';
+import { Checkbox } from '../../../components/FormControls/Checkbox';
+import { PasswordInput } from '../../../components/FormControls/PasswordInput';
+import { Select } from '../../../components/FormControls/Select';
+import { TextInput } from '../../../components/FormControls/TextInput';
+import { Textarea } from '../../../components/FormControls/Textarea';
 
 import {
   passwordRequirements,
@@ -18,7 +18,7 @@ import {
   type RegistrationFormValues,
 } from './registrationFormValidation';
 
-import { basicRegistrationConfig } from '../../data/registrationFormConfigs';
+import { basicRegistrationConfig } from '../../../data/registrationFormConfigs';
 
 type RegistrationFormExampleProps = {
   config?: RegistrationFormConfig;

@@ -1,4 +1,4 @@
-import type { RegistrationFormConfig } from '../templates/RegistrationForm/registrationFormValidation';
+import type { RegistrationFormConfig } from '../templates/RegistrationForm/Examples/registrationFormValidation';
 
 export const basicRegistrationConfig: RegistrationFormConfig = {
   fields: [
