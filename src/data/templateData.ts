@@ -37,78 +37,78 @@ export const templateGroups: TemplateGroup[] = [
           'Button',
         ],
       },
-      {
-        name: 'Contact & Support Form',
-        path: '/templates/contact-support',
-        description:
-          'A contact form with accessible fields, message validation and submission feedback.',
-        components: [
-          'Text Input',
-          'Email Input',
-          'Textarea',
-          'Select',
-          'Button',
-          'Toast',
-        ],
-      },
-      {
-        name: 'Booking Form',
-        path: '/templates/booking-form',
-        description:
-          'A booking workflow demonstrating date selection, form validation and confirmation.',
-        components: [
-          'Date Picker',
-          'Select',
-          'Radio Group',
-          'Text Input',
-          'Button',
-        ],
-      },
-      {
-        name: 'Job Application Form',
-        path: '/templates/job-application',
-        description:
-          'An application form demonstrating structured fields, file uploads and accessible validation.',
-        components: [
-          'Text Input',
-          'Email Input',
-          'Select',
-          'File Upload',
-          'Textarea',
-          'Button',
-        ],
-      },
+      //   {
+      //     name: 'Contact & Support Form',
+      //     path: '/templates/contact-support',
+      //     description:
+      //       'A contact form with accessible fields, message validation and submission feedback.',
+      //     components: [
+      //       'Text Input',
+      //       'Email Input',
+      //       'Textarea',
+      //       'Select',
+      //       'Button',
+      //       'Toast',
+      //     ],
+      //   },
+      //   {
+      //     name: 'Booking Form',
+      //     path: '/templates/booking-form',
+      //     description:
+      //       'A booking workflow demonstrating date selection, form validation and confirmation.',
+      //     components: [
+      //       'Date Picker',
+      //       'Select',
+      //       'Radio Group',
+      //       'Text Input',
+      //       'Button',
+      //     ],
+      //   },
+      //   {
+      //     name: 'Job Application Form',
+      //     path: '/templates/job-application',
+      //     description:
+      //       'An application form demonstrating structured fields, file uploads and accessible validation.',
+      //     components: [
+      //       'Text Input',
+      //       'Email Input',
+      //       'Select',
+      //       'File Upload',
+      //       'Textarea',
+      //       'Button',
+      //     ],
+      //   },
     ],
   },
-  {
-    category: 'User Interfaces',
-    description:
-      'Common account and application interfaces with accessible navigation and controls.',
-    templates: [
-      {
-        name: 'Settings Page',
-        path: '/templates/settings',
-        description:
-          'A settings interface with accessible preferences, toggles and grouped form controls.',
-        components: ['Tabs', 'Switch', 'Checkbox', 'Select', 'Button'],
-      },
-      {
-        name: 'User Profile & Account Page',
-        path: '/templates/user-profile',
-        description:
-          'A profile and account interface for displaying personal details and managing account information.',
-        components: ['Card', 'Tabs', 'Text Input', 'Avatar', 'Button'],
-      },
-    ],
-  },
+  //   {
+  //     category: 'User Interfaces',
+  //     description:
+  //       'Common account and application interfaces with accessible navigation and controls.',
+  //     templates: [
+  //       {
+  //         name: 'Settings Page',
+  //         path: '/templates/settings',
+  //         description:
+  //           'A settings interface with accessible preferences, toggles and grouped form controls.',
+  //         components: ['Tabs', 'Switch', 'Checkbox', 'Select', 'Button'],
+  //       },
+  //       {
+  //         name: 'User Profile & Account Page',
+  //         path: '/templates/user-profile',
+  //         description:
+  //           'A profile and account interface for displaying personal details and managing account information.',
+  //         components: ['Card', 'Tabs', 'Text Input', 'Avatar', 'Button'],
+  //       },
+  //     ],
+  //   },
   {
     category: 'Search & Discovery',
     description:
       'Interfaces for finding information, browsing content and discovering events.',
     templates: [
       {
-        name: 'Search & Results Page',
-        path: '/templates/search-results',
+        name: 'Search & Results Form',
+        path: '/templates/search-results-form',
         description:
           'A searchable results interface with filtering, pagination and accessible result announcements.',
         components: [
@@ -120,19 +120,19 @@ export const templateGroups: TemplateGroup[] = [
           'Status',
         ],
       },
-      {
-        name: 'Events Listing & Registration',
-        path: '/templates/events',
-        description:
-          'An events listing with search, filtering, event details and registration actions.',
-        components: [
-          'Card',
-          'Search Box',
-          'Date Picker',
-          'Pagination',
-          'Button',
-        ],
-      },
+      //   {
+      //     name: 'Events Listing & Registration',
+      //     path: '/templates/events',
+      //     description:
+      //       'An events listing with search, filtering, event details and registration actions.',
+      //     components: [
+      //       'Card',
+      //       'Search Box',
+      //       'Date Picker',
+      //       'Pagination',
+      //       'Button',
+      //     ],
+      //   },
     ],
   },
   {
@@ -153,20 +153,20 @@ export const templateGroups: TemplateGroup[] = [
           'Line Chart',
         ],
       },
-      {
-        name: 'User Management Dashboard',
-        path: '/templates/user-management',
-        description:
-          'An administrative dashboard for viewing, searching and managing user records.',
-        components: [
-          'Card',
-          'Search Box',
-          'Data Table',
-          'Pagination',
-          'Badge',
-          'Dialog',
-        ],
-      },
+      //   {
+      //     name: 'User Management Dashboard',
+      //     path: '/templates/user-management',
+      //     description:
+      //       'An administrative dashboard for viewing, searching and managing user records.',
+      //     components: [
+      //       'Card',
+      //       'Search Box',
+      //       'Data Table',
+      //       'Pagination',
+      //       'Badge',
+      //       'Dialog',
+      //     ],
+      //   },
     ],
   },
 ];
