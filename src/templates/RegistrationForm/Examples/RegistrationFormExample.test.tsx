@@ -1,7 +1,7 @@
 import {
   basicRegistrationConfig,
   extendedRegistrationConfig,
-} from '../../data/registrationFormConfigs';
+} from '../../../data/registrationFormConfigs';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { RegistrationFormExample } from './RegistrationFormExamples';

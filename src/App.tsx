@@ -15,6 +15,12 @@ const ComponentsPage = lazy(() =>
   })),
 );
 
+const TemplatesPage = lazy(() =>
+  import('./pages/Templates/TemplatesPage').then((m) => ({
+    default: m.TemplatesPage,
+  })),
+);
+
 const ButtonPage = lazy(() =>
   import('./pages/ButtonsActions/ButtonPage').then((m) => ({
     default: m.ButtonPage,
@@ -336,6 +342,7 @@ function App() {
           <Routes>
             <Route path="/" element={<HomePage />} />
             <Route path="/components" element={<ComponentsPage />} />
+            <Route path="/templates" element={<TemplatesPage />} />
 
             {/* Components */}
 
