@@ -306,13 +306,13 @@ const RegistrationFormPage = lazy(() =>
 );
 
 const SearchResultsPage = lazy(() =>
-  import('./templates/SearchResults/SearchResults').then((m) => ({
+  import('./templates/SearchResults/').then((m) => ({
     default: m.SearchResultsPage,
   })),
 );
 
 const FinancialDashboardPage = lazy(() =>
-  import('./templates/FinancialDashboard/FinancialDashboard').then((m) => ({
+  import('./templates/FinancialDashboard/').then((m) => ({
     default: m.FinancialDashboardPage,
   })),
 );
