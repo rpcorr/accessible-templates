@@ -163,8 +163,9 @@ export function FinancialDashboardExamples() {
       </div>
 
       <div className={styles.chartsGrid}>
+        {/* Left column: spans two rows */}
         <section
-          className={styles.chartCard}
+          className={`${styles.chartCard} ${styles.incomeChart}`}
           aria-labelledby={`${idPrefix}-income-heading`}
         >
           <h4 id={`${idPrefix}-income-heading`}>Monthly Income and Expenses</h4>
@@ -191,6 +192,7 @@ export function FinancialDashboardExamples() {
           />
         </section>
 
+        {/* Right column: first row */}
         <section
           className={styles.chartCard}
           aria-labelledby={`${idPrefix}-spending-heading`}
@@ -206,43 +208,48 @@ export function FinancialDashboardExamples() {
           />
         </section>
 
+        {/* Right column: second row */}
         <section
-          className={styles.chartCard}
-          aria-labelledby={`${idPrefix}-savings-heading`}
+          className={styles.goalCard}
+          aria-labelledby={`${idPrefix}-emergency-heading`}
         >
-          <h4 id={`${idPrefix}-savings-heading`}>Savings History</h4>
+          <h4 id={`${idPrefix}-emergency-heading`}>Emergency Fund</h4>
 
-          <LineChart
-            title="Savings Balance Over Time"
-            description="The savings balance increased from June through November."
-            data={savingsHistory.map((item) => ({
-              label: item.month,
-              value: item.balance,
-            }))}
-            valueLabel="CAD"
+          <p>
+            {formatCurrency(savingsGoal.currentAmount)} saved toward a goal of{' '}
+            {formatCurrency(savingsGoal.targetAmount)}.
+          </p>
+
+          <ProgressIndicator
+            label="Emergency fund progress"
+            value={Math.min(
+              savingsGoal.currentAmount,
+              savingsGoal.targetAmount,
+            )}
+            max={savingsGoal.targetAmount}
+            variant="circular"
+            colour="success"
+            showValue
             animateOnView
           />
         </section>
       </div>
 
+      {/* Full-width Savings History */}
       <section
-        className={styles.goalCard}
-        aria-labelledby={`${idPrefix}-goal-heading`}
+        className={styles.chartCard}
+        aria-labelledby={`${idPrefix}-savings-heading`}
       >
-        <h4 id={`${idPrefix}-goal-heading`}>{savingsGoal.name}</h4>
+        <h4 id={`${idPrefix}-savings-heading`}>Savings History</h4>
 
-        <p>
-          {formatCurrency(savingsGoal.currentAmount)} saved toward a goal of{' '}
-          {formatCurrency(savingsGoal.targetAmount)}.
-        </p>
-
-        <ProgressIndicator
-          label="Savings goal progress"
-          value={Math.min(savingsGoal.currentAmount, savingsGoal.targetAmount)}
-          max={savingsGoal.targetAmount}
-          variant="circular"
-          colour="success"
-          showValue
+        <LineChart
+          title="Savings Balance Over Time"
+          description="The savings balance increased from June through November."
+          data={savingsHistory.map((item) => ({
+            label: item.month,
+            value: item.balance,
+          }))}
+          valueLabel="CAD"
           animateOnView
         />
       </section>

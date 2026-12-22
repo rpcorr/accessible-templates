@@ -103,11 +103,9 @@
   font-size: 0.875rem;
 }
 
-/* .savingsGrid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-4);
-} */
+.incomeChart {
+  grid-row: span 2;
+}
 
 @media (max-width: 1024px) {
   .chartsGrid {
