@@ -7,7 +7,7 @@ import { ToastProvider } from './components/ContentFeedback/Toast';
 import { navigationItems } from './data/navigationItems';
 
 const HomePage = lazy(() =>
-  import('./pages/HomePage').then((m) => ({ default: m.HomePage })),
+  import('./pages/Home').then((m) => ({ default: m.HomePage })),
 );
 const ComponentsPage = lazy(() =>
   import('./pages/ComponentsPage/ComponentsPage').then((m) => ({
