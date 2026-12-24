@@ -78,8 +78,31 @@ export function TextareaPage() {
         <p>
           The optional character counter can be enabled using the{' '}
           <code>showCharacterCount</code> prop together with{' '}
-          <code>maxLength</code>. It displays the current number of characters
-          and the maximum allowed length, updating as the user types.
+          <code>maxLength</code>. It updates as the user types and supports two
+          display formats.
+        </p>
+
+        <ul>
+          <li>
+            <strong>Count:</strong> Displays the current number of characters
+            and the maximum allowed length (for example, "16 / 200 characters").
+          </li>
+          <li>
+            <strong>Remaining:</strong> Displays how many characters the user
+            can still enter (for example, "You have 194 characters remaining").
+          </li>
+        </ul>
+
+        <p>
+          The display format can be selected using the{' '}
+          <code>characterCountMode</code> prop, which accepts <code>count</code>{' '}
+          or <code>remaining</code>. The default is <code>count</code>.
+        </p>
+
+        <p>
+          The character count is associated with the textarea using{' '}
+          <code>aria-describedby</code> and is available to screen-reader users
+          without being announced continuously as the user types.
         </p>
 
         <h3>Rows and Auto-Resizing</h3>

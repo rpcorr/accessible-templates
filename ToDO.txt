@@ -106,6 +106,3 @@ Pattern	Implementation	Status
 Fieldset / Form Group	Group related form controls using semantic <fieldset> and <legend> elements, with appropriate accessible labelling. Demonstrate in Registration and Job Application Forms.	Planned
 Validation / Error Summary	Provide form-level validation, an accessible error summary, links to invalid fields, and associated inline error messages. Demonstrate in Registration and Job Application Forms.	Planned
 Confirm Password	Compare password and confirmation fields, provide accessible mismatch feedback, and prevent submission until both values match. Demonstrate in Registration Form using two Password Input components.	Planned
-
-
-You have 384 characters remaining

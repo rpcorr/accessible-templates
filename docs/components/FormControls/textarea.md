@@ -14,6 +14,7 @@ An accessible textarea component for multi-line text input, designed with semant
 - Supports minimum and maximum character limits.
 - Announces when the maximum character limit is reached through an accessible status message.
 - Provides an optional character counter when `showCharacterCount` is enabled and `maxLength` is provided.
+- Supports two character counter display formats: current count and remaining characters.
 - Updates the character count as users type.
 - Supports optional automatic height adjustment through the `autoResize` prop.
 - Automatically expands as content is entered and shrinks when content is removed.
@@ -37,7 +38,7 @@ The Textarea component:
 - Uses `aria-invalid` when an error is present.
 - Preserves native keyboard interaction.
 - Uses native HTML character limits through `maxLength` and `minLength`.
-- Makes the initial character count available to screen-reader users when the textarea receives focus.
+- Makes the character count available to screen-reader users when the textarea receives focus.
 - Avoids continuous live announcements when the character count changes, reducing unnecessary interruptions for screen-reader users.
 - Announces when the maximum character limit is reached without announcing on every keystroke.
 - Supports assistive technology through semantic HTML and ARIA attributes where required.
@@ -54,6 +55,8 @@ import { Textarea } from './components/FormControls/Textarea';
 
 Enable the optional character counter by setting `showCharacterCount` and providing a `maxLength`.
 
+By default, the counter displays the current character count and maximum character limit.
+
 ```tsx
 <Textarea
   id="biography"
@@ -65,9 +68,36 @@ Enable the optional character counter by setting `showCharacterCount` and provid
 />
 ```
 
-The counter displays the current character count and maximum character limit. It updates as the user types and is associated with the textarea for assistive technology.
+### Characters Remaining
 
-The initial character count is available to screen-reader users when the textarea receives focus. The counter does not use continuous live announcements.
+Use `characterCountMode="remaining"` to display the number of characters the user can still enter instead of the current count.
+
+```tsx
+<Textarea
+  id="biography"
+  label="Biography"
+  name="biography"
+  description="Tell us a little about yourself."
+  maxLength={384}
+  showCharacterCount
+  characterCountMode="remaining"
+/>
+```
+
+The counter displays a message such as:
+
+**You have 384 characters remaining.**
+
+The `characterCountMode` prop accepts the following values:
+
+| Value       | Description                                                                                                                |
+| ----------- | -------------------------------------------------------------------------------------------------------------------------- |
+| `count`     | Displays the current character count and maximum allowed length (for example, `16 / 200 characters`). This is the default. |
+| `remaining` | Displays the number of characters the user can still enter (for example, `You have 384 characters remaining`).             |
+
+Both formats update as the user types and are associated with the textarea for assistive technology.
+
+The character count is available to screen-reader users when the textarea receives focus. The counter does not use continuous live announcements.
 
 When the maximum character limit is reached, an accessible status message announces this information to screen-reader users. The browser prevents additional characters from being entered once the limit is reached.
 

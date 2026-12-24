@@ -28,6 +28,7 @@ type TextareaProps = {
   showCharacterCount?: boolean;
   autoResize?: boolean;
   maxAutoResizeHeight?: number;
+  characterCountMode?: 'count' | 'remaining';
 };
 
 export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
@@ -52,6 +53,7 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
       showCharacterCount = false,
       autoResize = false,
       maxAutoResizeHeight,
+      characterCountMode = 'count',
     },
     ref,
   ) => {
@@ -196,7 +198,11 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
 
         {showCharacterCount && maxLength !== undefined && (
           <p id={characterCountId} className={styles.characterCount}>
-            {characterCount} / {maxLength} characters
+            {characterCountMode === 'remaining'
+              ? `${Math.max(0, maxLength - characterCount)} ${
+                  maxLength - characterCount === 1 ? 'character' : 'characters'
+                } remaining`
+              : `${characterCount} / ${maxLength} characters`}
           </p>
         )}
 

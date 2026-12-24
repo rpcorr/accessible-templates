@@ -122,6 +122,24 @@ export function TextareaExamples() {
           ),
         },
         {
+          id: 'characters-remaining',
+          label: 'Characters Remaining',
+          content: (
+            <div className="stack">
+              <h4>Characters Remaining</h4>
+
+              <Textarea
+                label="Biography"
+                description="Tell us a little about yourself."
+                maxLength={200}
+                showCharacterCount
+                characterCountMode="remaining"
+                placeholder="Enter your biography..."
+              />
+            </div>
+          ),
+        },
+        {
           id: 'controlled',
           label: 'Controlled',
           content: (
