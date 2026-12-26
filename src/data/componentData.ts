@@ -153,6 +153,12 @@ export const componentGroups: ComponentGroup[] = [
           'An accessible component for presenting related items in ordered or unordered lists, with configurable list markers, custom styling, and support for rich content.',
       },
       {
+        name: 'Photo Gallery',
+        path: '/data-display/photo-gallery',
+        description:
+          'An accessible image gallery for displaying collections of photographs in grid, masonry, or justified layouts, with configurable column counts, optional image captions, an interactive lightbox for viewing larger images, optional hover zoom effects, responsive layouts, natural image dimension detection for justified layouts, and reduced-motion support.',
+      },
+      {
         name: 'Statistic',
         path: '/data-display/statistic',
         description:

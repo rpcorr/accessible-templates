@@ -1,0 +1,20 @@
+export type GalleryLayout = 'grid' | 'masonry' | 'justified';
+
+export interface GalleryImage {
+  src: string;
+  alt: string;
+  caption?: string;
+  title?: string;
+  width?: number;
+  height?: number;
+}
+
+export interface PhotoGalleryProps {
+  title: string;
+  images: GalleryImage[];
+  layout?: GalleryLayout;
+  columns?: 2 | 3 | 4;
+  showCaptions?: boolean;
+  enableLightbox?: boolean;
+  hoverZoom?: boolean;
+}

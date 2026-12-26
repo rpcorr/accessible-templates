@@ -1,0 +1,266 @@
+# Photo Gallery
+
+The `PhotoGallery` component provides an accessible way to display collections of photographs in grid, masonry, or justified layouts. It supports configurable column counts, optional captions, an interactive lightbox, and an optional image hover zoom effect.
+
+The component is designed with WCAG 2.2 Level AA accessibility requirements in mind.
+
+## Features
+
+- Three layout options: grid, masonry, and justified.
+- Configurable column counts.
+- Optional image captions.
+- Optional lightbox for viewing larger images.
+- Optional image hover zoom effect.
+- Keyboard-accessible lightbox controls.
+- Automatic detection of natural image dimensions for justified layouts.
+- Responsive layouts for different viewport sizes.
+- Empty-state message when no images are available.
+- Reduced-motion support.
+
+## Installation and Import
+
+Import the component and its associated types:
+
+```tsx
+import {
+  PhotoGallery,
+  type GalleryImage,
+  type GalleryLayout,
+  type PhotoGalleryProps,
+} from '@/components/DataDisplay/PhotoGallery';
+```
+
+Adjust the import path to match your project configuration.
+
+## Basic Usage
+
+```tsx
+import {
+  PhotoGallery,
+  type GalleryImage,
+} from '@/components/DataDisplay/PhotoGallery';
+
+const images: GalleryImage[] = [
+  {
+    src: '/images/mountain.jpg',
+    alt: 'Mountain landscape beneath a blue sky.',
+    caption: 'Mountain landscape',
+    title: 'Mountain Landscape',
+  },
+  {
+    src: '/images/forest.jpg',
+    alt: 'Sunlight filtering through a green forest.',
+    caption: 'Forest pathway',
+    title: 'Forest Pathway',
+  },
+];
+
+export function GalleryExample() {
+  return <PhotoGallery title="Nature Photography" images={images} />;
+}
+```
+
+By default, the gallery displays images in a three-column grid without captions or lightbox functionality.
+
+## Props
+
+| Prop             | Type                                 | Default  | Description                                               |
+| ---------------- | ------------------------------------ | -------- | --------------------------------------------------------- |
+| `title`          | `string`                             | Required | Gallery heading and accessible section label.             |
+| `images`         | `GalleryImage[]`                     | Required | Array of images to display.                               |
+| `layout`         | `'grid' \| 'masonry' \| 'justified'` | `'grid'` | Controls the gallery layout.                              |
+| `columns`        | `2 \| 3 \| 4`                        | `3`      | Number of columns for grid and masonry layouts.           |
+| `showCaptions`   | `boolean`                            | `false`  | Displays image captions when provided.                    |
+| `enableLightbox` | `boolean`                            | `false`  | Allows users to open images in a larger modal view.       |
+| `hoverZoom`      | `boolean`                            | `false`  | Enables an image zoom effect on hover and keyboard focus. |
+
+## GalleryImage Interface
+
+Each image is supplied as a `GalleryImage` object.
+
+```tsx
+export interface GalleryImage {
+  src: string;
+  alt: string;
+  caption?: string;
+  title?: string;
+  width?: number;
+  height?: number;
+}
+```
+
+| Property  | Type     | Required | Description                                   |
+| --------- | -------- | -------- | --------------------------------------------- |
+| `src`     | `string` | Yes      | Image source URL or path.                     |
+| `alt`     | `string` | Yes      | Alternative text describing the image.        |
+| `caption` | `string` | No       | Optional caption displayed beneath the image. |
+| `title`   | `string` | No       | Optional title used for the lightbox dialog.  |
+| `width`   | `number` | No       | Image's intrinsic width in pixels.            |
+| `height`  | `number` | No       | Image's intrinsic height in pixels.           |
+
+When image dimensions are not supplied, the component detects the image's natural dimensions after loading. This information is used when calculating justified layouts.
+
+## Layout Options
+
+### Grid
+
+Displays images in a consistent grid with configurable columns. Images use a consistent 4:3 aspect ratio and are cropped to fit.
+
+```tsx
+<PhotoGallery
+  title="Nature Photography"
+  images={images}
+  layout="grid"
+  columns={3}
+/>
+```
+
+### Masonry
+
+Displays images in columns while preserving their natural proportions. This layout works well for collections containing images with different dimensions.
+
+```tsx
+<PhotoGallery
+  title="Nature Photography"
+  images={images}
+  layout="masonry"
+  columns={3}
+/>
+```
+
+### Justified
+
+Arranges images into rows with a consistent target height. Image widths are calculated from their aspect ratios to fill completed rows.
+
+```tsx
+<PhotoGallery title="Nature Photography" images={images} layout="justified" />
+```
+
+The justified layout uses supplied image dimensions when available, or natural image dimensions detected after loading.
+
+## Captions
+
+Enable captions with the `showCaptions` prop. Captions are displayed beneath images when a `caption` value is provided.
+
+```tsx
+<PhotoGallery title="Nature Photography" images={images} showCaptions />
+```
+
+Captions provide additional context but do not replace meaningful alternative text.
+
+## Lightbox
+
+Enable the lightbox with the `enableLightbox` prop. Users can select an image to view a larger version in an accessible modal dialog.
+
+```tsx
+<PhotoGallery title="Nature Photography" images={images} enableLightbox />
+```
+
+The lightbox uses the project's `AccessibleModal` component to provide modal dialog behaviour and focus management.
+
+When available, the image's `title` is used as the dialog title. Otherwise, its alternative text is used.
+
+## Image Hover Zoom
+
+The optional `hoverZoom` prop enables a subtle zoom effect when users hover over an image.
+
+When the lightbox is enabled, keyboard users can also trigger the effect by focusing an image button.
+
+```tsx
+<PhotoGallery
+  title="Nature Photography"
+  images={images}
+  enableLightbox
+  hoverZoom
+/>
+```
+
+The zoom effect is disabled when the user has enabled the operating system's reduced-motion preference.
+
+## Responsive Behaviour
+
+The gallery adapts to different viewport sizes.
+
+- Desktop: Uses the configured column count.
+- Tablet: Grid and masonry layouts display two columns.
+- Mobile: Grid and masonry layouts display one column.
+
+The justified layout adjusts its target image height at different viewport sizes.
+
+## Accessibility
+
+The PhotoGallery component includes the following accessibility considerations:
+
+- Uses semantic section, heading, figure, and figcaption elements.
+- Provides an accessible section label using the gallery title.
+- Supports descriptive alternative text for images.
+- Uses native buttons for images that open the lightbox.
+- Provides descriptive button names identifying the image that can be enlarged.
+- Uses the accessible `AccessibleModal` component for lightbox interaction.
+- Supports keyboard interaction and focus management through the modal.
+- Restores focus to the image button when the lightbox closes.
+- Supports captions for additional image context.
+- Respects the user's reduced-motion preference by disabling the hover zoom effect.
+
+### Alternative Text Guidelines
+
+Provide meaningful alternative text for informative images.
+
+For example:
+
+```tsx
+{
+  src: '/images/mountain.jpg',
+  alt: 'Snow-covered mountain peaks reflected in a clear alpine lake.',
+}
+```
+
+For images that are purely decorative and do not convey additional information, use an empty alternative text value:
+
+```tsx
+{
+  src: '/images/decoration.jpg',
+  alt: '',
+}
+```
+
+### Keyboard Interaction
+
+When the lightbox is enabled:
+
+| Key           | Behaviour                                          |
+| ------------- | -------------------------------------------------- |
+| `Tab`         | Moves keyboard focus between interactive elements. |
+| `Shift + Tab` | Moves focus backwards.                             |
+| `Enter`       | Opens the selected image.                          |
+| `Space`       | Opens the selected image.                          |
+| `Escape`      | Closes the lightbox.                               |
+
+Focus returns to the image button that opened the lightbox when the dialog closes.
+
+## Usage Guidelines
+
+- Use grid layouts when consistent image presentation is important.
+- Use masonry layouts when images have varied proportions.
+- Use justified layouts when images should be arranged into rows.
+- Provide meaningful alternative text for informative images.
+- Enable captions when additional context is useful.
+- Enable the lightbox when users need to inspect images at a larger size.
+- Use hover zoom sparingly and ensure the gallery remains usable without pointer interaction.
+
+## Examples
+
+The Photo Gallery examples demonstrate:
+
+1. Basic grid gallery.
+2. Grid gallery with four columns.
+3. Masonry gallery.
+4. Justified gallery.
+5. Gallery with captions and lightbox.
+6. Image hover zoom.
+
+See `PhotoGalleryExamples.tsx` for working examples.
+
+## Accessibility Target
+
+Designed with WCAG 2.2 Level AA accessibility requirements in mind. Actual accessibility should be verified through automated testing, keyboard testing, and screen reader testing.

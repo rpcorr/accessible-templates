@@ -119,6 +119,11 @@ export const navigationItems: NavigationItem[] = [
             href: '/data-display/list',
           },
           {
+            id: 'photo-gallery',
+            label: 'Photo Gallery',
+            href: '/data-display/photo-gallery',
+          },
+          {
             id: 'statistic',
             label: 'Statistic',
             href: '/data-display/statistic',

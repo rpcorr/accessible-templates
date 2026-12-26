@@ -71,6 +71,13 @@ const ListPage = lazy(() =>
     default: m.ListPage,
   })),
 );
+
+const PhotoGalleryPage = lazy(() =>
+  import('./pages/DataDisplay/PhotoGalleryPage').then((m) => ({
+    default: m.PhotoGalleryPage,
+  })),
+);
+
 const StatisticPage = lazy(() => import('./pages/DataDisplay/StatisticPage'));
 const TablePage = lazy(() =>
   import('./pages/DataDisplay/TablePage').then((m) => ({
@@ -368,6 +375,10 @@ function App() {
             />
             <Route path="/data-display/card" element={<CardPage />} />
             <Route path="/data-display/list" element={<ListPage />} />
+            <Route
+              path="/data-display/photo-gallery"
+              element={<PhotoGalleryPage />}
+            />
             <Route path="/data-display/statistic" element={<StatisticPage />} />
             <Route path="/data-display/table" element={<TablePage />} />
 
