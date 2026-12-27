@@ -78,10 +78,13 @@ export function PhotoGallery({
   showCaptions = false,
   enableLightbox = false,
   hoverZoom = false,
+  animateOnView = false,
+  showOverlay = false,
 }: PhotoGalleryProps) {
   const [selectedImage, setSelectedImage] = useState<GalleryImage | null>(null);
 
   const triggerRef = useRef<HTMLButtonElement | null>(null);
+  const [visibleImages, setVisibleImages] = useState<Set<string>>(new Set());
 
   const galleryRef = useRef<HTMLDivElement | null>(null);
   const [containerWidth, setContainerWidth] = useState(0);
@@ -122,6 +125,45 @@ export function PhotoGallery({
 
     return () => observer.disconnect();
   }, []);
+
+  useEffect(() => {
+    if (!animateOnView) return;
+
+    const container = galleryRef.current;
+
+    if (!container) return;
+
+    const galleryItems = container.querySelectorAll<HTMLElement>(
+      '[data-gallery-image]',
+    );
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const imageId = entry.target.getAttribute('data-gallery-image');
+
+            if (imageId) {
+              setVisibleImages((previousImages) => {
+                const updatedImages = new Set(previousImages);
+                updatedImages.add(imageId);
+                return updatedImages;
+              });
+            }
+
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      {
+        threshold: 0.15,
+      },
+    );
+
+    galleryItems.forEach((item) => observer.observe(item));
+
+    return () => observer.disconnect();
+  }, [animateOnView, images]);
 
   const justifiedRows = useMemo(() => {
     if (layout !== 'justified' || containerWidth <= 0) {
@@ -185,11 +227,20 @@ export function PhotoGallery({
           const aspectRatio = getImageAspectRatio(image, imageDimensions);
 
           const imageWidth = aspectRatio * row.height;
+          const galleryImageIndex = images.indexOf(image);
+          const imageId = `image-${galleryImageIndex}`;
 
           return (
             <figure
               key={`${image.src}-${imageIndex}`}
-              className={styles.galleryItem}
+              data-gallery-image={imageId}
+              className={`${styles.galleryItem} ${
+                animateOnView
+                  ? `${styles.fadeIn} ${
+                      visibleImages.has(imageId) ? styles.isVisible : ''
+                    }`
+                  : ''
+              }`}
               style={{ width: imageWidth }}
             >
               {enableLightbox ? (
@@ -223,6 +274,12 @@ export function PhotoGallery({
               {showCaptions && image.caption && (
                 <figcaption>{image.caption}</figcaption>
               )}
+
+              {showOverlay && (image.title || image.caption) && (
+                <div className={styles.imageOverlay} aria-hidden="true">
+                  <span>{image.title || image.caption}</span>
+                </div>
+              )}
             </figure>
           );
         })}
@@ -245,21 +302,40 @@ export function PhotoGallery({
         >
           {layout === 'justified'
             ? renderJustifiedRows()
-            : images.map((image, index) => (
-                <figure
-                  key={`${image.src}-${index}`}
-                  className={styles.galleryItem}
-                >
-                  {enableLightbox ? (
-                    <button
-                      type="button"
-                      className={styles.imageButton}
-                      onClick={(event) => {
-                        triggerRef.current = event.currentTarget;
-                        setSelectedImage(image);
-                      }}
-                      aria-label={`Enlarge image: ${image.alt}`}
-                    >
+            : images.map((image, index) => {
+                const imageId = `image-${index}`;
+
+                return (
+                  <figure
+                    key={`${image.src}-${index}`}
+                    data-gallery-image={imageId}
+                    className={`${styles.galleryItem} ${
+                      animateOnView
+                        ? `${styles.fadeIn} ${
+                            visibleImages.has(imageId) ? styles.isVisible : ''
+                          }`
+                        : ''
+                    }`}
+                  >
+                    {enableLightbox ? (
+                      <button
+                        type="button"
+                        className={styles.imageButton}
+                        onClick={(event) => {
+                          triggerRef.current = event.currentTarget;
+                          setSelectedImage(image);
+                        }}
+                        aria-label={`Enlarge image: ${image.alt}`}
+                      >
+                        <img
+                          src={image.src}
+                          alt={image.alt}
+                          width={image.width}
+                          height={image.height}
+                          onLoad={(event) => handleImageLoad(image, event)}
+                        />
+                      </button>
+                    ) : (
                       <img
                         src={image.src}
                         alt={image.alt}
@@ -267,22 +343,19 @@ export function PhotoGallery({
                         height={image.height}
                         onLoad={(event) => handleImageLoad(image, event)}
                       />
-                    </button>
-                  ) : (
-                    <img
-                      src={image.src}
-                      alt={image.alt}
-                      width={image.width}
-                      height={image.height}
-                      onLoad={(event) => handleImageLoad(image, event)}
-                    />
-                  )}
+                    )}
 
-                  {showCaptions && image.caption && (
-                    <figcaption>{image.caption}</figcaption>
-                  )}
-                </figure>
-              ))}
+                    {showCaptions && image.caption && (
+                      <figcaption>{image.caption}</figcaption>
+                    )}
+                    {showOverlay && (image.title || image.caption) && (
+                      <div className={styles.imageOverlay} aria-hidden="true">
+                        <span>{image.title || image.caption}</span>
+                      </div>
+                    )}
+                  </figure>
+                );
+              })}
         </div>
       )}
 

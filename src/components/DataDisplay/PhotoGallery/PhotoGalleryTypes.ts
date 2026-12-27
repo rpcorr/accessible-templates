@@ -17,4 +17,6 @@ export interface PhotoGalleryProps {
   showCaptions?: boolean;
   enableLightbox?: boolean;
   hoverZoom?: boolean;
+  animateOnView?: boolean;
+  showOverlay?: boolean;
 }

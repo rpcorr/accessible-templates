@@ -101,6 +101,41 @@ export default function PhotoGalleryExamples() {
           hoverZoom
         />
       </section>
+
+      <section className="stack">
+        <h3>Image Overlay on Hover</h3>
+
+        <p>
+          Display an image title or caption in a dark overlay when hovering over
+          an image or focusing it with the keyboard.
+        </p>
+
+        <PhotoGallery
+          title="Nature Photography"
+          images={galleryImages}
+          layout="grid"
+          columns={3}
+          enableLightbox
+          showOverlay
+        />
+      </section>
+
+      <section className="stack">
+        <h3>Fade-in on Scroll</h3>
+
+        <p>
+          Images fade into view as they enter the viewport while scrolling. The
+          animation respects reduced-motion preferences.
+        </p>
+
+        <PhotoGallery
+          title="Nature Photography"
+          images={galleryImages}
+          layout="grid"
+          columns={3}
+          animateOnView
+        />
+      </section>
     </div>
   );
 }

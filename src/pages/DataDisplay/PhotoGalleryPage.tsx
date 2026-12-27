@@ -6,8 +6,9 @@ export function PhotoGalleryPage() {
       <p>
         An accessible image gallery for displaying collections of photographs in
         grid, masonry, or justified layouts. Supports optional image captions,
-        responsive layouts, and an interactive lightbox for viewing larger
-        versions of images.
+        responsive layouts, an interactive lightbox for viewing larger images,
+        hover zoom, image overlays, and fade-in animations when images enter the
+        viewport.
       </p>
 
       <p>
@@ -38,6 +39,14 @@ export function PhotoGalleryPage() {
           <li>
             Supports an optional image hover zoom effect through the{' '}
             <code>hoverZoom</code> prop.
+          </li>
+          <li>
+            Supports image title or caption overlays on hover and keyboard focus
+            through the <code>showOverlay</code> prop.
+          </li>
+          <li>
+            Supports optional fade-in animations as images enter the viewport
+            through the <code>animateOnView</code> prop.
           </li>
           <li>
             Uses supplied image dimensions or detects natural image dimensions
@@ -75,8 +84,12 @@ export function PhotoGalleryPage() {
             Supports image zoom on keyboard focus when the lightbox is enabled.
           </li>
           <li>
-            Respects the user's reduced-motion preference by disabling the zoom
-            effect.
+            Displays image overlays on keyboard focus when the lightbox is
+            enabled.
+          </li>
+          <li>
+            Respects reduced-motion preferences by disabling hover zoom, overlay
+            transitions, and fade-in animations.
           </li>
         </ul>
 
@@ -105,12 +118,24 @@ export function PhotoGalleryPage() {
           lightbox when users need to inspect images at a larger size.
         </p>
 
+        <p>
+          Use image overlays to display a title or caption visually when users
+          hover over or focus an image. Enable the lightbox to provide keyboard
+          focus for images that are not otherwise interactive.
+        </p>
+
+        <p>
+          Use fade-in animations sparingly to introduce images as they enter the
+          viewport. The gallery displays images without animation when reduced
+          motion is preferred.
+        </p>
+
         <h3>Examples</h3>
 
         <p>
           Explore the examples below to see the different layouts, configurable
-          columns, captions, lightbox functionality, hover zoom effect, and
-          responsive behaviour.
+          columns, captions, lightbox functionality, hover zoom, image overlays,
+          fade-in animations, and responsive behaviour.
         </p>
       </div>
 
