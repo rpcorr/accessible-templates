@@ -76,6 +76,7 @@ export function PhotoGallery({
   layout = 'grid',
   columns = 3,
   showCaptions = false,
+  revealCaption = false,
   enableLightbox = false,
   hoverZoom = false,
   hoverLift = false,
@@ -285,7 +286,7 @@ export function PhotoGallery({
                 />
               )}
 
-              {showCaptions && image.caption && (
+              {(showCaptions || revealCaption) && image.caption && (
                 <figcaption>{image.caption}</figcaption>
               )}
 
@@ -313,7 +314,8 @@ export function PhotoGallery({
           className={`${styles.galleryGrid} 
           ${styles[layout]} 
           ${hoverZoom ? styles.hoverZoom : ''} 
-          ${hoverLift ? styles.hoverLift : ''}`}
+          ${hoverLift ? styles.hoverLift : ''} 
+          ${revealCaption ? styles.revealCaption : ''}`}
           style={{ '--gallery-columns': columns } as React.CSSProperties}
         >
           {layout === 'justified'
@@ -368,7 +370,7 @@ export function PhotoGallery({
                       />
                     )}
 
-                    {showCaptions && image.caption && (
+                    {(showCaptions || revealCaption) && image.caption && (
                       <figcaption>{image.caption}</figcaption>
                     )}
                     {showOverlay && (image.title || image.caption) && (

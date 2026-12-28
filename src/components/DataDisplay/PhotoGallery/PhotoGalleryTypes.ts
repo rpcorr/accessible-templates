@@ -15,6 +15,7 @@ export interface PhotoGalleryProps {
   layout?: GalleryLayout;
   columns?: 2 | 3 | 4;
   showCaptions?: boolean;
+  revealCaption?: boolean;
   enableLightbox?: boolean;
   hoverZoom?: boolean;
   hoverLift?: boolean;

@@ -47,6 +47,7 @@ const mockImages: GalleryImage[] = [
   {
     src: '/image-1.jpg',
     alt: 'Mountain landscape',
+    caption: 'Beautiful nature scenery',
     width: 800,
     height: 600,
   },
@@ -189,6 +190,48 @@ describe('PhotoGallery', () => {
 
     expect(
       container.querySelector('[class*="hoverLift"]'),
+    ).not.toBeInTheDocument();
+  });
+
+  it('renders captions when revealCaption is enabled', () => {
+    render(
+      <PhotoGallery title="Nature Gallery" images={mockImages} revealCaption />,
+    );
+
+    expect(screen.getByText(mockImages[0].caption!)).toBeInTheDocument();
+  });
+
+  it('does not render captions when revealCaption is disabled and showCaptions is false', () => {
+    render(<PhotoGallery title="Nature Gallery" images={mockImages} />);
+
+    expect(screen.queryByText(mockImages[0].caption!)).not.toBeInTheDocument();
+  });
+
+  it('renders captions when showCaptions is enabled', () => {
+    render(
+      <PhotoGallery title="Nature Gallery" images={mockImages} showCaptions />,
+    );
+
+    expect(screen.getByText(mockImages[0].caption!)).toBeInTheDocument();
+  });
+
+  it('applies the caption reveal class when revealCaption is enabled', () => {
+    const { container } = render(
+      <PhotoGallery title="Nature Gallery" images={mockImages} revealCaption />,
+    );
+
+    expect(
+      container.querySelector('[class*="revealCaption"]'),
+    ).toBeInTheDocument();
+  });
+
+  it('does not apply the caption reveal class by default', () => {
+    const { container } = render(
+      <PhotoGallery title="Nature Gallery" images={mockImages} />,
+    );
+
+    expect(
+      container.querySelector('[class*="revealCaption"]'),
     ).not.toBeInTheDocument();
   });
 });

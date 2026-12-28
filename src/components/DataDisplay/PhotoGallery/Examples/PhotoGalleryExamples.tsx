@@ -141,6 +141,23 @@ export default function PhotoGalleryExamples() {
                     enableLightbox
                   />
                 </section>
+
+                <section className="stack">
+                  <h4>Caption Reveal</h4>
+                  <p>
+                    Captions slide into view over the bottom of an image when
+                    hovered or keyboard-focused. The effect respects
+                    reduced-motion preferences.
+                  </p>
+                  <PhotoGallery
+                    title="Nature Photography"
+                    images={galleryImages}
+                    layout="grid"
+                    columns={3}
+                    revealCaption
+                    enableLightbox
+                  />
+                </section>
               </div>
             ),
           },
