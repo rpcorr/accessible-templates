@@ -7,8 +7,8 @@ export function PhotoGalleryPage() {
         An accessible image gallery for displaying collections of photographs in
         grid, masonry, or justified layouts. Supports optional image captions,
         responsive layouts, an interactive lightbox for viewing larger images,
-        hover zoom, image overlays, fade-in animations on scroll, and staggered
-        entrance animations.
+        hover zoom, hover lift effects, image overlays, fade-in animations on
+        scroll, and staggered entrance animations.
       </p>
 
       <p>
@@ -39,6 +39,10 @@ export function PhotoGalleryPage() {
           <li>
             Supports an optional image hover zoom effect through the{' '}
             <code>hoverZoom</code> prop.
+          </li>
+          <li>
+            Supports an optional image hover lift effect with a subtle shadow
+            through the <code>hoverLift</code> prop.
           </li>
           <li>
             Supports image title or caption overlays on hover and keyboard focus
@@ -85,15 +89,17 @@ export function PhotoGalleryPage() {
           </li>
           <li>Supports captions to provide additional context for images.</li>
           <li>
-            Supports image zoom on keyboard focus when the lightbox is enabled.
+            Supports image zoom and lift effects on keyboard focus when the
+            lightbox is enabled.
           </li>
           <li>
             Displays image overlays on keyboard focus when the lightbox is
             enabled.
           </li>
           <li>
-            Respects reduced-motion preferences by disabling hover zoom, overlay
-            transitions, fade-in animations, and staggered entrance animations.
+            Respects reduced-motion preferences by disabling hover zoom, hover
+            lift transitions, overlay transitions, fade-in animations, and
+            staggered entrance animations.
           </li>
         </ul>
 
@@ -129,6 +135,12 @@ export function PhotoGalleryPage() {
         </p>
 
         <p>
+          Use hover zoom and hover lift effects sparingly to provide visual
+          feedback. Both effects support pointer hover and keyboard focus when
+          the lightbox is enabled.
+        </p>
+
+        <p>
           Use fade-in animations to introduce images as they enter the viewport.
           Use staggered entrance animations when a sequential presentation is
           desired. Both animation options respect reduced-motion preferences.
@@ -138,9 +150,9 @@ export function PhotoGalleryPage() {
 
         <p>
           Explore the examples below to see the different layouts, configurable
-          columns, captions, lightbox functionality, hover zoom, image overlays,
-          fade-in animations, staggered entrance animations, and responsive
-          behaviour.
+          columns, captions, lightbox functionality, hover zoom, hover lift,
+          image overlays, fade-in animations, staggered entrance animations, and
+          responsive behaviour.
         </p>
       </div>
 

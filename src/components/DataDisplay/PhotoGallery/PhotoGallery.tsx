@@ -78,6 +78,7 @@ export function PhotoGallery({
   showCaptions = false,
   enableLightbox = false,
   hoverZoom = false,
+  hoverLift = false,
   animateOnView = false,
   staggerAnimation = false,
   showOverlay = false,
@@ -310,7 +311,9 @@ export function PhotoGallery({
         <div
           ref={galleryRef}
           className={`${styles.galleryGrid} 
-          ${styles[layout]} ${hoverZoom ? styles.hoverZoom : ''}`}
+          ${styles[layout]} 
+          ${hoverZoom ? styles.hoverZoom : ''} 
+          ${hoverLift ? styles.hoverLift : ''}`}
           style={{ '--gallery-columns': columns } as React.CSSProperties}
         >
           {layout === 'justified'

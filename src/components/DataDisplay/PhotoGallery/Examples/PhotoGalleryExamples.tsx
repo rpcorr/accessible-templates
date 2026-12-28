@@ -127,6 +127,20 @@ export default function PhotoGalleryExamples() {
                     showOverlay
                   />
                 </section>
+
+                <section className="stack">
+                  <h4>Image Hover Lift</h4>
+                  <p>
+                    Images lift slightly and display a subtle shadow when
+                    hovered or keyboard-focused.
+                  </p>
+                  <PhotoGallery
+                    title="Image Hover Lift"
+                    images={galleryImages}
+                    hoverLift
+                    enableLightbox
+                  />
+                </section>
               </div>
             ),
           },

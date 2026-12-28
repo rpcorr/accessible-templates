@@ -173,4 +173,22 @@ describe('PhotoGallery', () => {
       expect(figure).toHaveClass(/fadeIn/);
     });
   });
+
+  it('enables the hover lift effect when hoverLift is true', () => {
+    const { container } = render(
+      <PhotoGallery title="Nature Gallery" images={mockImages} hoverLift />,
+    );
+
+    expect(container.querySelector('[class*="hoverLift"]')).toBeInTheDocument();
+  });
+
+  it('does not enable the hover lift effect by default', () => {
+    const { container } = render(
+      <PhotoGallery title="Nature Gallery" images={mockImages} />,
+    );
+
+    expect(
+      container.querySelector('[class*="hoverLift"]'),
+    ).not.toBeInTheDocument();
+  });
 });
