@@ -77,6 +77,8 @@ export function PhotoGallery({
   columns = 3,
   showCaptions = false,
   revealCaption = false,
+  enableCategoryFilter = false,
+  animateFilterChanges = false,
   enableLightbox = false,
   hoverZoom = false,
   hoverLift = false,
@@ -96,6 +98,31 @@ export function PhotoGallery({
   const [imageDimensions, setImageDimensions] = useState<
     Record<string, { width: number; height: number }>
   >({});
+  const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
+  const [pendingCategory, setPendingCategory] = useState<
+    string | null | undefined
+  >(undefined);
+  const [isFilterFadingOut, setIsFilterFadingOut] = useState(false);
+
+  const categories = useMemo(
+    () =>
+      Array.from(
+        new Set(
+          images
+            .map((image) => image.category)
+            .filter((category): category is string => Boolean(category)),
+        ),
+      ).sort((a, b) => a.localeCompare(b)),
+    [images],
+  );
+
+  const filteredImages = useMemo(
+    () =>
+      selectedCategory === null
+        ? images
+        : images.filter((image) => image.category === selectedCategory),
+    [images, selectedCategory],
+  );
 
   useEffect(() => {
     const container = galleryRef.current;
@@ -169,7 +196,7 @@ export function PhotoGallery({
   }, [
     animateOnView,
     staggerAnimation,
-    images,
+    filteredImages,
     layout,
     containerWidth,
     imageDimensions,
@@ -181,7 +208,7 @@ export function PhotoGallery({
     }
 
     return calculateJustifiedRows(
-      images,
+      filteredImages,
       containerWidth,
       targetHeight,
       galleryGap,
@@ -189,7 +216,7 @@ export function PhotoGallery({
     );
   }, [
     layout,
-    images,
+    filteredImages,
     containerWidth,
     targetHeight,
     galleryGap,
@@ -198,6 +225,32 @@ export function PhotoGallery({
 
   function closeLightbox() {
     setSelectedImage(null);
+  }
+
+  function handleCategoryChange(category: string | null) {
+    if (category === selectedCategory || pendingCategory !== undefined) {
+      return;
+    }
+
+    setPendingCategory(category);
+    setIsFilterFadingOut(true);
+  }
+
+  function handleGalleryTransitionEnd(
+    event: React.TransitionEvent<HTMLDivElement>,
+  ) {
+    if (
+      event.target !== event.currentTarget ||
+      event.propertyName !== 'opacity' ||
+      !isFilterFadingOut ||
+      pendingCategory === undefined
+    ) {
+      return;
+    }
+
+    setSelectedCategory(pendingCategory);
+    setPendingCategory(undefined);
+    setIsFilterFadingOut(false);
   }
 
   function handleImageLoad(
@@ -237,7 +290,7 @@ export function PhotoGallery({
           const aspectRatio = getImageAspectRatio(image, imageDimensions);
 
           const imageWidth = aspectRatio * row.height;
-          const galleryImageIndex = images.indexOf(image);
+          const galleryImageIndex = filteredImages.indexOf(image);
           const imageId = `image-${galleryImageIndex}`;
 
           return (
@@ -306,26 +359,68 @@ export function PhotoGallery({
     <section className={styles.gallery} aria-label={title}>
       <h2 className={styles.galleryTitle}>{title}</h2>
 
-      {images.length === 0 ? (
-        <p role="status">No images available.</p>
+      <p className={styles.srOnly} role="status" aria-live="polite">
+        {selectedCategory === null ? 'All' : selectedCategory} selected.{' '}
+        {filteredImages.length}{' '}
+        {filteredImages.length === 1 ? 'image' : 'images'} displayed.
+      </p>
+
+      {enableCategoryFilter && categories.length > 0 && (
+        <div
+          className={styles.categoryFilters}
+          role="group"
+          aria-label="Filter images by category"
+        >
+          <button
+            type="button"
+            className={styles.categoryFilter}
+            aria-pressed={selectedCategory === null}
+            onClick={() => handleCategoryChange(null)}
+          >
+            All
+          </button>
+
+          {categories.map((category) => (
+            <button
+              key={category}
+              type="button"
+              className={styles.categoryFilter}
+              aria-pressed={selectedCategory === category}
+              onClick={() => handleCategoryChange(category)}
+            >
+              {category}
+            </button>
+          ))}
+        </div>
+      )}
+
+      {filteredImages.length === 0 ? (
+        <p role="status">
+          {images.length === 0
+            ? 'No images available.'
+            : 'No images found in this category.'}
+        </p>
       ) : (
         <div
           ref={galleryRef}
+          onTransitionEnd={handleGalleryTransitionEnd}
+          data-filter-fading-out={isFilterFadingOut || undefined}
           className={`${styles.galleryGrid} 
           ${styles[layout]} 
           ${hoverZoom ? styles.hoverZoom : ''} 
           ${hoverLift ? styles.hoverLift : ''} 
-          ${revealCaption ? styles.revealCaption : ''}`}
+          ${revealCaption ? styles.revealCaption : ''}
+          ${animateFilterChanges ? styles.filterAnimation : ''}`}
           style={{ '--gallery-columns': columns } as React.CSSProperties}
         >
           {layout === 'justified'
             ? renderJustifiedRows()
-            : images.map((image, index) => {
+            : filteredImages.map((image, index) => {
                 const imageId = `image-${index}`;
 
                 return (
                   <figure
-                    key={`${image.src}-${index}`}
+                    key={image.src}
                     data-gallery-image={imageId}
                     className={`${styles.galleryItem} ${
                       animateOnView || staggerAnimation

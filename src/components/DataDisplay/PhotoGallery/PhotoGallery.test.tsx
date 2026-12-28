@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 
 import { PhotoGallery } from './PhotoGallery';
 import type { GalleryImage } from './PhotoGalleryTypes';
@@ -48,18 +48,23 @@ const mockImages: GalleryImage[] = [
     src: '/image-1.jpg',
     alt: 'Mountain landscape',
     caption: 'Beautiful nature scenery',
+    category: 'Mountains',
     width: 800,
     height: 600,
   },
   {
     src: '/image-2.jpg',
     alt: 'Forest landscape',
+    caption: 'Lush green forest',
+    category: 'Forests',
     width: 800,
     height: 600,
   },
   {
     src: '/image-3.jpg',
     alt: 'Coastal landscape',
+    caption: 'Sandy beach with clear water',
+    category: 'Coasts',
     width: 800,
     height: 600,
   },
@@ -233,5 +238,104 @@ describe('PhotoGallery', () => {
     expect(
       container.querySelector('[class*="revealCaption"]'),
     ).not.toBeInTheDocument();
+  });
+
+  it('renders category filter buttons when enabled', () => {
+    render(
+      <PhotoGallery
+        title="Nature Gallery"
+        images={mockImages}
+        enableCategoryFilter
+      />,
+    );
+
+    expect(
+      screen.getByRole('group', { name: 'Filter images by category' }),
+    ).toBeInTheDocument();
+
+    expect(screen.getByRole('button', { name: 'All' })).toBeInTheDocument();
+    expect(
+      screen.getByRole('button', { name: 'Mountains' }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Forests' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Coasts' })).toBeInTheDocument();
+  });
+
+  it('does not render category filters by default', () => {
+    render(<PhotoGallery title="Nature Gallery" images={mockImages} />);
+
+    expect(
+      screen.queryByRole('group', { name: 'Filter images by category' }),
+    ).not.toBeInTheDocument();
+  });
+
+  it('selects All by default', () => {
+    render(
+      <PhotoGallery
+        title="Nature Gallery"
+        images={mockImages}
+        enableCategoryFilter
+      />,
+    );
+
+    expect(screen.getByRole('button', { name: 'All' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+  });
+
+  it('filters images by the selected category', () => {
+    render(
+      <PhotoGallery
+        title="Nature Gallery"
+        images={mockImages}
+        enableCategoryFilter
+      />,
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: 'Mountains' }));
+
+    expect(screen.getByAltText('Mountain landscape')).toBeInTheDocument();
+    expect(screen.queryByAltText('Forest landscape')).not.toBeInTheDocument();
+    expect(screen.queryByAltText('Coastal landscape')).not.toBeInTheDocument();
+  });
+
+  it('restores all images when the All filter is selected', () => {
+    render(
+      <PhotoGallery
+        title="Nature Gallery"
+        images={mockImages}
+        enableCategoryFilter
+      />,
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: 'Mountains' }));
+    fireEvent.click(screen.getByRole('button', { name: 'All' }));
+
+    expect(screen.getByAltText('Mountain landscape')).toBeInTheDocument();
+    expect(screen.getByAltText('Forest landscape')).toBeInTheDocument();
+    expect(screen.getByAltText('Coastal landscape')).toBeInTheDocument();
+  });
+
+  it('updates the pressed state when a category is selected', () => {
+    render(
+      <PhotoGallery
+        title="Nature Gallery"
+        images={mockImages}
+        enableCategoryFilter
+      />,
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: 'Forests' }));
+
+    expect(screen.getByRole('button', { name: 'Forests' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+
+    expect(screen.getByRole('button', { name: 'All' })).toHaveAttribute(
+      'aria-pressed',
+      'false',
+    );
   });
 });

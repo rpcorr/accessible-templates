@@ -6,10 +6,11 @@ export function PhotoGalleryPage() {
       <p>
         An accessible image gallery for displaying collections of photographs in
         grid, masonry, or justified layouts. Supports optional image captions,
-        caption reveal on hover and keyboard focus, responsive layouts, an
-        interactive lightbox for viewing larger images, hover zoom, hover lift
-        effects, image overlays, fade-in animations on scroll, and staggered
-        entrance animations.
+        caption reveal on hover and keyboard focus, category filtering,
+        responsive layouts, an interactive lightbox for viewing larger images,
+        hover zoom, hover lift effects, image overlays, fade-in animations on
+        scroll, staggered entrance animations, and animated category filter
+        transitions.
       </p>
 
       <p>
@@ -36,6 +37,15 @@ export function PhotoGalleryPage() {
           <li>
             Supports captions that slide into view on hover and keyboard focus
             through the <code>revealCaption</code> prop.
+          </li>
+          <li>
+            Supports category-based image filtering through the{' '}
+            <code>enableCategoryFilter</code> prop, with an All button to
+            restore the complete gallery.
+          </li>
+          <li>
+            Supports optional fade-out and fade-in transitions when changing
+            categories through the <code>animateFilterChanges</code> prop.
           </li>
           <li>
             Supports an optional lightbox for viewing larger images through the{' '}
@@ -92,6 +102,10 @@ export function PhotoGalleryPage() {
             Supports keyboard interaction and focus management through the
             modal.
           </li>
+          <li>
+            Uses native category filter buttons with <code>aria-pressed</code>{' '}
+            to communicate the currently selected category.
+          </li>
           <li>Supports captions to provide additional context for images.</li>
           <li>
             Supports caption reveal on keyboard focus when the lightbox is
@@ -108,7 +122,8 @@ export function PhotoGalleryPage() {
           <li>
             Respects reduced-motion preferences by disabling caption reveal
             transitions, hover zoom, hover lift transitions, overlay
-            transitions, fade-in animations, and staggered entrance animations.
+            transitions, fade-in animations, staggered entrance animations, and
+            category filter transitions.
           </li>
         </ul>
 
@@ -130,6 +145,18 @@ export function PhotoGalleryPage() {
           layouts work well for consistent image presentation, masonry layouts
           accommodate varied image proportions, and justified layouts arrange
           images into rows.
+        </p>
+
+        <p>
+          Enable category filtering when images belong to distinct categories
+          and users need to narrow the collection. Provide a category for each
+          image that should appear in a filter category.
+        </p>
+
+        <p>
+          Enable animated category filter transitions when a subtle visual
+          transition between filtered collections is desired. These transitions
+          respect reduced-motion preferences.
         </p>
 
         <p>
@@ -161,9 +188,10 @@ export function PhotoGalleryPage() {
 
         <p>
           Explore the examples below to see the different layouts, configurable
-          columns, captions, caption reveal, lightbox functionality, hover zoom,
-          hover lift, image overlays, fade-in animations, staggered entrance
-          animations, and responsive behaviour.
+          columns, captions, caption reveal, category filtering and animated
+          filter transitions, lightbox functionality, hover zoom, hover lift,
+          image overlays, fade-in animations, staggered entrance animations, and
+          responsive behaviour.
         </p>
       </div>
 

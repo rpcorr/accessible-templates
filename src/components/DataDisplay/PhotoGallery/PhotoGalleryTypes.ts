@@ -5,6 +5,7 @@ export interface GalleryImage {
   alt: string;
   caption?: string;
   title?: string;
+  category?: string;
   width?: number;
   height?: number;
 }
@@ -16,10 +17,12 @@ export interface PhotoGalleryProps {
   columns?: 2 | 3 | 4;
   showCaptions?: boolean;
   revealCaption?: boolean;
+  enableCategoryFilter?: boolean;
   enableLightbox?: boolean;
   hoverZoom?: boolean;
   hoverLift?: boolean;
   animateOnView?: boolean;
   showOverlay?: boolean;
   staggerAnimation?: boolean;
+  animateFilterChanges?: boolean;
 }

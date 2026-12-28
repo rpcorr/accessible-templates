@@ -1,6 +1,6 @@
 # Photo Gallery
 
-The `PhotoGallery` component provides an accessible way to display collections of photographs in grid, masonry, or justified layouts. It supports configurable column counts, optional captions, caption reveal effects, an interactive lightbox, image hover zoom, hover lift effects, image overlays, fade-in animations when images enter the viewport, and staggered entrance animations.
+The `PhotoGallery` component provides an accessible way to display collections of photographs in grid, masonry, or justified layouts. It supports configurable column counts, optional captions, caption reveal effects, category filtering, animated category filter transitions, an interactive lightbox, image hover zoom, hover lift effects, image overlays, fade-in animations when images enter the viewport, and staggered entrance animations.
 
 The component is designed with WCAG 2.2 Level AA accessibility requirements in mind.
 
@@ -10,6 +10,8 @@ The component is designed with WCAG 2.2 Level AA accessibility requirements in m
 - Configurable column counts.
 - Optional image captions.
 - Optional caption reveal effect that slides captions into view on hover and keyboard focus.
+- Optional category filtering with native buttons and an All option.
+- Optional fade-out and fade-in transitions when changing image categories.
 - Optional lightbox for viewing larger images.
 - Optional image hover zoom effect.
 - Optional image hover lift effect with a subtle shadow.
@@ -51,12 +53,14 @@ const images: GalleryImage[] = [
     alt: 'Mountain landscape beneath a blue sky.',
     caption: 'Mountain landscape',
     title: 'Mountain Landscape',
+    category: 'Mountains',
   },
   {
     src: '/images/forest.jpg',
     alt: 'Sunlight filtering through a green forest.',
     caption: 'Forest pathway',
     title: 'Forest Pathway',
+    category: 'Forests',
   },
 ];
 
@@ -65,24 +69,26 @@ export function GalleryExample() {
 }
 ```
 
-By default, the gallery displays images in a three-column grid without captions, caption reveal, lightbox functionality, hover zoom, hover lift, overlays, or entrance animations.
+By default, the gallery displays images in a three-column grid without captions, caption reveal, category filtering, lightbox functionality, hover zoom, hover lift, overlays, or entrance animations.
 
 ## Props
 
-| Prop               | Type                                 | Default  | Description                                                                    |
-| ------------------ | ------------------------------------ | -------- | ------------------------------------------------------------------------------ |
-| `title`            | `string`                             | Required | Gallery heading and accessible section label.                                  |
-| `images`           | `GalleryImage[]`                     | Required | Array of images to display.                                                    |
-| `layout`           | `'grid' \| 'masonry' \| 'justified'` | `'grid'` | Controls the gallery layout.                                                   |
-| `columns`          | `2 \| 3 \| 4`                        | `3`      | Number of columns for grid and masonry layouts.                                |
-| `showCaptions`     | `boolean`                            | `false`  | Displays image captions when provided.                                         |
-| `revealCaption`    | `boolean`                            | `false`  | Reveals image captions over the image on hover and keyboard focus.             |
-| `enableLightbox`   | `boolean`                            | `false`  | Allows users to open images in a larger modal view.                            |
-| `hoverZoom`        | `boolean`                            | `false`  | Enables an image zoom effect on hover and keyboard focus.                      |
-| `hoverLift`        | `boolean`                            | `false`  | Enables an image lift effect with a subtle shadow on hover and keyboard focus. |
-| `showOverlay`      | `boolean`                            | `false`  | Displays an image title or caption in a visual overlay.                        |
-| `animateOnView`    | `boolean`                            | `false`  | Enables a fade-in animation when images enter the viewport.                    |
-| `staggerAnimation` | `boolean`                            | `false`  | Enables fade-in animations with sequential delays between images.              |
+| Prop                   | Type                                 | Default  | Description                                                                                         |
+| ---------------------- | ------------------------------------ | -------- | --------------------------------------------------------------------------------------------------- |
+| `title`                | `string`                             | Required | Gallery heading and accessible section label.                                                       |
+| `images`               | `GalleryImage[]`                     | Required | Array of images to display.                                                                         |
+| `layout`               | `'grid' \| 'masonry' \| 'justified'` | `'grid'` | Controls the gallery layout.                                                                        |
+| `columns`              | `2 \| 3 \| 4`                        | `3`      | Number of columns for grid and masonry layouts.                                                     |
+| `showCaptions`         | `boolean`                            | `false`  | Displays image captions when provided.                                                              |
+| `revealCaption`        | `boolean`                            | `false`  | Reveals image captions over the image on hover and keyboard focus.                                  |
+| `enableCategoryFilter` | `boolean`                            | `false`  | Enables category filter buttons, including an All option.                                           |
+| `animateFilterChanges` | `boolean`                            | `false`  | Enables fade-out and fade-in transitions when changing categories. Requires `enableCategoryFilter`. |
+| `enableLightbox`       | `boolean`                            | `false`  | Allows users to open images in a larger modal view.                                                 |
+| `hoverZoom`            | `boolean`                            | `false`  | Enables an image zoom effect on hover and keyboard focus.                                           |
+| `hoverLift`            | `boolean`                            | `false`  | Enables an image lift effect with a subtle shadow on hover and keyboard focus.                      |
+| `showOverlay`          | `boolean`                            | `false`  | Displays an image title or caption in a visual overlay.                                             |
+| `animateOnView`        | `boolean`                            | `false`  | Enables a fade-in animation when images enter the viewport.                                         |
+| `staggerAnimation`     | `boolean`                            | `false`  | Enables fade-in animations with sequential delays between images.                                   |
 
 ## GalleryImage Interface
 
@@ -94,19 +100,21 @@ export interface GalleryImage {
   alt: string;
   caption?: string;
   title?: string;
+  category?: string;
   width?: number;
   height?: number;
 }
 ```
 
-| Property  | Type     | Required | Description                                                    |
-| --------- | -------- | -------- | -------------------------------------------------------------- |
-| `src`     | `string` | Yes      | Image source URL or path.                                      |
-| `alt`     | `string` | Yes      | Alternative text describing the image.                         |
-| `caption` | `string` | No       | Optional caption displayed beneath or over the image.          |
-| `title`   | `string` | No       | Optional title used for the lightbox dialog and image overlay. |
-| `width`   | `number` | No       | Image's intrinsic width in pixels.                             |
-| `height`  | `number` | No       | Image's intrinsic height in pixels.                            |
+| Property   | Type     | Required | Description                                                    |
+| ---------- | -------- | -------- | -------------------------------------------------------------- |
+| `src`      | `string` | Yes      | Image source URL or path.                                      |
+| `alt`      | `string` | Yes      | Alternative text describing the image.                         |
+| `caption`  | `string` | No       | Optional caption displayed beneath or over the image.          |
+| `title`    | `string` | No       | Optional title used for the lightbox dialog and image overlay. |
+| `category` | `string` | No       | Optional category used to group and filter images.             |
+| `width`    | `number` | No       | Image's intrinsic width in pixels.                             |
+| `height`   | `number` | No       | Image's intrinsic height in pixels.                            |
 
 When image dimensions are not supplied, the component detects the image's natural dimensions after loading. This information is used when calculating justified layouts.
 
@@ -178,6 +186,70 @@ The effect can be enabled independently of `showCaptions`. When enabled alongsid
 When the lightbox is enabled, keyboard users can reveal captions by focusing an image button.
 
 The reveal transition respects the operating system's reduced-motion preference. When reduced motion is enabled, captions appear without the sliding animation.
+
+## Category Filtering
+
+The optional `enableCategoryFilter` prop displays buttons that allow users to filter images by their assigned categories.
+
+Assign a `category` value to each image that should appear in a filter category.
+
+```tsx
+const images: GalleryImage[] = [
+  {
+    src: '/images/mountain.jpg',
+    alt: 'Snow-covered mountain peaks.',
+    caption: 'Mountain landscape',
+    category: 'Mountains',
+  },
+  {
+    src: '/images/forest.jpg',
+    alt: 'Sunlight filtering through a forest.',
+    caption: 'Forest pathway',
+    category: 'Forests',
+  },
+  {
+    src: '/images/coast.jpg',
+    alt: 'Waves breaking along a rocky coastline.',
+    caption: 'Coastal scenery',
+    category: 'Coasts',
+  },
+];
+
+<PhotoGallery
+  title="Nature Photography"
+  images={images}
+  enableCategoryFilter
+/>;
+```
+
+The component automatically generates filter buttons from the unique category values in the image collection and sorts them alphabetically.
+
+An All button is provided to restore the complete image collection. Images without a category remain visible when All is selected but are not included in an individual category filter.
+
+The category buttons use native HTML buttons and the `aria-pressed` attribute to communicate the currently selected category to assistive technologies.
+
+## Animated Category Filter Transitions
+
+The optional `animateFilterChanges` prop adds a fade-out and fade-in transition when users select a different category.
+
+```tsx
+<PhotoGallery
+  title="Nature Photography"
+  images={images}
+  enableCategoryFilter
+  animateFilterChanges
+/>
+```
+
+When a category is selected:
+
+1. The currently displayed gallery fades out.
+2. The selected category is updated after the fade-out completes.
+3. The newly filtered images fade into view.
+
+The transition uses the gallery container's opacity and has a duration of 250 milliseconds.
+
+The `animateFilterChanges` prop requires `enableCategoryFilter` to be enabled. It is disabled when the operating system's reduced-motion preference is active.
 
 ## Lightbox
 
@@ -290,11 +362,12 @@ The PhotoGallery component includes the following accessibility considerations:
 - Uses the accessible `AccessibleModal` component for lightbox interaction.
 - Supports keyboard interaction and focus management through the modal.
 - Restores focus to the image button when the lightbox closes.
+- Uses native category filter buttons with `aria-pressed` to communicate the selected category.
 - Supports captions for additional image context.
 - Keeps decorative image overlays hidden from screen readers.
 - Supports caption reveal on keyboard focus when the lightbox is enabled.
 - Supports hover zoom and hover lift effects on keyboard focus when the lightbox is enabled.
-- Respects reduced-motion preferences by disabling caption reveal transitions, hover zoom, hover lift transitions, overlay transitions, fade-in animations, and staggered entrance transitions.
+- Respects reduced-motion preferences by disabling caption reveal transitions, hover zoom, hover lift transitions, overlay transitions, fade-in animations, staggered entrance transitions, and category filter transitions.
 
 ### Alternative Text Guidelines
 
@@ -332,6 +405,11 @@ When the lightbox is enabled:
 
 Focus returns to the image button that opened the lightbox when the dialog closes.
 
+Category filter buttons are also keyboard accessible through standard native button behaviour:
+
+- `Tab` moves focus between filter buttons.
+- `Enter` or `Space` selects the focused category.
+
 ## Usage Guidelines
 
 - Use grid layouts when consistent image presentation is important.
@@ -340,6 +418,9 @@ Focus returns to the image button that opened the lightbox when the dialog close
 - Provide meaningful alternative text for informative images.
 - Enable captions when additional context is useful.
 - Use caption reveal when captions should appear over images on hover or keyboard focus.
+- Enable category filtering when users need to browse a large collection by category.
+- Assign meaningful category values to images that should be filterable.
+- Use animated filter transitions sparingly and ensure category filtering remains usable without animation.
 - Enable the lightbox when users need to inspect images at a larger size.
 - Use image overlays to display titles or captions visually.
 - Use hover zoom and hover lift effects sparingly and ensure the gallery remains usable without pointer interaction.
@@ -362,6 +443,7 @@ The Photo Gallery examples demonstrate:
 9. Image overlay on hover.
 10. Fade-in animation on scroll.
 11. Staggered entrance animation.
+12. Category filtering with animated filter transitions.
 
 See `PhotoGalleryExamples.tsx` for working examples.
 

@@ -158,6 +158,24 @@ export default function PhotoGalleryExamples() {
                     enableLightbox
                   />
                 </section>
+
+                <section className="stack">
+                  <h4>Category Filtering</h4>
+                  <p>
+                    Filter photographs by category using accessible buttons.
+                    Select All to restore the complete gallery.
+                  </p>
+                  <PhotoGallery
+                    title="Nature Photography"
+                    images={galleryImages}
+                    layout="grid"
+                    columns={3}
+                    enableCategoryFilter
+                    animateFilterChanges
+                    showCaptions
+                    enableLightbox
+                  />
+                </section>
               </div>
             ),
           },
