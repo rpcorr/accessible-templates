@@ -77,7 +77,8 @@
   --text-xl: 1.5rem;
 
   /* ======================
-     MOTION
-  ====================== */
+   MOTION
+====================== */
   --motion-duration-normal: 0.7s;
+  --motion-stagger-delay: 150ms;
 }

@@ -1,6 +1,6 @@
 # Photo Gallery
 
-The `PhotoGallery` component provides an accessible way to display collections of photographs in grid, masonry, or justified layouts. It supports configurable column counts, optional captions, an interactive lightbox, image hover zoom, image overlays, and fade-in animations when images enter the viewport.
+The `PhotoGallery` component provides an accessible way to display collections of photographs in grid, masonry, or justified layouts. It supports configurable column counts, optional captions, an interactive lightbox, image hover zoom, image overlays, fade-in animations when images enter the viewport, and staggered entrance animations.
 
 The component is designed with WCAG 2.2 Level AA accessibility requirements in mind.
 
@@ -13,6 +13,7 @@ The component is designed with WCAG 2.2 Level AA accessibility requirements in m
 - Optional image hover zoom effect.
 - Optional image overlays displaying an image title or caption.
 - Optional fade-in animations when images enter the viewport.
+- Optional staggered entrance animations with sequential delays between images.
 - Keyboard-accessible lightbox controls.
 - Automatic detection of natural image dimensions for justified layouts.
 - Responsive layouts for different viewport sizes.
@@ -66,17 +67,18 @@ By default, the gallery displays images in a three-column grid without captions,
 
 ## Props
 
-| Prop             | Type                                 | Default  | Description                                                 |
-| ---------------- | ------------------------------------ | -------- | ----------------------------------------------------------- |
-| `title`          | `string`                             | Required | Gallery heading and accessible section label.               |
-| `images`         | `GalleryImage[]`                     | Required | Array of images to display.                                 |
-| `layout`         | `'grid' \| 'masonry' \| 'justified'` | `'grid'` | Controls the gallery layout.                                |
-| `columns`        | `2 \| 3 \| 4`                        | `3`      | Number of columns for grid and masonry layouts.             |
-| `showCaptions`   | `boolean`                            | `false`  | Displays image captions when provided.                      |
-| `enableLightbox` | `boolean`                            | `false`  | Allows users to open images in a larger modal view.         |
-| `hoverZoom`      | `boolean`                            | `false`  | Enables an image zoom effect on hover and keyboard focus.   |
-| `showOverlay`    | `boolean`                            | `false`  | Displays an image title or caption in a visual overlay.     |
-| `animateOnView`  | `boolean`                            | `false`  | Enables a fade-in animation when images enter the viewport. |
+| Prop               | Type                                 | Default  | Description                                                       |
+| ------------------ | ------------------------------------ | -------- | ----------------------------------------------------------------- |
+| `title`            | `string`                             | Required | Gallery heading and accessible section label.                     |
+| `images`           | `GalleryImage[]`                     | Required | Array of images to display.                                       |
+| `layout`           | `'grid' \| 'masonry' \| 'justified'` | `'grid'` | Controls the gallery layout.                                      |
+| `columns`          | `2 \| 3 \| 4`                        | `3`      | Number of columns for grid and masonry layouts.                   |
+| `showCaptions`     | `boolean`                            | `false`  | Displays image captions when provided.                            |
+| `enableLightbox`   | `boolean`                            | `false`  | Allows users to open images in a larger modal view.               |
+| `hoverZoom`        | `boolean`                            | `false`  | Enables an image zoom effect on hover and keyboard focus.         |
+| `showOverlay`      | `boolean`                            | `false`  | Displays an image title or caption in a visual overlay.           |
+| `animateOnView`    | `boolean`                            | `false`  | Enables a fade-in animation when images enter the viewport.       |
+| `staggerAnimation` | `boolean`                            | `false`  | Enables fade-in animations with sequential delays between images. |
 
 ## GalleryImage Interface
 
@@ -210,6 +212,20 @@ Images fade into view as users scroll through the gallery. The animation uses th
 
 The animation respects the operating system's reduced-motion preference. When reduced motion is enabled, images appear without the entrance animation.
 
+## Staggered Entrance Animation
+
+The optional `staggerAnimation` prop enables fade-in animations with sequential delays between gallery images.
+
+```tsx
+<PhotoGallery title="Nature Photography" images={images} staggerAnimation />
+```
+
+Each image transitions into view with a delay based on its position in the gallery, creating a staggered entrance effect.
+
+The `staggerAnimation` prop can be used independently or alongside `animateOnView`. When both are enabled, images fade in as they enter the viewport while retaining their sequential transition delays.
+
+The animation respects the operating system's reduced-motion preference. When reduced motion is enabled, images appear immediately without staggered transitions.
+
 ## Responsive Behaviour
 
 The gallery adapts to different viewport sizes.
@@ -234,7 +250,7 @@ The PhotoGallery component includes the following accessibility considerations:
 - Restores focus to the image button when the lightbox closes.
 - Supports captions for additional image context.
 - Keeps decorative image overlays hidden from screen readers.
-- Respects reduced-motion preferences by disabling hover zoom, overlay transitions, and fade-in animations.
+- Respects reduced-motion preferences by disabling hover zoom, overlay transitions, fade-in animations, and staggered entrance transitions.
 
 ### Alternative Text Guidelines
 
@@ -283,6 +299,7 @@ Focus returns to the image button that opened the lightbox when the dialog close
 - Use image overlays to display titles or captions visually.
 - Use hover zoom sparingly and ensure the gallery remains usable without pointer interaction.
 - Use fade-in animations sparingly to avoid distracting users.
+- Use staggered animations selectively, particularly for larger galleries.
 - Respect reduced-motion preferences when implementing animated effects.
 
 ## Examples
@@ -295,8 +312,9 @@ The Photo Gallery examples demonstrate:
 4. Justified gallery.
 5. Gallery with captions and lightbox.
 6. Image hover zoom.
-7. Fade-in animation on scroll.
-8. Image overlay on hover.
+7. Image overlay on hover.
+8. Fade-in animation on scroll.
+9. Staggered entrance animation.
 
 See `PhotoGalleryExamples.tsx` for working examples.
 

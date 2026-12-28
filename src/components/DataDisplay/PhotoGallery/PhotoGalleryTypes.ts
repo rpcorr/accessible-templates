@@ -19,4 +19,5 @@ export interface PhotoGalleryProps {
   hoverZoom?: boolean;
   animateOnView?: boolean;
   showOverlay?: boolean;
+  staggerAnimation?: boolean;
 }

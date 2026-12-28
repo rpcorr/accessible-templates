@@ -79,6 +79,7 @@ export function PhotoGallery({
   enableLightbox = false,
   hoverZoom = false,
   animateOnView = false,
+  staggerAnimation = false,
   showOverlay = false,
 }: PhotoGalleryProps) {
   const [selectedImage, setSelectedImage] = useState<GalleryImage | null>(null);
@@ -127,7 +128,7 @@ export function PhotoGallery({
   }, []);
 
   useEffect(() => {
-    if (!animateOnView) return;
+    if (!animateOnView && !staggerAnimation) return;
 
     const container = galleryRef.current;
 
@@ -163,7 +164,14 @@ export function PhotoGallery({
     galleryItems.forEach((item) => observer.observe(item));
 
     return () => observer.disconnect();
-  }, [animateOnView, images]);
+  }, [
+    animateOnView,
+    staggerAnimation,
+    images,
+    layout,
+    containerWidth,
+    imageDimensions,
+  ]);
 
   const justifiedRows = useMemo(() => {
     if (layout !== 'justified' || containerWidth <= 0) {
@@ -235,13 +243,18 @@ export function PhotoGallery({
               key={`${image.src}-${imageIndex}`}
               data-gallery-image={imageId}
               className={`${styles.galleryItem} ${
-                animateOnView
+                animateOnView || staggerAnimation
                   ? `${styles.fadeIn} ${
                       visibleImages.has(imageId) ? styles.isVisible : ''
                     }`
                   : ''
               }`}
-              style={{ width: imageWidth }}
+              style={{
+                width: imageWidth,
+                ...(staggerAnimation && {
+                  transitionDelay: `calc(${galleryImageIndex} * var(--motion-stagger-delay))`,
+                }),
+              }}
             >
               {enableLightbox ? (
                 <button
@@ -310,12 +323,19 @@ export function PhotoGallery({
                     key={`${image.src}-${index}`}
                     data-gallery-image={imageId}
                     className={`${styles.galleryItem} ${
-                      animateOnView
+                      animateOnView || staggerAnimation
                         ? `${styles.fadeIn} ${
                             visibleImages.has(imageId) ? styles.isVisible : ''
                           }`
                         : ''
                     }`}
+                    style={
+                      staggerAnimation
+                        ? {
+                            transitionDelay: `calc(${index} * var(--motion-stagger-delay))`,
+                          }
+                        : undefined
+                    }
                   >
                     {enableLightbox ? (
                       <button

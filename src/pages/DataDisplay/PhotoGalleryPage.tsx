@@ -7,8 +7,8 @@ export function PhotoGalleryPage() {
         An accessible image gallery for displaying collections of photographs in
         grid, masonry, or justified layouts. Supports optional image captions,
         responsive layouts, an interactive lightbox for viewing larger images,
-        hover zoom, image overlays, and fade-in animations when images enter the
-        viewport.
+        hover zoom, image overlays, fade-in animations on scroll, and staggered
+        entrance animations.
       </p>
 
       <p>
@@ -47,6 +47,10 @@ export function PhotoGalleryPage() {
           <li>
             Supports optional fade-in animations as images enter the viewport
             through the <code>animateOnView</code> prop.
+          </li>
+          <li>
+            Supports staggered entrance animations, introducing images
+            sequentially through the <code>staggerAnimation</code> prop.
           </li>
           <li>
             Uses supplied image dimensions or detects natural image dimensions
@@ -89,7 +93,7 @@ export function PhotoGalleryPage() {
           </li>
           <li>
             Respects reduced-motion preferences by disabling hover zoom, overlay
-            transitions, and fade-in animations.
+            transitions, fade-in animations, and staggered entrance animations.
           </li>
         </ul>
 
@@ -125,9 +129,9 @@ export function PhotoGalleryPage() {
         </p>
 
         <p>
-          Use fade-in animations sparingly to introduce images as they enter the
-          viewport. The gallery displays images without animation when reduced
-          motion is preferred.
+          Use fade-in animations to introduce images as they enter the viewport.
+          Use staggered entrance animations when a sequential presentation is
+          desired. Both animation options respect reduced-motion preferences.
         </p>
 
         <h3>Examples</h3>
@@ -135,7 +139,8 @@ export function PhotoGalleryPage() {
         <p>
           Explore the examples below to see the different layouts, configurable
           columns, captions, lightbox functionality, hover zoom, image overlays,
-          fade-in animations, and responsive behaviour.
+          fade-in animations, staggered entrance animations, and responsive
+          behaviour.
         </p>
       </div>
 
