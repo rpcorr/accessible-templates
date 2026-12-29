@@ -8,7 +8,7 @@ describe('SearchResultsPage', () => {
     render(<SearchResultsPage />);
 
     expect(
-      screen.getByRole('heading', { name: 'Search and Results Page' }),
+      screen.getByRole('heading', { name: 'Search Results Form' }),
     ).toBeInTheDocument();
   });
 
