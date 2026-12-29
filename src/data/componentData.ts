@@ -156,7 +156,7 @@ export const componentGroups: ComponentGroup[] = [
         name: 'Photo Gallery',
         path: '/data-display/photo-gallery',
         description:
-          'An accessible image gallery for displaying collections of photographs in grid, masonry, justified, or deck layouts, with configurable column counts, optional image captions, category filtering with animated fade-out and fade-in transitions, an interactive lightbox for viewing larger images, optional hover zoom and hover lift effects, image overlays, caption reveal on hover and keyboard focus, fade-in animations on scroll, staggered entrance animations, responsive layouts, natural image dimension detection for justified layouts, manual Previous and Next navigation for the stacked deck layout, and reduced-motion support.',
+          'An accessible image gallery for displaying collections of photographs in grid, masonry, justified, or deck layouts, with configurable column counts, optional image captions, category filtering with animated fade-out and fade-in transitions, an interactive lightbox for viewing larger images, optional hover zoom and hover lift effects, image overlays, caption reveal on hover and keyboard focus, fade-in animations on scroll, staggered entrance animations, responsive layouts, natural image dimension detection for justified layouts, manual Previous and Next navigation for the stacked deck layout, automatic slideshow playback with configurable intervals and accessible Play and Pause controls, automatic pause on hover and keyboard focus, and reduced-motion support.',
       },
       {
         name: 'Statistic',

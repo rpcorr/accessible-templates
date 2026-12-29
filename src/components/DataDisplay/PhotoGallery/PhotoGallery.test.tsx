@@ -179,35 +179,35 @@ describe('PhotoGallery', () => {
   });
 
   it('keeps keyboard focus on the navigation buttons after changing images', () => {
-  Object.defineProperty(window, 'matchMedia', {
-    writable: true,
-    value: vi.fn().mockReturnValue({
-      matches: true,
-    }),
+    Object.defineProperty(window, 'matchMedia', {
+      writable: true,
+      value: vi.fn().mockReturnValue({
+        matches: true,
+      }),
+    });
+
+    render(
+      <PhotoGallery title="Photo Deck" images={mockImages} layout="deck" />,
+    );
+
+    const nextButton = screen.getByRole('button', { name: 'Next image' });
+    nextButton.focus();
+
+    fireEvent.click(nextButton);
+
+    expect(nextButton).toHaveFocus();
+    expect(screen.getByText('2 of 3')).toBeInTheDocument();
+
+    const previousButton = screen.getByRole('button', {
+      name: 'Previous image',
+    });
+    previousButton.focus();
+
+    fireEvent.click(previousButton);
+
+    expect(previousButton).toHaveFocus();
+    expect(screen.getByText('1 of 3')).toBeInTheDocument();
   });
-
-  render(
-    <PhotoGallery title="Photo Deck" images={mockImages} layout="deck" />,
-  );
-
-  const nextButton = screen.getByRole('button', { name: 'Next image' });
-  nextButton.focus();
-
-  fireEvent.click(nextButton);
-
-  expect(nextButton).toHaveFocus();
-  expect(screen.getByText('2 of 3')).toBeInTheDocument();
-
-  const previousButton = screen.getByRole('button', {
-    name: 'Previous image',
-  });
-  previousButton.focus();
-
-  fireEvent.click(previousButton);
-
-  expect(previousButton).toHaveFocus();
-  expect(screen.getByText('1 of 3')).toBeInTheDocument();
-});
 
   it('renders Play and Pause controls in automatic mode', () => {
     render(
@@ -624,5 +624,93 @@ describe('PhotoGallery', () => {
 
     expect(screen.getByAltText('Forest landscape')).toBeInTheDocument();
     expect(screen.getByText('1 of 1')).toBeInTheDocument();
+  });
+
+  it('animates automatic advancement when reduced motion is not preferred', () => {
+    vi.useFakeTimers();
+
+    Object.defineProperty(window, 'matchMedia', {
+      writable: true,
+      value: vi.fn().mockReturnValue({
+        matches: false,
+      }),
+    });
+
+    const { container } = render(
+      <PhotoGallery
+        title="Automatic Photo Deck"
+        images={mockImages}
+        layout="deck"
+        deckMode="automatic"
+        deckInterval={2000}
+      />,
+    );
+
+    act(() => {
+      vi.advanceTimersByTime(2000);
+    });
+
+    expect(
+      container.querySelector('[class*="deckCardNext"]'),
+    ).toBeInTheDocument();
+
+    expect(screen.getByText('1 of 3')).toBeInTheDocument();
+  });
+
+  it('continues automatic playback after the deck animation finishes', () => {
+    vi.useFakeTimers();
+
+    Object.defineProperty(window, 'matchMedia', {
+      writable: true,
+      value: vi.fn().mockReturnValue({
+        matches: false,
+      }),
+    });
+
+    const { container } = render(
+      <PhotoGallery
+        title="Automatic Photo Deck"
+        images={mockImages}
+        layout="deck"
+        deckMode="automatic"
+        deckInterval={2000}
+      />,
+    );
+
+    act(() => {
+      vi.advanceTimersByTime(2000);
+    });
+
+    const animatedCard = container.querySelector('[class*="deckCardNext"]');
+
+    expect(animatedCard).toBeInTheDocument();
+
+    act(() => {
+      //fireEvent.animationEnd(animatedCard!);
+      fireEvent(
+        animatedCard!,
+        new Event('webkitAnimationEnd', { bubbles: true }),
+      );
+    });
+
+    expect(screen.getByText('2 of 3')).toBeInTheDocument();
+
+    act(() => {
+      vi.advanceTimersByTime(2000);
+    });
+
+    const nextAnimatedCard = container.querySelector('[class*="deckCardNext"]');
+
+    expect(nextAnimatedCard).toBeInTheDocument();
+    expect(screen.getByText('2 of 3')).toBeInTheDocument();
+
+    act(() => {
+      fireEvent(
+        nextAnimatedCard!,
+        new Event('webkitAnimationEnd', { bubbles: true }),
+      );
+    });
+
+    expect(screen.getByText('3 of 3')).toBeInTheDocument();
   });
 });

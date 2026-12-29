@@ -90,8 +90,16 @@ export function PhotoGallery({
 }: PhotoGalleryProps) {
   const [selectedImage, setSelectedImage] = useState<GalleryImage | null>(null);
   const [deckIndex, setDeckIndex] = useState(0);
-  const [isDeckPlaying, setIsDeckPlaying] = useState(deckMode === 'automatic');
+  const [isDeckManuallyPaused, setIsDeckManuallyPaused] = useState(false);
+  const [isDeckHoverPaused, setIsDeckHoverPaused] = useState(false);
+  const [isDeckFocusPaused, setIsDeckFocusPaused] = useState(false);
   const [isDeckAnimating, setIsDeckAnimating] = useState(false);
+
+  const isDeckPlaying =
+    deckMode === 'automatic' &&
+    !isDeckManuallyPaused &&
+    !isDeckHoverPaused &&
+    !isDeckFocusPaused;
   const [deckDirection, setDeckDirection] = useState<'next' | 'previous'>(
     'next',
   );
@@ -401,7 +409,12 @@ export function PhotoGallery({
     const currentImage = filteredImages[deckIndex];
 
     return (
-      <div className={styles.deck}>
+      <div
+        className={styles.deck}
+        onMouseEnter={() => setIsDeckHoverPaused(true)}
+        onMouseLeave={() => setIsDeckHoverPaused(false)}
+        onFocusCapture={() => setIsDeckFocusPaused(true)}
+      >
         <div className={styles.deckStage}>
           {visibleCards.map((image, index) => {
             const shouldAnimate =
@@ -490,7 +503,14 @@ export function PhotoGallery({
           {deckMode === 'automatic' && (
             <button
               type="button"
-              onClick={() => setIsDeckPlaying((playing) => !playing)}
+              onClick={() => {
+                if (isDeckPlaying) {
+                  setIsDeckManuallyPaused(true);
+                } else {
+                  setIsDeckManuallyPaused(false);
+                  setIsDeckFocusPaused(false);
+                }
+              }}
               aria-label={
                 isDeckPlaying
                   ? 'Pause automatic slideshow'

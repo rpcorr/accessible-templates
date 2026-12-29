@@ -1,12 +1,12 @@
 # Photo Gallery
 
-The `PhotoGallery` component provides an accessible way to display collections of photographs in grid, masonry, or justified layouts. It supports configurable column counts, optional captions, caption reveal effects, category filtering, animated category filter transitions, an interactive lightbox, image hover zoom, hover lift effects, image overlays, fade-in animations when images enter the viewport, and staggered entrance animations.
+The `PhotoGallery` component provides an accessible way to display collections of photographs in grid, masonry, justified, or stacked deck layouts. It supports configurable column counts, optional captions, caption reveal effects, category filtering, animated category filter transitions, an interactive lightbox, image hover zoom, hover lift effects, image overlays, fade-in animations when images enter the viewport, staggered entrance animations, and manual or automatic slideshow playback in the deck layout.
 
 The component is designed with WCAG 2.2 Level AA accessibility requirements in mind.
 
 ## Features
 
-- Three layout options: grid, masonry, and justified.
+- Four layout options: grid, masonry, justified, and deck.
 - Configurable column counts.
 - Optional image captions.
 - Optional caption reveal effect that slides captions into view on hover and keyboard focus.
@@ -18,11 +18,16 @@ The component is designed with WCAG 2.2 Level AA accessibility requirements in m
 - Optional image overlays displaying an image title or caption.
 - Optional fade-in animations when images enter the viewport.
 - Optional staggered entrance animations with sequential delays between images.
+- Manual deck navigation using Previous and Next buttons.
+- Optional automatic slideshow playback with a configurable interval.
+- Play and Pause controls for automatic slideshow playback.
+- Automatic slideshow pause on mouse hover and keyboard focus.
+- Automatic playback remains paused after keyboard focus leaves the deck until the user explicitly resumes playback.
 - Keyboard-accessible lightbox controls.
 - Automatic detection of natural image dimensions for justified layouts.
 - Responsive layouts for different viewport sizes.
 - Empty-state message when no images are available.
-- Reduced-motion support for animations and transitions.
+- Reduced-motion support for visual animations and transitions, including automatic deck playback without transition animations.
 
 ## Installation and Import
 
@@ -73,22 +78,24 @@ By default, the gallery displays images in a three-column grid without captions,
 
 ## Props
 
-| Prop                   | Type                                 | Default  | Description                                                                                         |
-| ---------------------- | ------------------------------------ | -------- | --------------------------------------------------------------------------------------------------- |
-| `title`                | `string`                             | Required | Gallery heading and accessible section label.                                                       |
-| `images`               | `GalleryImage[]`                     | Required | Array of images to display.                                                                         |
-| `layout`               | `'grid' \| 'masonry' \| 'justified'` | `'grid'` | Controls the gallery layout.                                                                        |
-| `columns`              | `2 \| 3 \| 4`                        | `3`      | Number of columns for grid and masonry layouts.                                                     |
-| `showCaptions`         | `boolean`                            | `false`  | Displays image captions when provided.                                                              |
-| `revealCaption`        | `boolean`                            | `false`  | Reveals image captions over the image on hover and keyboard focus.                                  |
-| `enableCategoryFilter` | `boolean`                            | `false`  | Enables category filter buttons, including an All option.                                           |
-| `animateFilterChanges` | `boolean`                            | `false`  | Enables fade-out and fade-in transitions when changing categories. Requires `enableCategoryFilter`. |
-| `enableLightbox`       | `boolean`                            | `false`  | Allows users to open images in a larger modal view.                                                 |
-| `hoverZoom`            | `boolean`                            | `false`  | Enables an image zoom effect on hover and keyboard focus.                                           |
-| `hoverLift`            | `boolean`                            | `false`  | Enables an image lift effect with a subtle shadow on hover and keyboard focus.                      |
-| `showOverlay`          | `boolean`                            | `false`  | Displays an image title or caption in a visual overlay.                                             |
-| `animateOnView`        | `boolean`                            | `false`  | Enables a fade-in animation when images enter the viewport.                                         |
-| `staggerAnimation`     | `boolean`                            | `false`  | Enables fade-in animations with sequential delays between images.                                   |
+| Prop                   | Type                                           | Default    | Description                                                                                           |
+| ---------------------- | ---------------------------------------------- | ---------- | ----------------------------------------------------------------------------------------------------- |
+| `title`                | `string`                                       | Required   | Gallery heading and accessible section label.                                                         |
+| `images`               | `GalleryImage[]`                               | Required   | Array of images to display.                                                                           |
+| `layout`               | `'grid' \| 'masonry' \| 'justified' \| 'deck'` | `'grid'`   | Controls the gallery layout.                                                                          |
+| `columns`              | `2 \| 3 \| 4`                                  | `3`        | Number of columns for grid and masonry layouts.                                                       |
+| `showCaptions`         | `boolean`                                      | `false`    | Displays image captions when provided.                                                                |
+| `revealCaption`        | `boolean`                                      | `false`    | Reveals image captions over the image on hover and keyboard focus.                                    |
+| `enableCategoryFilter` | `boolean`                                      | `false`    | Enables category filter buttons, including an All option.                                             |
+| `animateFilterChanges` | `boolean`                                      | `false`    | Enables fade-out and fade-in transitions when changing categories. Requires `enableCategoryFilter`.   |
+| `enableLightbox`       | `boolean`                                      | `false`    | Allows users to open images in a larger modal view.                                                   |
+| `hoverZoom`            | `boolean`                                      | `false`    | Enables an image zoom effect on hover and keyboard focus.                                             |
+| `hoverLift`            | `boolean`                                      | `false`    | Enables an image lift effect with a subtle shadow on hover and keyboard focus.                        |
+| `showOverlay`          | `boolean`                                      | `false`    | Displays an image title or caption in a visual overlay.                                               |
+| `animateOnView`        | `boolean`                                      | `false`    | Enables a fade-in animation when images enter the viewport.                                           |
+| `staggerAnimation`     | `boolean`                                      | `false`    | Enables fade-in animations with sequential delays between images.                                     |
+| `deckMode`             | `'manual' \| 'automatic'`                      | `'manual'` | Controls whether the deck uses manual navigation or automatic slideshow playback.                     |
+| `deckInterval`         | `number`                                       | `5000`     | Interval between automatic slideshow advances in milliseconds. Values below 1000 are treated as 1000. |
 
 ## GalleryImage Interface
 
@@ -155,6 +162,47 @@ Arranges images into rows with a consistent target height. Image widths are calc
 ```
 
 The justified layout uses supplied image dimensions when available, or natural image dimensions detected after loading.
+
+### Deck
+
+The deck layout displays photographs in a stacked arrangement, with the current image prominently displayed above the surrounding cards. Users can navigate through the collection using Previous and Next buttons.
+
+```tsx
+<PhotoGallery title="Nature Photography" images={images} layout="deck" />
+```
+
+By default, the deck uses manual navigation.
+
+### Automatic Slideshow
+
+Set `deckMode="automatic"` to enable automatic slideshow playback. The slideshow starts automatically and advances through the images at the configured interval.
+
+```tsx
+<PhotoGallery
+  title="Nature Photography"
+  images={images}
+  layout="deck"
+  deckMode="automatic"
+  deckInterval={3000}
+/>
+```
+
+The `deckInterval` prop specifies the time between automatic advances in milliseconds. Its default value is 5000 milliseconds (5 seconds). Values below 1000 milliseconds are treated as 1000 milliseconds.
+
+The slideshow includes accessible Play and Pause controls, allowing users to stop and resume automatic playback.
+
+Automatic playback pauses when:
+
+- The mouse pointer enters the deck.
+- Keyboard focus enters the deck.
+
+When the pointer leaves, playback can resume automatically unless the user has manually paused the slideshow.
+
+When keyboard focus leaves, the slideshow remains paused until the user explicitly selects Play. This prevents unexpected automatic movement while users navigate the page.
+
+The slideshow also respects the operating system's reduced-motion preference. When reduced motion is enabled, images advance without the deck transition animation.
+
+Manual Previous and Next navigation remains available in automatic mode.
 
 ## Captions
 
@@ -368,6 +416,12 @@ The PhotoGallery component includes the following accessibility considerations:
 - Supports caption reveal on keyboard focus when the lightbox is enabled.
 - Supports hover zoom and hover lift effects on keyboard focus when the lightbox is enabled.
 - Respects reduced-motion preferences by disabling caption reveal transitions, hover zoom, hover lift transitions, overlay transitions, fade-in animations, staggered entrance transitions, and category filter transitions.
+- Provides accessible Previous and Next controls for deck navigation.
+- Provides Play and Pause controls for automatic slideshow playback.
+- Pauses automatic playback when the mouse pointer enters the deck.
+- Pauses automatic playback when keyboard focus enters the deck and keeps it paused after focus leaves until the user explicitly resumes playback.
+- Respects reduced-motion preferences by advancing deck images without transition animations.
+- Announces the current image position during deck navigation so screen reader users know which image is displayed.
 
 ### Alternative Text Guidelines
 
@@ -410,6 +464,19 @@ Category filter buttons are also keyboard accessible through standard native but
 - `Tab` moves focus between filter buttons.
 - `Enter` or `Space` selects the focused category.
 
+### Deck Keyboard Interaction
+
+The deck layout uses native buttons for navigation and slideshow controls.
+
+| Key           | Behaviour                                                                                      |
+| ------------- | ---------------------------------------------------------------------------------------------- |
+| `Tab`         | Moves focus between Previous and Next controls, and Play/Pause when automatic mode is enabled. |
+| `Shift + Tab` | Moves focus backwards through the controls.                                                    |
+| `Enter`       | Activates the focused control.                                                                 |
+| `Space`       | Activates the focused control.                                                                 |
+
+When keyboard focus enters the deck, automatic playback pauses. It remains paused after focus leaves until the user explicitly selects Play.
+
 ## Usage Guidelines
 
 - Use grid layouts when consistent image presentation is important.
@@ -427,6 +494,11 @@ Category filter buttons are also keyboard accessible through standard native but
 - Use fade-in animations sparingly to avoid distracting users.
 - Use staggered animations selectively, particularly for larger galleries.
 - Respect reduced-motion preferences when implementing animated effects.
+- Use the deck layout when photographs should be presented as a navigable slideshow.
+- Use automatic slideshow playback when images should advance without requiring manual navigation.
+- Choose a comfortable slideshow interval that gives users enough time to view each image.
+- Allow users to pause and resume automatic playback.
+- Pause automatic playback on hover and keyboard focus to prevent unexpected movement.
 
 ## Examples
 
@@ -444,6 +516,8 @@ The Photo Gallery examples demonstrate:
 10. Fade-in animation on scroll.
 11. Staggered entrance animation.
 12. Category filtering with animated filter transitions.
+13. Manual deck gallery.
+14. Automatic deck slideshow with configurable playback interval and pause/resume controls.
 
 See `PhotoGalleryExamples.tsx` for working examples.
 

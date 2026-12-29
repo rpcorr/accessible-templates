@@ -192,6 +192,23 @@ export default function PhotoGalleryExamples() {
                     layout="deck"
                   />
                 </section>
+
+                <section className="stack">
+                  <h4>Automatic Deck Slideshow</h4>
+                  <p>
+                    Automatically advance through photographs at a configurable
+                    interval. Users can pause and resume playback using the
+                    accessible Play and Pause controls. The slideshow respects
+                    reduced-motion preferences.
+                  </p>
+                  <PhotoGallery
+                    title="Automatic Nature Slideshow"
+                    images={galleryImages}
+                    layout="deck"
+                    deckMode="automatic"
+                    deckInterval={3000}
+                  />
+                </section>
               </div>
             ),
           },
