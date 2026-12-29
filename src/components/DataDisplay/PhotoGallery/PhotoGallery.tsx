@@ -70,6 +70,18 @@ function calculateJustifiedRows(
   return rows;
 }
 
+function createMosaicTileOrder(): number[] {
+  const tiles = Array.from({ length: 96 }, (_, index) => index);
+
+  for (let index = tiles.length - 1; index > 0; index--) {
+    const randomIndex = Math.floor(Math.random() * (index + 1));
+
+    [tiles[index], tiles[randomIndex]] = [tiles[randomIndex], tiles[index]];
+  }
+
+  return tiles;
+}
+
 export function PhotoGallery({
   title,
   images,
@@ -94,6 +106,7 @@ export function PhotoGallery({
   const [isDeckHoverPaused, setIsDeckHoverPaused] = useState(false);
   const [isDeckFocusPaused, setIsDeckFocusPaused] = useState(false);
   const [isDeckAnimating, setIsDeckAnimating] = useState(false);
+  const [mosaicTileOrder, setMosaicTileOrder] = useState<number[]>([]);
 
   const isDeckPlaying =
     deckMode === 'automatic' &&
@@ -253,6 +266,10 @@ export function PhotoGallery({
       return;
     }
 
+    if (layout === 'mosaic') {
+      setMosaicTileOrder(createMosaicTileOrder());
+    }
+
     setDeckDirection('next');
     setIsDeckAnimating(true);
   }
@@ -268,12 +285,21 @@ export function PhotoGallery({
       return;
     }
 
+    if (layout === 'mosaic') {
+      setMosaicTileOrder(createMosaicTileOrder());
+    }
+
     setDeckDirection('previous');
     setIsDeckAnimating(true);
   }
 
   function handleDeckAnimationEnd(event: React.AnimationEvent<HTMLElement>) {
-    if (event.target !== event.currentTarget) return;
+    if (event.target !== event.currentTarget || !isDeckAnimating) return;
+
+    if (filteredImages.length === 0) {
+      setIsDeckAnimating(false);
+      return;
+    }
 
     setDeckIndex((currentIndex) =>
       deckDirection === 'next'
@@ -286,7 +312,7 @@ export function PhotoGallery({
 
   useEffect(() => {
     if (
-      layout !== 'deck' ||
+      (layout !== 'deck' && layout !== 'mosaic') ||
       deckMode !== 'automatic' ||
       !isDeckPlaying ||
       isDeckAnimating ||
@@ -302,6 +328,10 @@ export function PhotoGallery({
             (currentIndex) => (currentIndex + 1) % filteredImages.length,
           );
         } else {
+          if (layout === 'mosaic') {
+            setMosaicTileOrder(createMosaicTileOrder());
+          }
+
           setDeckDirection('next');
           setIsDeckAnimating(true);
         }
@@ -536,6 +566,242 @@ export function PhotoGallery({
     );
   }
 
+  function renderMosaic() {
+    const currentImage = filteredImages[deckIndex];
+
+    const incomingIndex =
+      deckDirection === 'next'
+        ? (deckIndex + 1) % filteredImages.length
+        : (deckIndex - 1 + filteredImages.length) % filteredImages.length;
+
+    const incomingImage = filteredImages[incomingIndex];
+
+    return (
+      <div
+        className={styles.mosaic}
+        onMouseEnter={() => setIsDeckHoverPaused(true)}
+        onMouseLeave={() => setIsDeckHoverPaused(false)}
+        onFocusCapture={() => setIsDeckFocusPaused(true)}
+      >
+        {/* <div className={styles.mosaicStage}>
+          {isDeckAnimating && incomingImage && (
+            <img
+              className={styles.mosaicImage}
+              src={incomingImage.src}
+              alt=""
+              aria-hidden="true"
+              width={incomingImage.width}
+              height={incomingImage.height}
+            />
+          )}
+
+          {currentImage && (
+            <figure
+              className={styles.mosaicImage}
+              style={{ margin: 0 }}
+              aria-hidden={false}
+            >
+              {enableLightbox ? (
+                <button
+                  type="button"
+                  className={styles.imageButton}
+                  onClick={(event) => {
+                    if (isDeckAnimating) return;
+                    triggerRef.current = event.currentTarget;
+                    setSelectedImage(currentImage);
+                  }}
+                  aria-label={`Enlarge image: ${currentImage.alt}`}
+                  disabled={isDeckAnimating}
+                >
+                  <img
+                    className={styles.mosaicImage}
+                    src={currentImage.src}
+                    alt={currentImage.alt}
+                    width={currentImage.width}
+                    height={currentImage.height}
+                    onLoad={(event) => handleImageLoad(currentImage, event)}
+                  />
+                </button>
+              ) : (
+                <img
+                  className={styles.mosaicImage}
+                  src={currentImage.src}
+                  alt={currentImage.alt}
+                  width={currentImage.width}
+                  height={currentImage.height}
+                  onLoad={(event) => handleImageLoad(currentImage, event)}
+                />
+              )}
+
+              {isDeckAnimating && (
+                <div className={styles.mosaicOverlay}>
+                  {mosaicTileOrder.map((tile, tileIndex) => (
+                    <span
+                      key={tile}
+                      className={styles.mosaicTile}
+                      style={
+                        {
+                          '--tile-delay': `${tileIndex * 8}ms`,
+                          backgroundImage: `url("${currentImage.src}")`,
+                          backgroundPosition: `${
+                            ((tile % 12) / 11) * 100
+                          }% ${(Math.floor(tile / 12) / 7) * 100}%`,
+                        } as React.CSSProperties
+                      }
+                      onAnimationEnd={
+                        tileIndex === mosaicTileOrder.length - 1
+                          ? handleDeckAnimationEnd
+                          : undefined
+                      }
+                    />
+                  ))}
+                </div>
+              )}
+
+              {(showCaptions || revealCaption) && currentImage.caption && (
+                <figcaption>{currentImage.caption}</figcaption>
+              )}
+            </figure>
+          )}
+        </div> */}
+
+        <div className={styles.mosaicStage}>
+          {isDeckAnimating && incomingImage && currentImage ? (
+            <>
+              {/* The incoming photograph is visible underneath the mosaic. */}
+              <img
+                className={styles.mosaicImage}
+                src={incomingImage.src}
+                alt=""
+                aria-hidden="true"
+                width={incomingImage.width}
+                height={incomingImage.height}
+              />
+
+              {/* The outgoing photograph breaks into fading tiles. */}
+              <div className={styles.mosaicOverlay} aria-hidden="true">
+                {mosaicTileOrder.map((tile, tileIndex) => (
+                  <span
+                    key={tile}
+                    className={styles.mosaicTile}
+                    style={
+                      {
+                        '--tile-delay': `${tileIndex * 8}ms`,
+                        backgroundImage: `url("${currentImage.src}")`,
+                        backgroundPosition: `${
+                          ((tile % 12) / 11) * 100
+                        }% ${(Math.floor(tile / 12) / 7) * 100}%`,
+                      } as React.CSSProperties
+                    }
+                    onAnimationEnd={
+                      tileIndex === mosaicTileOrder.length - 1
+                        ? handleDeckAnimationEnd
+                        : undefined
+                    }
+                  />
+                ))}
+              </div>
+            </>
+          ) : currentImage ? (
+            <figure className={styles.mosaicImage} style={{ margin: 0 }}>
+              {enableLightbox ? (
+                <button
+                  type="button"
+                  className={styles.imageButton}
+                  onClick={(event) => {
+                    triggerRef.current = event.currentTarget;
+                    setSelectedImage(currentImage);
+                  }}
+                  aria-label={`Enlarge image: ${currentImage.alt}`}
+                >
+                  <img
+                    className={styles.mosaicImage}
+                    src={currentImage.src}
+                    alt={currentImage.alt}
+                    width={currentImage.width}
+                    height={currentImage.height}
+                    onLoad={(event) => handleImageLoad(currentImage, event)}
+                  />
+                </button>
+              ) : (
+                <img
+                  className={styles.mosaicImage}
+                  src={currentImage.src}
+                  alt={currentImage.alt}
+                  width={currentImage.width}
+                  height={currentImage.height}
+                  onLoad={(event) => handleImageLoad(currentImage, event)}
+                />
+              )}
+
+              {(showCaptions || revealCaption) && currentImage.caption && (
+                <figcaption>{currentImage.caption}</figcaption>
+              )}
+            </figure>
+          ) : null}
+        </div>
+
+        <div className={styles.deckControls}>
+          <button
+            type="button"
+            onClick={handlePreviousDeckImage}
+            disabled={filteredImages.length <= 1}
+            aria-disabled={isDeckAnimating || filteredImages.length <= 1}
+            aria-label="Previous image"
+          >
+            Previous
+          </button>
+
+          <span className={styles.deckPosition} aria-live="off">
+            {deckIndex + 1} of {filteredImages.length}
+          </span>
+
+          <button
+            type="button"
+            onClick={handleNextDeckImage}
+            disabled={filteredImages.length <= 1}
+            aria-disabled={isDeckAnimating || filteredImages.length <= 1}
+            aria-label="Next image"
+          >
+            Next
+          </button>
+
+          {deckMode === 'automatic' && (
+            <button
+              type="button"
+              onClick={() => {
+                if (isDeckPlaying) {
+                  setIsDeckManuallyPaused(true);
+                } else {
+                  setIsDeckManuallyPaused(false);
+                  setIsDeckFocusPaused(false);
+                }
+              }}
+              aria-label={
+                isDeckPlaying
+                  ? 'Pause automatic slideshow'
+                  : 'Play automatic slideshow'
+              }
+            >
+              {isDeckPlaying ? 'Pause' : 'Play'}
+            </button>
+          )}
+        </div>
+
+        <p
+          className={styles.srOnly}
+          role="status"
+          aria-live={
+            deckMode === 'automatic' && isDeckPlaying ? 'off' : 'polite'
+          }
+          aria-atomic="true"
+        >
+          {currentImage?.alt}, image {deckIndex + 1} of {filteredImages.length}.
+        </p>
+      </div>
+    );
+  }
+
   function renderJustifiedRows() {
     return justifiedRows.map((row, rowIndex) => (
       <div key={`row-${rowIndex}`} className={styles.justifiedRow}>
@@ -658,50 +924,67 @@ export function PhotoGallery({
           ref={galleryRef}
           onTransitionEnd={handleGalleryTransitionEnd}
           data-filter-fading-out={isFilterFadingOut || undefined}
-          className={`${styles.galleryGrid}
-          ${styles[layout]}
-          ${hoverZoom ? styles.hoverZoom : ''}
-          ${hoverLift ? styles.hoverLift : ''}
-          ${revealCaption ? styles.revealCaption : ''}
-          ${animateFilterChanges ? styles.filterAnimation : ''}`}
+          className={`${
+            layout === 'deck' || layout === 'mosaic'
+              ? styles[layout]
+              : styles.galleryGrid
+          } ${
+            layout !== 'deck' && layout !== 'mosaic' ? styles[layout] : ''
+          } ${hoverZoom ? styles.hoverZoom : ''}
+  ${hoverLift ? styles.hoverLift : ''}
+  ${revealCaption ? styles.revealCaption : ''}
+  ${animateFilterChanges ? styles.filterAnimation : ''}`}
           style={{ '--gallery-columns': columns } as React.CSSProperties}
         >
           {layout === 'deck'
             ? renderDeck()
-            : layout === 'justified'
-              ? renderJustifiedRows()
-              : filteredImages.map((image, index) => {
-                  const imageId = `image-${index}`;
+            : layout === 'mosaic'
+              ? renderMosaic()
+              : layout === 'justified'
+                ? renderJustifiedRows()
+                : filteredImages.map((image, index) => {
+                    const imageId = `image-${index}`;
 
-                  return (
-                    <figure
-                      key={image.src}
-                      data-gallery-image={imageId}
-                      className={`${styles.galleryItem} ${
-                        animateOnView || staggerAnimation
-                          ? `${styles.fadeIn} ${
-                              visibleImages.has(imageId) ? styles.isVisible : ''
-                            }`
-                          : ''
-                      }`}
-                      style={
-                        staggerAnimation
-                          ? {
-                              transitionDelay: `calc(${index} * var(--motion-stagger-delay))`,
-                            }
-                          : undefined
-                      }
-                    >
-                      {enableLightbox ? (
-                        <button
-                          type="button"
-                          className={styles.imageButton}
-                          onClick={(event) => {
-                            triggerRef.current = event.currentTarget;
-                            setSelectedImage(image);
-                          }}
-                          aria-label={`Enlarge image: ${image.alt}`}
-                        >
+                    return (
+                      <figure
+                        key={image.src}
+                        data-gallery-image={imageId}
+                        className={`${styles.galleryItem} ${
+                          animateOnView || staggerAnimation
+                            ? `${styles.fadeIn} ${
+                                visibleImages.has(imageId)
+                                  ? styles.isVisible
+                                  : ''
+                              }`
+                            : ''
+                        }`}
+                        style={
+                          staggerAnimation
+                            ? {
+                                transitionDelay: `calc(${index} * var(--motion-stagger-delay))`,
+                              }
+                            : undefined
+                        }
+                      >
+                        {enableLightbox ? (
+                          <button
+                            type="button"
+                            className={styles.imageButton}
+                            onClick={(event) => {
+                              triggerRef.current = event.currentTarget;
+                              setSelectedImage(image);
+                            }}
+                            aria-label={`Enlarge image: ${image.alt}`}
+                          >
+                            <img
+                              src={image.src}
+                              alt={image.alt}
+                              width={image.width}
+                              height={image.height}
+                              onLoad={(event) => handleImageLoad(image, event)}
+                            />
+                          </button>
+                        ) : (
                           <img
                             src={image.src}
                             alt={image.alt}
@@ -709,29 +992,23 @@ export function PhotoGallery({
                             height={image.height}
                             onLoad={(event) => handleImageLoad(image, event)}
                           />
-                        </button>
-                      ) : (
-                        <img
-                          src={image.src}
-                          alt={image.alt}
-                          width={image.width}
-                          height={image.height}
-                          onLoad={(event) => handleImageLoad(image, event)}
-                        />
-                      )}
+                        )}
 
-                      {(showCaptions || revealCaption) && image.caption && (
-                        <figcaption>{image.caption}</figcaption>
-                      )}
+                        {(showCaptions || revealCaption) && image.caption && (
+                          <figcaption>{image.caption}</figcaption>
+                        )}
 
-                      {showOverlay && (image.title || image.caption) && (
-                        <div className={styles.imageOverlay} aria-hidden="true">
-                          <span>{image.title || image.caption}</span>
-                        </div>
-                      )}
-                    </figure>
-                  );
-                })}
+                        {showOverlay && (image.title || image.caption) && (
+                          <div
+                            className={styles.imageOverlay}
+                            aria-hidden="true"
+                          >
+                            <span>{image.title || image.caption}</span>
+                          </div>
+                        )}
+                      </figure>
+                    );
+                  })}
         </div>
       )}
 

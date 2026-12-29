@@ -5,13 +5,13 @@ export function PhotoGalleryPage() {
     <PageLayout title="Photo Gallery">
       <p>
         An accessible image gallery for displaying collections of photographs in
-        grid, masonry, justified, or deck layouts. Supports optional image
-        captions, caption reveal on hover and keyboard focus, category
-        filtering, responsive layouts, an interactive lightbox for viewing
-        larger images, hover zoom, hover lift effects, image overlays, fade-in
-        animations on scroll, staggered entrance animations, animated category
-        filter transitions, and an interactive photo deck with manual
-        navigation.
+        grid, masonry, justified, stacked deck, or mosaic layouts. Supports
+        optional image captions, caption reveal on hover and keyboard focus,
+        category filtering, responsive layouts, an interactive lightbox for
+        viewing larger images, hover zoom, hover lift effects, image overlays,
+        fade-in animations on scroll, staggered entrance animations, animated
+        category filter transitions, manual photo deck navigation, automatic
+        slideshow playback, and mosaic image transitions.
       </p>
 
       <p>
@@ -24,8 +24,8 @@ export function PhotoGalleryPage() {
 
         <ul>
           <li>
-            Supports grid, masonry, justified, and deck image layouts through
-            the <code>layout</code> prop.
+            Supports grid, masonry, justified, deck, and mosaic image layouts
+            through the <code>layout</code> prop.
           </li>
           <li>
             Supports configurable column counts through the <code>columns</code>{' '}
@@ -58,8 +58,25 @@ export function PhotoGalleryPage() {
             controls.
           </li>
           <li>
+            Supports automatic slideshow playback in the deck layout through the{' '}
+            <code>deckMode</code> and <code>deckInterval</code> props.
+          </li>
+          <li>Supports configurable automatic slideshow intervals.</li>
+          <li>
             Announces the current image and its position in the deck to screen
             readers during manual navigation.
+          </li>
+          <li>
+            Supports a mosaic gallery that displays one photograph at a time
+            within a landscape 3:2 presentation.
+          </li>
+          <li>
+            Supports a randomized mosaic tile reveal transition when changing
+            photographs in the mosaic layout.
+          </li>
+          <li>
+            Supports mosaic transitions during manual navigation and automatic
+            slideshow playback, where applicable.
           </li>
           <li>
             Supports an optional lightbox for viewing larger images through the{' '}
@@ -145,8 +162,9 @@ export function PhotoGalleryPage() {
             Respects reduced-motion preferences by disabling caption reveal
             transitions, hover zoom, hover lift transitions, overlay
             transitions, fade-in animations, staggered entrance animations,
-            category filter transitions, and photo deck movement animations.
-            Photo deck navigation continues without animation.
+            category filter transitions, photo deck movement animations, and
+            mosaic tile animations. Photo deck navigation continues without
+            animation.
           </li>
         </ul>
 
@@ -167,8 +185,9 @@ export function PhotoGalleryPage() {
           Choose a layout that suits the images and the available space. Grid
           layouts work well for consistent image presentation, masonry layouts
           accommodate varied image proportions, justified layouts arrange images
-          into rows, and deck layouts present one prominent photograph at a
-          time.
+          into rows, deck layouts present a prominent photograph above a stack
+          of images, and mosaic layouts display one photograph at a time with a
+          tile-based transition.
         </p>
 
         <p>
@@ -187,6 +206,18 @@ export function PhotoGalleryPage() {
           Use manual deck navigation when users should control which photograph
           they view. The Previous and Next controls allow users to move through
           the collection one image at a time.
+        </p>
+
+        <p>
+          Enable automatic slideshow playback when photographs should advance
+          without requiring manual navigation. Configure the interval to control
+          how frequently the displayed photograph changes.
+        </p>
+
+        <p>
+          Use the mosaic layout when a single-image presentation with a
+          distinctive tile reveal effect is desired. The transition can be used
+          with manual navigation and automatic slideshow playback.
         </p>
 
         <p>
@@ -219,8 +250,9 @@ export function PhotoGalleryPage() {
         <p>
           Explore the examples below to see the different layouts, configurable
           columns, captions, caption reveal, category filtering and animated
-          filter transitions, photo deck navigation, lightbox functionality,
-          hover zoom, hover lift, image overlays, fade-in animations, staggered
+          filter transitions, photo deck navigation, automatic slideshow
+          playback, mosaic gallery transitions, lightbox functionality, hover
+          zoom, hover lift, image overlays, fade-in animations, staggered
           entrance animations, and responsive behaviour.
         </p>
       </div>

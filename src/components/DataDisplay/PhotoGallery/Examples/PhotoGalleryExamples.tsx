@@ -194,6 +194,22 @@ export default function PhotoGalleryExamples() {
                 </section>
 
                 <section className="stack">
+                  <h4>Mosaic Gallery</h4>
+                  <p>
+                    Display one photograph at a time in a rectangular frame.
+                    Navigate between photographs using a randomized mosaic of
+                    fading square tiles, without stacked cards or slide
+                    animations. The transition supports manual navigation and
+                    automatic playback, and respects reduced-motion preferences.
+                  </p>
+                  <PhotoGallery
+                    title="Mosaic Nature Gallery"
+                    images={galleryImages}
+                    layout="mosaic"
+                  />
+                </section>
+
+                <section className="stack">
                   <h4>Automatic Deck Slideshow</h4>
                   <p>
                     Automatically advance through photographs at a configurable

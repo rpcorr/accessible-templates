@@ -3,12 +3,15 @@
 
   display: flex;
   flex-direction: column;
+  align-items: stretch;
   gap: var(--space-4);
+  width: 100%;
   min-width: 0;
 }
 
 .galleryTitle {
   margin: 0;
+  text-align: center;
 }
 
 .galleryGrid {
@@ -16,11 +19,47 @@
   grid-template-columns: repeat(var(--gallery-columns, 3), minmax(0, 1fr));
   gap: var(--space-3);
   align-items: start;
+  width: 100%;
+}
+/* 
+.galleryShowcase {
+  width: 100%;
+  align-items: center;
+}
+
+.galleryShowcase > p {
+  width: 100%;
+}
+
+.galleryShowcase > .gallery {
+  width: 100%;
+  align-items: stretch;
+}
+
+.galleryShowcase .deck,
+.galleryShowcase .mosaic {
+  width: 100%;
+  align-items: center;
+}
+
+.galleryShowcase .deckStage,
+.galleryShowcase .mosaicStage {
+  width: 100%;
+  max-width: 600px;
+  margin-inline: auto;
+} */
+
+/* .fullWidthLayout,
+.mosaicFullWidth {
+  grid-column: 1 / -1;
+  width: 100%;
+  justify-self: stretch;
 }
 
 .galleryGrid.deck {
   display: block;
-}
+  width: 100%;
+} */
 
 .galleryItem {
   position: relative;
@@ -65,6 +104,7 @@
 }
 
 /* Justified layout */
+
 .justified {
   display: flex;
   flex-direction: column;
@@ -93,21 +133,29 @@
 
 /* Photo Deck */
 
-.deck {
+.deck,
+.mosaic {
   position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
   gap: var(--space-6);
+  width: 100%;
   padding: var(--space-5) 0;
 }
 
-.deckStage {
+.deckStage,
+.mosaicStage {
   position: relative;
   isolation: isolate;
   width: 100%;
   max-width: 600px;
   aspect-ratio: 3 / 2;
+  margin-inline: auto;
+}
+
+.deckStage {
   perspective: 1000px;
 }
 
@@ -130,6 +178,62 @@
   height: 100%;
   object-fit: cover;
 }
+
+/* Mosaic Gallery */
+
+.mosaicStage {
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: 0 4px 12px rgb(0 0 0 / 20%);
+}
+
+.mosaicImage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.mosaicImage .imageButton {
+  width: 100%;
+  height: 100%;
+}
+
+.mosaicImage .imageButton img {
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Mosaic Transition */
+
+.mosaicOverlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-template-rows: repeat(8, 1fr);
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.mosaicTile {
+  background-size: 1200% 800%;
+  background-repeat: no-repeat;
+  animation: mosaicTileReveal 0.5s ease-out forwards;
+  animation-delay: var(--tile-delay);
+}
+
+@keyframes mosaicTileReveal {
+  to {
+    opacity: 0;
+  }
+}
+
+/* Deck card stacking */
 
 .deckCard:nth-child(1) {
   z-index: 100;
@@ -213,6 +317,8 @@
   }
 }
 
+/* Gallery controls */
+
 .deckControls {
   display: flex;
   flex-wrap: wrap;
@@ -293,6 +399,7 @@
 }
 
 /* Image hover zoom */
+
 .hoverZoom .galleryItem {
   overflow: hidden;
 }
@@ -310,6 +417,7 @@
 }
 
 /* Image hover lift */
+
 .hoverLift .galleryItem {
   position: relative;
   z-index: 0;
@@ -321,15 +429,12 @@
 .hoverLift .galleryItem:hover,
 .hoverLift .galleryItem:focus-within {
   z-index: 1;
-}
-
-.hoverLift .galleryItem:hover,
-.hoverLift .galleryItem:focus-within {
   transform: translateY(-6px);
   box-shadow: 0 8px 20px rgb(0 0 0 / 25%);
 }
 
 /* Image overlay */
+
 .imageOverlay {
   position: absolute;
   inset: 0;
@@ -349,6 +454,7 @@
 }
 
 /* Caption reveal */
+
 .revealCaption .galleryItem figcaption {
   position: absolute;
   right: 0;
@@ -367,6 +473,7 @@
 }
 
 /* Fade-in on scroll */
+
 .fadeIn {
   opacity: 0;
   transform: translateY(16px);
@@ -381,9 +488,11 @@
 }
 
 /* Category Filters */
+
 .categoryFilters {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: var(--space-2);
   margin-bottom: var(--space-4);
 }
@@ -415,6 +524,7 @@
 }
 
 /* Filter change animation */
+
 .filterAnimation {
   opacity: 1;
   transition: opacity 250ms ease;
@@ -425,6 +535,7 @@
 }
 
 /* Screen-reader-only content */
+
 .srOnly {
   position: absolute;
   width: 1px;
@@ -467,6 +578,8 @@
   }
 }
 
+/* Reduced motion */
+
 @media (prefers-reduced-motion: reduce) {
   .hoverZoom .galleryItem img {
     transition: none;
@@ -477,7 +590,6 @@
     transform: none;
   }
 
-  /* Disable image hover lift */
   .hoverLift .galleryItem,
   .hoverLift .galleryItem:hover,
   .hoverLift .galleryItem:focus-within {
@@ -497,7 +609,6 @@
     transition: none;
   }
 
-  /* Disable caption reveal animation */
   .revealCaption .galleryItem figcaption {
     transform: none;
     transition: none;
@@ -508,7 +619,6 @@
     transition: none;
   }
 
-  /* Disable filter change animation */
   .filterAnimation {
     transition: none;
   }
@@ -520,5 +630,10 @@
   .deckCardNext,
   .deckCardPrevious {
     animation: none;
+  }
+
+  .mosaicTile {
+    animation: none;
+    opacity: 0;
   }
 }

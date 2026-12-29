@@ -178,6 +178,141 @@ describe('PhotoGallery', () => {
     expect(screen.getByText('3 of 3')).toBeInTheDocument();
   });
 
+  it('renders the mosaic tile transition when Next is clicked', () => {
+    Object.defineProperty(window, 'matchMedia', {
+      writable: true,
+      value: vi.fn().mockReturnValue({
+        matches: false,
+      }),
+    });
+
+    const { container } = render(
+      <PhotoGallery
+        title="Mosaic Gallery"
+        images={mockImages}
+        layout="mosaic"
+      />,
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: 'Next image' }));
+
+    const mosaicOverlay = container.querySelector('[class*="mosaicOverlay"]');
+
+    expect(mosaicOverlay).toBeInTheDocument();
+    expect(mosaicOverlay?.querySelectorAll('span')).toHaveLength(96);
+    expect(screen.getByText('1 of 3')).toBeInTheDocument();
+
+    const tiles = mosaicOverlay?.querySelectorAll('span');
+    const finalTile = tiles?.[tiles.length - 1];
+
+    expect(finalTile).toBeDefined();
+
+    fireEvent(finalTile!, new Event('webkitAnimationEnd', { bubbles: true }));
+
+    expect(screen.getByText('2 of 3')).toBeInTheDocument();
+  });
+
+  it('renders the mosaic tile transition when Previous is clicked', () => {
+    Object.defineProperty(window, 'matchMedia', {
+      writable: true,
+      value: vi.fn().mockReturnValue({
+        matches: false,
+      }),
+    });
+
+    const { container } = render(
+      <PhotoGallery
+        title="Mosaic Gallery"
+        images={mockImages}
+        layout="mosaic"
+      />,
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: 'Previous image' }));
+
+    const mosaicOverlay = container.querySelector('[class*="mosaicOverlay"]');
+
+    expect(mosaicOverlay).toBeInTheDocument();
+    expect(mosaicOverlay?.querySelectorAll('span')).toHaveLength(96);
+    expect(screen.getByText('1 of 3')).toBeInTheDocument();
+
+    const tiles = mosaicOverlay?.querySelectorAll('span');
+    const finalTile = tiles?.[tiles.length - 1];
+
+    expect(finalTile).toBeDefined();
+
+    fireEvent(finalTile!, new Event('webkitAnimationEnd', { bubbles: true }));
+
+    expect(screen.getByText('3 of 3')).toBeInTheDocument();
+  });
+
+  it('animates automatic slideshow advancement with the mosaic transition', () => {
+    vi.useFakeTimers();
+
+    Object.defineProperty(window, 'matchMedia', {
+      writable: true,
+      value: vi.fn().mockReturnValue({
+        matches: false,
+      }),
+    });
+
+    const { container } = render(
+      <PhotoGallery
+        title="Automatic Mosaic Gallery"
+        images={mockImages}
+        layout="mosaic"
+        deckMode="automatic"
+        deckInterval={2000}
+      />,
+    );
+
+    expect(screen.getByText('1 of 3')).toBeInTheDocument();
+
+    act(() => {
+      vi.advanceTimersByTime(2000);
+    });
+
+    const mosaicOverlay = container.querySelector('[class*="mosaicOverlay"]');
+
+    expect(mosaicOverlay).toBeInTheDocument();
+    expect(mosaicOverlay?.querySelectorAll('span')).toHaveLength(96);
+    expect(screen.getByText('1 of 3')).toBeInTheDocument();
+
+    const tiles = mosaicOverlay?.querySelectorAll('span');
+    const finalTile = tiles?.[tiles.length - 1];
+
+    expect(finalTile).toBeDefined();
+
+    fireEvent(finalTile!, new Event('webkitAnimationEnd', { bubbles: true }));
+
+    expect(screen.getByText('2 of 3')).toBeInTheDocument();
+  });
+
+  it('skips the mosaic transition when reduced motion is preferred', () => {
+    Object.defineProperty(window, 'matchMedia', {
+      writable: true,
+      value: vi.fn().mockReturnValue({
+        matches: true,
+      }),
+    });
+
+    const { container } = render(
+      <PhotoGallery
+        title="Mosaic Gallery"
+        images={mockImages}
+        layout="mosaic"
+      />,
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: 'Next image' }));
+
+    expect(screen.getByText('2 of 3')).toBeInTheDocument();
+
+    expect(
+      container.querySelector('[class*="mosaicOverlay"]'),
+    ).not.toBeInTheDocument();
+  });
+
   it('keeps keyboard focus on the navigation buttons after changing images', () => {
     Object.defineProperty(window, 'matchMedia', {
       writable: true,

@@ -1,4 +1,9 @@
-export type GalleryLayout = 'grid' | 'masonry' | 'justified' | 'deck';
+export type GalleryLayout =
+  | 'grid'
+  | 'masonry'
+  | 'justified'
+  | 'deck'
+  | 'mosaic';
 
 export interface GalleryImage {
   src: string;
