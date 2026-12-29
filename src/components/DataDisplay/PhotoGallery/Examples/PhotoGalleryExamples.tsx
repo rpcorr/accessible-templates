@@ -176,6 +176,22 @@ export default function PhotoGalleryExamples() {
                     enableLightbox
                   />
                 </section>
+
+                <section className="stack">
+                  <h4>Deck Gallery</h4>
+                  <p>
+                    Display photographs in a stacked deck, with the current
+                    image prominently displayed above the others. Users can move
+                    through the collection using the Previous and Next controls.
+                    The layout also supports automatic slideshow playback when
+                    enabled.
+                  </p>
+                  <PhotoGallery
+                    title="Nature Photography"
+                    images={galleryImages}
+                    layout="deck"
+                  />
+                </section>
               </div>
             ),
           },

@@ -85,8 +85,16 @@ export function PhotoGallery({
   animateOnView = false,
   staggerAnimation = false,
   showOverlay = false,
+  deckMode = 'manual',
+  deckInterval = 5000,
 }: PhotoGalleryProps) {
   const [selectedImage, setSelectedImage] = useState<GalleryImage | null>(null);
+  const [deckIndex, setDeckIndex] = useState(0);
+  const [isDeckPlaying, setIsDeckPlaying] = useState(deckMode === 'automatic');
+  const [isDeckAnimating, setIsDeckAnimating] = useState(false);
+  const [deckDirection, setDeckDirection] = useState<'next' | 'previous'>(
+    'next',
+  );
 
   const triggerRef = useRef<HTMLButtonElement | null>(null);
   const [visibleImages, setVisibleImages] = useState<Set<string>>(new Set());
@@ -227,8 +235,97 @@ export function PhotoGallery({
     setSelectedImage(null);
   }
 
+  function handleNextDeckImage() {
+    if (isDeckAnimating || filteredImages.length <= 1) return;
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setDeckIndex(
+        (currentIndex) => (currentIndex + 1) % filteredImages.length,
+      );
+      return;
+    }
+
+    setDeckDirection('next');
+    setIsDeckAnimating(true);
+  }
+
+  function handlePreviousDeckImage() {
+    if (isDeckAnimating || filteredImages.length <= 1) return;
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setDeckIndex(
+        (currentIndex) =>
+          (currentIndex - 1 + filteredImages.length) % filteredImages.length,
+      );
+      return;
+    }
+
+    setDeckDirection('previous');
+    setIsDeckAnimating(true);
+  }
+
+  function handleDeckAnimationEnd(event: React.AnimationEvent<HTMLElement>) {
+    if (event.target !== event.currentTarget) return;
+
+    setDeckIndex((currentIndex) =>
+      deckDirection === 'next'
+        ? (currentIndex + 1) % filteredImages.length
+        : (currentIndex - 1 + filteredImages.length) % filteredImages.length,
+    );
+
+    setIsDeckAnimating(false);
+  }
+
+  useEffect(() => {
+    if (
+      layout !== 'deck' ||
+      deckMode !== 'automatic' ||
+      !isDeckPlaying ||
+      isDeckAnimating ||
+      filteredImages.length <= 1
+    ) {
+      return;
+    }
+
+    const interval = window.setInterval(
+      () => {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          setDeckIndex(
+            (currentIndex) => (currentIndex + 1) % filteredImages.length,
+          );
+        } else {
+          setDeckDirection('next');
+          setIsDeckAnimating(true);
+        }
+      },
+      Math.max(deckInterval, 1000),
+    );
+
+    return () => window.clearInterval(interval);
+  }, [
+    layout,
+    deckMode,
+    isDeckPlaying,
+    isDeckAnimating,
+    deckInterval,
+    filteredImages.length,
+  ]);
+
   function handleCategoryChange(category: string | null) {
     if (category === selectedCategory || pendingCategory !== undefined) {
+      return;
+    }
+
+    setDeckIndex(0);
+    setIsDeckAnimating(false);
+
+    if (
+      !animateFilterChanges ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      setSelectedCategory(category);
+      setPendingCategory(undefined);
+      setIsFilterFadingOut(false);
       return;
     }
 
@@ -249,6 +346,8 @@ export function PhotoGallery({
     }
 
     setSelectedCategory(pendingCategory);
+    setDeckIndex(0);
+    setIsDeckAnimating(false);
     setPendingCategory(undefined);
     setIsFilterFadingOut(false);
   }
@@ -281,6 +380,140 @@ export function PhotoGallery({
         },
       };
     });
+  }
+
+  function renderDeck() {
+    const visibleCards =
+      filteredImages.length <= 3
+        ? Array.from(
+            { length: filteredImages.length },
+            (_, index) =>
+              filteredImages[(deckIndex + index) % filteredImages.length],
+          )
+        : [
+            filteredImages[deckIndex],
+            filteredImages[(deckIndex + 1) % filteredImages.length],
+            filteredImages[
+              (deckIndex - 1 + filteredImages.length) % filteredImages.length
+            ],
+          ];
+
+    const currentImage = filteredImages[deckIndex];
+
+    return (
+      <div className={styles.deck}>
+        <div className={styles.deckStage}>
+          {visibleCards.map((image, index) => {
+            const shouldAnimate =
+              isDeckAnimating &&
+              (deckDirection === 'next'
+                ? index === 0
+                : index === visibleCards.length - 1);
+
+            return (
+              <figure
+                key={image.src}
+                style={{ '--card-index': index } as React.CSSProperties}
+                className={`${styles.deckCard} ${
+                  shouldAnimate
+                    ? styles[
+                        `deckCard${deckDirection === 'next' ? 'Next' : 'Previous'}`
+                      ]
+                    : ''
+                }`}
+                onAnimationEnd={
+                  shouldAnimate ? handleDeckAnimationEnd : undefined
+                }
+                aria-hidden={index !== 0}
+              >
+                {index === 0 && enableLightbox ? (
+                  <button
+                    type="button"
+                    className={styles.imageButton}
+                    onClick={(event) => {
+                      triggerRef.current = event.currentTarget;
+                      setSelectedImage(image);
+                    }}
+                    aria-label={`Enlarge image: ${image.alt}`}
+                  >
+                    <img
+                      src={image.src}
+                      alt={image.alt}
+                      width={image.width}
+                      height={image.height}
+                      onLoad={(event) => handleImageLoad(image, event)}
+                    />
+                  </button>
+                ) : (
+                  <img
+                    src={image.src}
+                    alt={index === 0 ? image.alt : ''}
+                    width={image.width}
+                    height={image.height}
+                    onLoad={(event) => handleImageLoad(image, event)}
+                  />
+                )}
+
+                {index === 0 &&
+                  (showCaptions || revealCaption) &&
+                  image.caption && <figcaption>{image.caption}</figcaption>}
+              </figure>
+            );
+          })}
+        </div>
+
+        <div className={styles.deckControls}>
+          <button
+            type="button"
+            onClick={handlePreviousDeckImage}
+            disabled={filteredImages.length <= 1}
+            aria-disabled={isDeckAnimating || filteredImages.length <= 1}
+            aria-label="Previous image"
+          >
+            Previous
+          </button>
+
+          <span className={styles.deckPosition} aria-live="off">
+            {deckIndex + 1} of {filteredImages.length}
+          </span>
+
+          <button
+            type="button"
+            onClick={handleNextDeckImage}
+            disabled={filteredImages.length <= 1}
+            aria-disabled={isDeckAnimating || filteredImages.length <= 1}
+            aria-label="Next image"
+          >
+            Next
+          </button>
+
+          {deckMode === 'automatic' && (
+            <button
+              type="button"
+              onClick={() => setIsDeckPlaying((playing) => !playing)}
+              aria-label={
+                isDeckPlaying
+                  ? 'Pause automatic slideshow'
+                  : 'Play automatic slideshow'
+              }
+            >
+              {isDeckPlaying ? 'Pause' : 'Play'}
+            </button>
+          )}
+        </div>
+
+        <p
+          className={styles.srOnly}
+          role="status"
+          aria-live={
+            deckMode === 'automatic' && isDeckPlaying ? 'off' : 'polite'
+          }
+          aria-atomic="true"
+        >
+          {currentImage.alt}, image {deckIndex + 1} of {filteredImages.length}.
+        </p>
+      </div>
+    );
   }
 
   function renderJustifiedRows() {
@@ -405,48 +638,59 @@ export function PhotoGallery({
           ref={galleryRef}
           onTransitionEnd={handleGalleryTransitionEnd}
           data-filter-fading-out={isFilterFadingOut || undefined}
-          className={`${styles.galleryGrid} 
-          ${styles[layout]} 
-          ${hoverZoom ? styles.hoverZoom : ''} 
-          ${hoverLift ? styles.hoverLift : ''} 
+          className={`${styles.galleryGrid}
+          ${styles[layout]}
+          ${hoverZoom ? styles.hoverZoom : ''}
+          ${hoverLift ? styles.hoverLift : ''}
           ${revealCaption ? styles.revealCaption : ''}
           ${animateFilterChanges ? styles.filterAnimation : ''}`}
           style={{ '--gallery-columns': columns } as React.CSSProperties}
         >
-          {layout === 'justified'
-            ? renderJustifiedRows()
-            : filteredImages.map((image, index) => {
-                const imageId = `image-${index}`;
+          {layout === 'deck'
+            ? renderDeck()
+            : layout === 'justified'
+              ? renderJustifiedRows()
+              : filteredImages.map((image, index) => {
+                  const imageId = `image-${index}`;
 
-                return (
-                  <figure
-                    key={image.src}
-                    data-gallery-image={imageId}
-                    className={`${styles.galleryItem} ${
-                      animateOnView || staggerAnimation
-                        ? `${styles.fadeIn} ${
-                            visibleImages.has(imageId) ? styles.isVisible : ''
-                          }`
-                        : ''
-                    }`}
-                    style={
-                      staggerAnimation
-                        ? {
-                            transitionDelay: `calc(${index} * var(--motion-stagger-delay))`,
-                          }
-                        : undefined
-                    }
-                  >
-                    {enableLightbox ? (
-                      <button
-                        type="button"
-                        className={styles.imageButton}
-                        onClick={(event) => {
-                          triggerRef.current = event.currentTarget;
-                          setSelectedImage(image);
-                        }}
-                        aria-label={`Enlarge image: ${image.alt}`}
-                      >
+                  return (
+                    <figure
+                      key={image.src}
+                      data-gallery-image={imageId}
+                      className={`${styles.galleryItem} ${
+                        animateOnView || staggerAnimation
+                          ? `${styles.fadeIn} ${
+                              visibleImages.has(imageId) ? styles.isVisible : ''
+                            }`
+                          : ''
+                      }`}
+                      style={
+                        staggerAnimation
+                          ? {
+                              transitionDelay: `calc(${index} * var(--motion-stagger-delay))`,
+                            }
+                          : undefined
+                      }
+                    >
+                      {enableLightbox ? (
+                        <button
+                          type="button"
+                          className={styles.imageButton}
+                          onClick={(event) => {
+                            triggerRef.current = event.currentTarget;
+                            setSelectedImage(image);
+                          }}
+                          aria-label={`Enlarge image: ${image.alt}`}
+                        >
+                          <img
+                            src={image.src}
+                            alt={image.alt}
+                            width={image.width}
+                            height={image.height}
+                            onLoad={(event) => handleImageLoad(image, event)}
+                          />
+                        </button>
+                      ) : (
                         <img
                           src={image.src}
                           alt={image.alt}
@@ -454,28 +698,20 @@ export function PhotoGallery({
                           height={image.height}
                           onLoad={(event) => handleImageLoad(image, event)}
                         />
-                      </button>
-                    ) : (
-                      <img
-                        src={image.src}
-                        alt={image.alt}
-                        width={image.width}
-                        height={image.height}
-                        onLoad={(event) => handleImageLoad(image, event)}
-                      />
-                    )}
+                      )}
 
-                    {(showCaptions || revealCaption) && image.caption && (
-                      <figcaption>{image.caption}</figcaption>
-                    )}
-                    {showOverlay && (image.title || image.caption) && (
-                      <div className={styles.imageOverlay} aria-hidden="true">
-                        <span>{image.title || image.caption}</span>
-                      </div>
-                    )}
-                  </figure>
-                );
-              })}
+                      {(showCaptions || revealCaption) && image.caption && (
+                        <figcaption>{image.caption}</figcaption>
+                      )}
+
+                      {showOverlay && (image.title || image.caption) && (
+                        <div className={styles.imageOverlay} aria-hidden="true">
+                          <span>{image.title || image.caption}</span>
+                        </div>
+                      )}
+                    </figure>
+                  );
+                })}
         </div>
       )}
 

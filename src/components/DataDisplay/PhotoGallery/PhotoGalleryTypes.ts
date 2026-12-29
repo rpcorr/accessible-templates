@@ -1,4 +1,4 @@
-export type GalleryLayout = 'grid' | 'masonry' | 'justified';
+export type GalleryLayout = 'grid' | 'masonry' | 'justified' | 'deck';
 
 export interface GalleryImage {
   src: string;
@@ -25,4 +25,6 @@ export interface PhotoGalleryProps {
   showOverlay?: boolean;
   staggerAnimation?: boolean;
   animateFilterChanges?: boolean;
+  deckMode?: 'manual' | 'automatic';
+  deckInterval?: number;
 }

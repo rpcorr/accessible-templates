@@ -5,12 +5,13 @@ export function PhotoGalleryPage() {
     <PageLayout title="Photo Gallery">
       <p>
         An accessible image gallery for displaying collections of photographs in
-        grid, masonry, or justified layouts. Supports optional image captions,
-        caption reveal on hover and keyboard focus, category filtering,
-        responsive layouts, an interactive lightbox for viewing larger images,
-        hover zoom, hover lift effects, image overlays, fade-in animations on
-        scroll, staggered entrance animations, and animated category filter
-        transitions.
+        grid, masonry, justified, or deck layouts. Supports optional image
+        captions, caption reveal on hover and keyboard focus, category
+        filtering, responsive layouts, an interactive lightbox for viewing
+        larger images, hover zoom, hover lift effects, image overlays, fade-in
+        animations on scroll, staggered entrance animations, animated category
+        filter transitions, and an interactive photo deck with manual
+        navigation.
       </p>
 
       <p>
@@ -23,8 +24,8 @@ export function PhotoGalleryPage() {
 
         <ul>
           <li>
-            Supports grid, masonry, and justified image layouts through the{' '}
-            <code>layout</code> prop.
+            Supports grid, masonry, justified, and deck image layouts through
+            the <code>layout</code> prop.
           </li>
           <li>
             Supports configurable column counts through the <code>columns</code>{' '}
@@ -46,6 +47,19 @@ export function PhotoGalleryPage() {
           <li>
             Supports optional fade-out and fade-in transitions when changing
             categories through the <code>animateFilterChanges</code> prop.
+          </li>
+          <li>
+            Supports an interactive photo deck that displays the current image
+            prominently above a stack of photographs, with a landscape 3:2
+            presentation.
+          </li>
+          <li>
+            Supports manual photo deck navigation through Previous and Next
+            controls.
+          </li>
+          <li>
+            Announces the current image and its position in the deck to screen
+            readers during manual navigation.
           </li>
           <li>
             Supports an optional lightbox for viewing larger images through the{' '}
@@ -106,6 +120,14 @@ export function PhotoGalleryPage() {
             Uses native category filter buttons with <code>aria-pressed</code>{' '}
             to communicate the currently selected category.
           </li>
+          <li>
+            Provides Previous and Next controls for keyboard-accessible photo
+            deck navigation.
+          </li>
+          <li>
+            Announces the current photo and its position through a live status
+            region during manual deck navigation.
+          </li>
           <li>Supports captions to provide additional context for images.</li>
           <li>
             Supports caption reveal on keyboard focus when the lightbox is
@@ -122,8 +144,9 @@ export function PhotoGalleryPage() {
           <li>
             Respects reduced-motion preferences by disabling caption reveal
             transitions, hover zoom, hover lift transitions, overlay
-            transitions, fade-in animations, staggered entrance animations, and
-            category filter transitions.
+            transitions, fade-in animations, staggered entrance animations,
+            category filter transitions, and photo deck movement animations.
+            Photo deck navigation continues without animation.
           </li>
         </ul>
 
@@ -143,8 +166,9 @@ export function PhotoGalleryPage() {
         <p>
           Choose a layout that suits the images and the available space. Grid
           layouts work well for consistent image presentation, masonry layouts
-          accommodate varied image proportions, and justified layouts arrange
-          images into rows.
+          accommodate varied image proportions, justified layouts arrange images
+          into rows, and deck layouts present one prominent photograph at a
+          time.
         </p>
 
         <p>
@@ -157,6 +181,12 @@ export function PhotoGalleryPage() {
           Enable animated category filter transitions when a subtle visual
           transition between filtered collections is desired. These transitions
           respect reduced-motion preferences.
+        </p>
+
+        <p>
+          Use manual deck navigation when users should control which photograph
+          they view. The Previous and Next controls allow users to move through
+          the collection one image at a time.
         </p>
 
         <p>
@@ -189,9 +219,9 @@ export function PhotoGalleryPage() {
         <p>
           Explore the examples below to see the different layouts, configurable
           columns, captions, caption reveal, category filtering and animated
-          filter transitions, lightbox functionality, hover zoom, hover lift,
-          image overlays, fade-in animations, staggered entrance animations, and
-          responsive behaviour.
+          filter transitions, photo deck navigation, lightbox functionality,
+          hover zoom, hover lift, image overlays, fade-in animations, staggered
+          entrance animations, and responsive behaviour.
         </p>
       </div>
 

@@ -1,5 +1,5 @@
-import { describe, expect, it } from 'vitest';
-import { fireEvent, render, screen } from '@testing-library/react';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 
 import { PhotoGallery } from './PhotoGallery';
 import type { GalleryImage } from './PhotoGalleryTypes';
@@ -70,6 +70,10 @@ const mockImages: GalleryImage[] = [
   },
 ];
 
+afterEach(() => {
+  vi.useRealTimers();
+});
+
 describe('PhotoGallery', () => {
   it('renders the gallery images', () => {
     render(<PhotoGallery title="Test Gallery" images={mockImages} />);
@@ -77,6 +81,262 @@ describe('PhotoGallery', () => {
     expect(screen.getByAltText('Mountain landscape')).toBeInTheDocument();
     expect(screen.getByAltText('Forest landscape')).toBeInTheDocument();
     expect(screen.getByAltText('Coastal landscape')).toBeInTheDocument();
+  });
+
+  it('renders the deck layout with the first image and navigation controls', () => {
+    render(
+      <PhotoGallery title="Photo Deck" images={mockImages} layout="deck" />,
+    );
+
+    expect(screen.getByAltText('Mountain landscape')).toBeInTheDocument();
+
+    expect(
+      screen.getByRole('button', { name: 'Previous image' }),
+    ).toBeInTheDocument();
+
+    expect(
+      screen.getByRole('button', { name: 'Next image' }),
+    ).toBeInTheDocument();
+
+    expect(screen.getByText('1 of 3')).toBeInTheDocument();
+  });
+
+  it('navigates to the next image when Next is clicked', () => {
+    Object.defineProperty(window, 'matchMedia', {
+      writable: true,
+      value: vi.fn().mockReturnValue({
+        matches: true,
+      }),
+    });
+
+    render(
+      <PhotoGallery title="Photo Deck" images={mockImages} layout="deck" />,
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: 'Next image' }));
+
+    expect(screen.getByAltText('Forest landscape')).toBeInTheDocument();
+    expect(screen.getByText('2 of 3')).toBeInTheDocument();
+  });
+
+  it('does not trigger deck animation when reduced motion is preferred', () => {
+    Object.defineProperty(window, 'matchMedia', {
+      writable: true,
+      value: vi.fn().mockReturnValue({
+        matches: true,
+      }),
+    });
+
+    const { container } = render(
+      <PhotoGallery title="Photo Deck" images={mockImages} layout="deck" />,
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: 'Next image' }));
+
+    expect(screen.getByAltText('Forest landscape')).toBeInTheDocument();
+    expect(screen.getByText('2 of 3')).toBeInTheDocument();
+
+    expect(
+      container.querySelector('[class*="deckCardNext"]'),
+    ).not.toBeInTheDocument();
+  });
+
+  it('announces the current image and position to screen readers', () => {
+    Object.defineProperty(window, 'matchMedia', {
+      writable: true,
+      value: vi.fn().mockReturnValue({
+        matches: true,
+      }),
+    });
+
+    render(
+      <PhotoGallery title="Photo Deck" images={mockImages} layout="deck" />,
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: 'Next image' }));
+
+    expect(screen.getAllByRole('status')[1]).toHaveTextContent(
+      'Forest landscape, image 2 of 3.',
+    );
+  });
+
+  it('navigates to the previous image when Previous is clicked', () => {
+    Object.defineProperty(window, 'matchMedia', {
+      writable: true,
+      value: vi.fn().mockReturnValue({
+        matches: true,
+      }),
+    });
+
+    render(
+      <PhotoGallery title="Photo Deck" images={mockImages} layout="deck" />,
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: 'Previous image' }));
+
+    expect(screen.getByAltText('Coastal landscape')).toBeInTheDocument();
+    expect(screen.getByText('3 of 3')).toBeInTheDocument();
+  });
+
+  it('keeps keyboard focus on the navigation buttons after changing images', () => {
+  Object.defineProperty(window, 'matchMedia', {
+    writable: true,
+    value: vi.fn().mockReturnValue({
+      matches: true,
+    }),
+  });
+
+  render(
+    <PhotoGallery title="Photo Deck" images={mockImages} layout="deck" />,
+  );
+
+  const nextButton = screen.getByRole('button', { name: 'Next image' });
+  nextButton.focus();
+
+  fireEvent.click(nextButton);
+
+  expect(nextButton).toHaveFocus();
+  expect(screen.getByText('2 of 3')).toBeInTheDocument();
+
+  const previousButton = screen.getByRole('button', {
+    name: 'Previous image',
+  });
+  previousButton.focus();
+
+  fireEvent.click(previousButton);
+
+  expect(previousButton).toHaveFocus();
+  expect(screen.getByText('1 of 3')).toBeInTheDocument();
+});
+
+  it('renders Play and Pause controls in automatic mode', () => {
+    render(
+      <PhotoGallery
+        title="Automatic Photo Deck"
+        images={mockImages}
+        layout="deck"
+        deckMode="automatic"
+      />,
+    );
+
+    expect(
+      screen.getByRole('button', { name: 'Pause automatic slideshow' }),
+    ).toBeInTheDocument();
+  });
+
+  it('pauses and resumes the automatic slideshow', () => {
+    render(
+      <PhotoGallery
+        title="Automatic Photo Deck"
+        images={mockImages}
+        layout="deck"
+        deckMode="automatic"
+      />,
+    );
+
+    fireEvent.click(
+      screen.getByRole('button', { name: 'Pause automatic slideshow' }),
+    );
+
+    expect(
+      screen.getByRole('button', { name: 'Play automatic slideshow' }),
+    ).toBeInTheDocument();
+
+    fireEvent.click(
+      screen.getByRole('button', { name: 'Play automatic slideshow' }),
+    );
+
+    expect(
+      screen.getByRole('button', { name: 'Pause automatic slideshow' }),
+    ).toBeInTheDocument();
+  });
+
+  it('wraps to the first image after reaching the last image', () => {
+    vi.useFakeTimers();
+
+    Object.defineProperty(window, 'matchMedia', {
+      writable: true,
+      value: vi.fn().mockReturnValue({
+        matches: true,
+      }),
+    });
+
+    render(
+      <PhotoGallery
+        title="Automatic Photo Deck"
+        images={mockImages}
+        layout="deck"
+        deckMode="automatic"
+        deckInterval={2000}
+      />,
+    );
+
+    act(() => {
+      vi.advanceTimersByTime(6000);
+    });
+
+    expect(screen.getByAltText('Mountain landscape')).toBeInTheDocument();
+    expect(screen.getByText('1 of 3')).toBeInTheDocument();
+  });
+
+  it('automatically advances to the next image after the configured interval', () => {
+    vi.useFakeTimers();
+
+    Object.defineProperty(window, 'matchMedia', {
+      writable: true,
+      value: vi.fn().mockReturnValue({
+        matches: true,
+      }),
+    });
+
+    render(
+      <PhotoGallery
+        title="Automatic Photo Deck"
+        images={mockImages}
+        layout="deck"
+        deckMode="automatic"
+        deckInterval={2000}
+      />,
+    );
+
+    act(() => {
+      vi.advanceTimersByTime(2000);
+    });
+
+    expect(screen.getByAltText('Forest landscape')).toBeInTheDocument();
+    expect(screen.getByText('2 of 3')).toBeInTheDocument();
+  });
+
+  it('does not automatically advance while the slideshow is paused', () => {
+    vi.useFakeTimers();
+
+    Object.defineProperty(window, 'matchMedia', {
+      writable: true,
+      value: vi.fn().mockReturnValue({
+        matches: true,
+      }),
+    });
+
+    render(
+      <PhotoGallery
+        title="Automatic Photo Deck"
+        images={mockImages}
+        layout="deck"
+        deckMode="automatic"
+        deckInterval={2000}
+      />,
+    );
+
+    fireEvent.click(
+      screen.getByRole('button', { name: 'Pause automatic slideshow' }),
+    );
+
+    act(() => {
+      vi.advanceTimersByTime(4000);
+    });
+
+    expect(screen.getByAltText('Mountain landscape')).toBeInTheDocument();
+    expect(screen.getByText('1 of 3')).toBeInTheDocument();
   });
 
   it('applies staggered transition delays to grid images', () => {
@@ -337,5 +597,32 @@ describe('PhotoGallery', () => {
       'aria-pressed',
       'false',
     );
+  });
+
+  it('resets the deck to the first image when a category is selected', () => {
+    Object.defineProperty(window, 'matchMedia', {
+      writable: true,
+      value: vi.fn().mockReturnValue({
+        matches: true,
+      }),
+    });
+
+    render(
+      <PhotoGallery
+        title="Photo Deck"
+        images={mockImages}
+        layout="deck"
+        enableCategoryFilter
+      />,
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: 'Next image' }));
+
+    expect(screen.getByText('2 of 3')).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Forests' }));
+
+    expect(screen.getByAltText('Forest landscape')).toBeInTheDocument();
+    expect(screen.getByText('1 of 1')).toBeInTheDocument();
   });
 });

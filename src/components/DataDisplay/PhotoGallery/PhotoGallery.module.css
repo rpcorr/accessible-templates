@@ -18,6 +18,10 @@
   align-items: start;
 }
 
+.galleryGrid.deck {
+  display: block;
+}
+
 .galleryItem {
   position: relative;
   min-width: 0;
@@ -85,6 +89,160 @@
   height: auto;
   aspect-ratio: auto;
   object-fit: contain;
+}
+
+/* Photo Deck */
+
+.deck {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-6);
+  padding: var(--space-5) 0;
+}
+
+.deckStage {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  max-width: 600px;
+  aspect-ratio: 3 / 2;
+  perspective: 1000px;
+}
+
+.deckCard {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: 0 4px 12px rgb(0 0 0 / 20%);
+  transform-origin: center bottom;
+  transition:
+    transform 0.7s ease,
+    opacity 0.7s ease;
+}
+
+.deckCard img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.deckCard:nth-child(1) {
+  z-index: 100;
+}
+
+.deckCard:nth-child(n + 2) {
+  z-index: calc(100 - (var(--card-index) * 1));
+  transform: translate(
+      calc(var(--card-index) * 10px),
+      calc(var(--card-index) * 8px)
+    )
+    rotate(calc(var(--card-index) * 3deg))
+    scale(calc(1 - (var(--card-index) * 0.03)));
+}
+
+.deckCardNext {
+  animation: deckMoveToBack 0.7s ease-in forwards;
+}
+
+.deckCardPrevious {
+  animation: deckMoveToFront 0.7s ease-in forwards;
+  z-index: 101 !important;
+}
+
+@keyframes deckMoveToBack {
+  0% {
+    transform: translate(0, 0) rotate(0) scale(1);
+    opacity: 1;
+    z-index: 3;
+  }
+
+  25% {
+    transform: translate(0, -30px) rotate(-3deg) scale(1.02);
+    opacity: 1;
+    z-index: 4;
+  }
+
+  55% {
+    transform: translate(15px, -15px) rotate(5deg) scale(0.96);
+    opacity: 1;
+    z-index: 4;
+  }
+
+  80% {
+    transform: translate(20px, 12px) rotate(6deg) scale(0.94);
+    opacity: 1;
+    z-index: 1;
+  }
+
+  100% {
+    transform: translate(20px, 16px) rotate(6deg) scale(0.94);
+    opacity: 1;
+    z-index: 1;
+  }
+}
+
+@keyframes deckMoveToFront {
+  0% {
+    transform: translate(20px, 16px) rotate(6deg) scale(0.94);
+    opacity: 1;
+  }
+
+  25% {
+    transform: translate(20px, -10px) rotate(3deg) scale(0.98);
+    opacity: 1;
+  }
+
+  55% {
+    transform: translate(10px, -25px) rotate(-3deg) scale(1.02);
+    opacity: 1;
+  }
+
+  80% {
+    transform: translate(0, -15px) rotate(2deg) scale(1.02);
+    opacity: 1;
+  }
+
+  100% {
+    transform: translate(0, 0) rotate(0) scale(1);
+    opacity: 1;
+  }
+}
+
+.deckControls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.deckControls button {
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-md);
+  background: var(--color-primary);
+  color: #ffffff;
+  font: inherit;
+  cursor: pointer;
+}
+
+.deckControls button:hover {
+  background: var(--color-primary-hover);
+}
+
+.deckControls button:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+.deckPosition {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
 }
 
 /* Image buttons */
@@ -353,5 +511,14 @@
   /* Disable filter change animation */
   .filterAnimation {
     transition: none;
+  }
+
+  .deckCard {
+    transition: none;
+  }
+
+  .deckCardNext,
+  .deckCardPrevious {
+    animation: none;
   }
 }
