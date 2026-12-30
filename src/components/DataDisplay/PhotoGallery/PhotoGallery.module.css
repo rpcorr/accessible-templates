@@ -21,45 +21,6 @@
   align-items: start;
   width: 100%;
 }
-/* 
-.galleryShowcase {
-  width: 100%;
-  align-items: center;
-}
-
-.galleryShowcase > p {
-  width: 100%;
-}
-
-.galleryShowcase > .gallery {
-  width: 100%;
-  align-items: stretch;
-}
-
-.galleryShowcase .deck,
-.galleryShowcase .mosaic {
-  width: 100%;
-  align-items: center;
-}
-
-.galleryShowcase .deckStage,
-.galleryShowcase .mosaicStage {
-  width: 100%;
-  max-width: 600px;
-  margin-inline: auto;
-} */
-
-/* .fullWidthLayout,
-.mosaicFullWidth {
-  grid-column: 1 / -1;
-  width: 100%;
-  justify-self: stretch;
-}
-
-.galleryGrid.deck {
-  display: block;
-  width: 100%;
-} */
 
 .galleryItem {
   position: relative;
@@ -487,42 +448,6 @@
   transform: translateY(0);
 }
 
-/* Category Filters */
-
-.categoryFilters {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: var(--space-2);
-  margin-bottom: var(--space-4);
-}
-
-.categoryFilter {
-  padding: var(--space-2) var(--space-4);
-  border: 1px solid var(--color-secondary);
-  border-radius: var(--radius-md);
-  background: var(--color-background);
-  color: var(--color-text);
-  font: inherit;
-  cursor: pointer;
-  transition:
-    background-color 0.2s ease,
-    color 0.2s ease,
-    border-color 0.2s ease;
-}
-
-.categoryFilter:hover,
-.categoryFilter[aria-pressed='true'] {
-  border-color: var(--color-primary);
-  background: var(--color-primary);
-  color: #ffffff;
-}
-
-.categoryFilter:focus-visible {
-  outline: 3px solid var(--color-focus);
-  outline-offset: 3px;
-}
-
 /* Filter change animation */
 
 .filterAnimation {
@@ -613,10 +538,6 @@
     transform: none;
     transition: none;
     visibility: visible;
-  }
-
-  .categoryFilter {
-    transition: none;
   }
 
   .filterAnimation {
