@@ -10,7 +10,13 @@ export type MosaicDirection =
   | 'bottom-to-top'
   | 'left-to-right'
   | 'right-to-left'
-  | 'random';
+  | 'random'
+  | 'diagonal-top-left-to-bottom-right'
+  | 'diagonal-top-right-to-bottom-left'
+  | 'diagonal-bottom-left-to-top-right'
+  | 'diagonal-bottom-right-to-top-left'
+  | 'center-to-corners'
+  | 'corners-to-center';
 
 export interface GalleryImage {
   src: string;

@@ -282,6 +282,93 @@ export default function PhotoGalleryExamples() {
                     mosaicDirection="random"
                   />
                 </section>
+                <section className="stack">
+                  <h4>Mosaic Gallery — Diagonal Top Left to Bottom Right</h4>
+                  <p>
+                    Reveal the incoming photograph through fading mosaic tiles,
+                    sweeping diagonally from the top-left corner to the
+                    bottom-right corner.
+                  </p>
+                  <PhotoGallery
+                    title="Diagonal Top-Left-to-Bottom-Right Mosaic Gallery"
+                    images={galleryImages}
+                    layout="mosaic"
+                    mosaicDirection="diagonal-top-left-to-bottom-right"
+                  />
+                </section>
+
+                <section className="stack">
+                  <h4>Mosaic Gallery — Diagonal Top Right to Bottom Left</h4>
+                  <p>
+                    Reveal the incoming photograph through fading mosaic tiles,
+                    sweeping diagonally from the top-right corner to the
+                    bottom-left corner.
+                  </p>
+                  <PhotoGallery
+                    title="Diagonal Top-Right-to-Bottom-Left Mosaic Gallery"
+                    images={galleryImages}
+                    layout="mosaic"
+                    mosaicDirection="diagonal-top-right-to-bottom-left"
+                  />
+                </section>
+
+                <section className="stack">
+                  <h4>Mosaic Gallery — Diagonal Bottom Left to Top Right</h4>
+                  <p>
+                    Reveal the incoming photograph through fading mosaic tiles,
+                    sweeping diagonally from the bottom-left corner to the
+                    top-right corner.
+                  </p>
+                  <PhotoGallery
+                    title="Diagonal Bottom-Left-to-Top-Right Mosaic Gallery"
+                    images={galleryImages}
+                    layout="mosaic"
+                    mosaicDirection="diagonal-bottom-left-to-top-right"
+                  />
+                </section>
+
+                <section className="stack">
+                  <h4>Mosaic Gallery — Diagonal Bottom Right to Top Left</h4>
+                  <p>
+                    Reveal the incoming photograph through fading mosaic tiles,
+                    sweeping diagonally from the bottom-right corner to the
+                    top-left corner.
+                  </p>
+                  <PhotoGallery
+                    title="Diagonal Bottom-Right-to-Top-Left Mosaic Gallery"
+                    images={galleryImages}
+                    layout="mosaic"
+                    mosaicDirection="diagonal-bottom-right-to-top-left"
+                  />
+                </section>
+
+                <section className="stack">
+                  <h4>Mosaic Gallery — Centre to Corners</h4>
+                  <p>
+                    Reveal the incoming photograph through fading mosaic tiles,
+                    expanding outward from the centre towards all four corners.
+                  </p>
+                  <PhotoGallery
+                    title="Centre-to-Corners Mosaic Gallery"
+                    images={galleryImages}
+                    layout="mosaic"
+                    mosaicDirection="center-to-corners"
+                  />
+                </section>
+
+                <section className="stack">
+                  <h4>Mosaic Gallery — Corners to Centre</h4>
+                  <p>
+                    Reveal the incoming photograph through fading mosaic tiles,
+                    moving inward from all four corners towards the centre.
+                  </p>
+                  <PhotoGallery
+                    title="Corners-to-Centre Mosaic Gallery"
+                    images={galleryImages}
+                    layout="mosaic"
+                    mosaicDirection="corners-to-center"
+                  />
+                </section>
               </div>
             ),
           },

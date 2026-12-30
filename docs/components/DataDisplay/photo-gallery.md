@@ -82,25 +82,25 @@ By default, the gallery displays images in a three-column grid without captions,
 
 ## Props
 
-| Prop                   | Type                                                                                   | Default           | Description                                                                                                                  |
-| ---------------------- | -------------------------------------------------------------------------------------- | ----------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| `title`                | `string`                                                                               | Required          | Gallery heading and accessible section label.                                                                                |
-| `images`               | `GalleryImage[]`                                                                       | Required          | Array of images to display.                                                                                                  |
-| `layout`               | `'grid' \| 'masonry' \| 'justified' \| 'deck' \| 'mosaic'`                             | `'grid'`          | Controls the gallery layout.                                                                                                 |
-| `mosaicDirection`      | `'top-to-bottom' \| 'bottom-to-top' \| 'left-to-right' \| 'right-to-left' \| 'random'` | `'top-to-bottom'` | Controls the direction or randomized order in which mosaic tiles reveal the next photograph. Applies when `layout="mosaic"`. |
-| `columns`              | `2 \| 3 \| 4`                                                                          | `3`               | Number of columns for grid and masonry layouts.                                                                              |
-| `showCaptions`         | `boolean`                                                                              | `false`           | Displays image captions when provided.                                                                                       |
-| `revealCaption`        | `boolean`                                                                              | `false`           | Reveals image captions over the image on hover and keyboard focus.                                                           |
-| `enableCategoryFilter` | `boolean`                                                                              | `false`           | Enables category filter buttons, including an All option.                                                                    |
-| `animateFilterChanges` | `boolean`                                                                              | `false`           | Enables fade-out and fade-in transitions when changing categories. Requires `enableCategoryFilter`.                          |
-| `enableLightbox`       | `boolean`                                                                              | `false`           | Allows users to open images in a larger modal view.                                                                          |
-| `hoverZoom`            | `boolean`                                                                              | `false`           | Enables an image zoom effect on hover and keyboard focus.                                                                    |
-| `hoverLift`            | `boolean`                                                                              | `false`           | Enables an image lift effect with a subtle shadow on hover and keyboard focus.                                               |
-| `showOverlay`          | `boolean`                                                                              | `false`           | Displays an image title or caption in a visual overlay.                                                                      |
-| `animateOnView`        | `boolean`                                                                              | `false`           | Enables a fade-in animation when images enter the viewport.                                                                  |
-| `staggerAnimation`     | `boolean`                                                                              | `false`           | Enables fade-in animations with sequential delays between images.                                                            |
-| `deckMode`             | `'manual' \| 'automatic'`                                                              | `'manual'`        | Controls whether the deck uses manual navigation or automatic slideshow playback.                                            |
-| `deckInterval`         | `number`                                                                               | `5000`            | Interval between automatic slideshow advances in milliseconds. Values below 1000 are treated as 1000.                        |
+| Prop                   | Type                                                                                                                                                                                                                                                                                             | Default           | Description                                                                                                                  |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| `title`                | `string`                                                                                                                                                                                                                                                                                         | Required          | Gallery heading and accessible section label.                                                                                |
+| `images`               | `GalleryImage[]`                                                                                                                                                                                                                                                                                 | Required          | Array of images to display.                                                                                                  |
+| `layout`               | `'grid' \| 'masonry' \| 'justified' \| 'deck' \| 'mosaic'`                                                                                                                                                                                                                                       | `'grid'`          | Controls the gallery layout.                                                                                                 |
+| `mosaicDirection`      | `'top-to-bottom' \| 'bottom-to-top' \| 'left-to-right' \| 'right-to-left' \| 'random' \| 'diagonal-top-left-to-bottom-right' \| 'diagonal-top-right-to-bottom-left' \| 'diagonal-bottom-left-to-top-right' \| 'diagonal-bottom-right-to-top-left' \| 'center-to-corners' \| 'corners-to-center'` | `'top-to-bottom'` | Controls the direction or randomized order in which mosaic tiles reveal the next photograph. Applies when `layout="mosaic"`. |
+| `columns`              | `2 \| 3 \| 4`                                                                                                                                                                                                                                                                                    | `3`               | Number of columns for grid and masonry layouts.                                                                              |
+| `showCaptions`         | `boolean`                                                                                                                                                                                                                                                                                        | `false`           | Displays image captions when provided.                                                                                       |
+| `revealCaption`        | `boolean`                                                                                                                                                                                                                                                                                        | `false`           | Reveals image captions over the image on hover and keyboard focus.                                                           |
+| `enableCategoryFilter` | `boolean`                                                                                                                                                                                                                                                                                        | `false`           | Enables category filter buttons, including an All option.                                                                    |
+| `animateFilterChanges` | `boolean`                                                                                                                                                                                                                                                                                        | `false`           | Enables fade-out and fade-in transitions when changing categories. Requires `enableCategoryFilter`.                          |
+| `enableLightbox`       | `boolean`                                                                                                                                                                                                                                                                                        | `false`           | Allows users to open images in a larger modal view.                                                                          |
+| `hoverZoom`            | `boolean`                                                                                                                                                                                                                                                                                        | `false`           | Enables an image zoom effect on hover and keyboard focus.                                                                    |
+| `hoverLift`            | `boolean`                                                                                                                                                                                                                                                                                        | `false`           | Enables an image lift effect with a subtle shadow on hover and keyboard focus.                                               |
+| `showOverlay`          | `boolean`                                                                                                                                                                                                                                                                                        | `false`           | Displays an image title or caption in a visual overlay.                                                                      |
+| `animateOnView`        | `boolean`                                                                                                                                                                                                                                                                                        | `false`           | Enables a fade-in animation when images enter the viewport.                                                                  |
+| `staggerAnimation`     | `boolean`                                                                                                                                                                                                                                                                                        | `false`           | Enables fade-in animations with sequential delays between images.                                                            |
+| `deckMode`             | `'manual' \| 'automatic'`                                                                                                                                                                                                                                                                        | `'manual'`        | Controls whether the deck uses manual navigation or automatic slideshow playback.                                            |
+| `deckInterval`         | `number`                                                                                                                                                                                                                                                                                         | `5000`            | Interval between automatic slideshow advances in milliseconds. Values below 1000 are treated as 1000.                        |
 
 ## GalleryImage Interface
 
@@ -213,17 +213,25 @@ Manual Previous and Next navigation remains available in automatic mode.
 
 The mosaic layout displays one photograph at a time within a landscape 3:2 presentation. When the displayed photograph changes, a grid of square tiles fades away in a configurable direction to reveal the next image.
 
-The `mosaicDirection` prop controls the direction in which the tiles reveal the next photograph.
+The `mosaicDirection` prop controls the order in which the tiles reveal the next photograph. It supports 11 transition patterns:
 
-| Direction       | Transition                                                                |
-| --------------- | ------------------------------------------------------------------------- |
-| `top-to-bottom` | Tiles reveal the next photograph row by row, starting at the top.         |
-| `bottom-to-top` | Tiles reveal the next photograph row by row, starting at the bottom.      |
-| `left-to-right` | Tiles reveal the next photograph column by column, starting at the left.  |
-| `right-to-left` | Tiles reveal the next photograph column by column, starting at the right. |
-| `random`        | Tiles reveal the next photograph in a newly shuffled sequence.            |
+| Direction                           | Transition                                                                                                               |
+| ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `top-to-bottom`                     | Tiles reveal the next photograph row by row, starting at the top.                                                        |
+| `bottom-to-top`                     | Tiles reveal the next photograph row by row, starting at the bottom.                                                     |
+| `left-to-right`                     | Tiles reveal the next photograph column by column, starting at the left.                                                 |
+| `right-to-left`                     | Tiles reveal the next photograph column by column, starting at the right.                                                |
+| `random`                            | Tiles reveal the next photograph in a newly shuffled sequence.                                                           |
+| `diagonal-top-left-to-bottom-right` | Tiles reveal the photograph diagonally, starting at the top-left corner and progressing towards the bottom-right corner. |
+| `diagonal-top-right-to-bottom-left` | Tiles reveal the photograph diagonally, starting at the top-right corner and progressing towards the bottom-left corner. |
+| `diagonal-bottom-left-to-top-right` | Tiles reveal the photograph diagonally, starting at the bottom-left corner and progressing towards the top-right corner. |
+| `diagonal-bottom-right-to-top-left` | Tiles reveal the photograph diagonally, starting at the bottom-right corner and progressing towards the top-left corner. |
+| `center-to-corners`                 | Tiles reveal the photograph outward from the centre towards all four corners.                                            |
+| `corners-to-center`                 | Tiles reveal the photograph inward from all four corners towards the centre.                                             |
 
 The default direction is `top-to-bottom`.
+
+Each transition uses all 96 mosaic tiles. Random ordering is reshuffled for each transition.
 
 ```tsx
 <PhotoGallery
@@ -231,6 +239,20 @@ The default direction is `top-to-bottom`.
   images={images}
   layout="mosaic"
   mosaicDirection="bottom-to-top"
+/>
+
+<PhotoGallery
+  title="Diagonal Mosaic Gallery"
+  images={images}
+  layout="mosaic"
+  mosaicDirection="diagonal-top-left-to-bottom-right"
+/>
+
+<PhotoGallery
+  title="Centre-to-Corners Mosaic Gallery"
+  images={images}
+  layout="mosaic"
+  mosaicDirection="center-to-corners"
 />
 
 <PhotoGallery
