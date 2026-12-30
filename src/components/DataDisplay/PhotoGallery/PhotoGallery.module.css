@@ -162,7 +162,10 @@
   height: 100%;
 }
 
+.mosaicImage > img,
 .mosaicImage .imageButton img {
+  display: block;
+  width: 100%;
   height: 100%;
   object-fit: cover;
 }
