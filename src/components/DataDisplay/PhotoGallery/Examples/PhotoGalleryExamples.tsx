@@ -211,18 +211,75 @@ export default function PhotoGalleryExamples() {
                 </section>
 
                 <section className="stack">
-                  <h4>Mosaic Gallery</h4>
+                  <h4>Mosaic Gallery — Top to Bottom</h4>
                   <p>
-                    Display one photograph at a time in a rectangular frame.
-                    Navigate between photographs using a randomized mosaic of
-                    fading square tiles, without stacked cards or slide
-                    animations. The transition supports manual navigation and
-                    automatic playback, and respects reduced-motion preferences.
+                    Reveal the incoming photograph through fading mosaic tiles,
+                    progressing row by row from the top to the bottom. Supports
+                    manual navigation and automatic playback.
                   </p>
                   <PhotoGallery
-                    title="Mosaic Nature Gallery"
+                    title="Top-to-Bottom Mosaic Gallery"
                     images={galleryImages}
                     layout="mosaic"
+                    mosaicDirection="top-to-bottom"
+                  />
+                </section>
+
+                <section className="stack">
+                  <h4>Mosaic Gallery — Bottom to Top</h4>
+                  <p>
+                    Reveal the incoming photograph through fading mosaic tiles,
+                    progressing row by row from the bottom to the top.
+                  </p>
+                  <PhotoGallery
+                    title="Bottom-to-Top Mosaic Gallery"
+                    images={galleryImages}
+                    layout="mosaic"
+                    mosaicDirection="bottom-to-top"
+                  />
+                </section>
+
+                <section className="stack">
+                  <h4>Mosaic Gallery — Left to Right</h4>
+                  <p>
+                    Reveal the incoming photograph through fading mosaic tiles,
+                    progressing column by column from the left to the right.
+                  </p>
+                  <PhotoGallery
+                    title="Left-to-Right Mosaic Gallery"
+                    images={galleryImages}
+                    layout="mosaic"
+                    mosaicDirection="left-to-right"
+                  />
+                </section>
+
+                <section className="stack">
+                  <h4>Mosaic Gallery — Right to Left</h4>
+                  <p>
+                    Reveal the incoming photograph through fading mosaic tiles,
+                    progressing column by column from the right to the left.
+                  </p>
+                  <PhotoGallery
+                    title="Right-to-Left Mosaic Gallery"
+                    images={galleryImages}
+                    layout="mosaic"
+                    mosaicDirection="right-to-left"
+                  />
+                </section>
+
+                <section className="stack">
+                  <h4>Mosaic Gallery — Random</h4>
+                  <p>
+                    Reveal the incoming photograph through fading mosaic tiles
+                    in a randomized sequence. Each transition uses a newly
+                    shuffled tile order. Supports manual navigation and
+                    automatic playback.
+                  </p>
+                  <PhotoGallery
+                    title="Random Mosaic Gallery"
+                    images={galleryImages}
+                    layout="mosaic"
+                    mosaicDirection="random"
                   />
                 </section>
               </div>

@@ -21,6 +21,7 @@ export function PhotoGallery({
   title,
   images,
   layout = 'grid',
+  mosaicDirection = 'top-to-bottom',
   columns = 3,
   showCaptions = false,
   revealCaption = false,
@@ -76,6 +77,7 @@ export function PhotoGallery({
     deckMode,
     deckInterval,
     imageCount: filteredImages.length,
+    mosaicDirection,
   });
 
   const resetDeck = {

@@ -5,6 +5,13 @@ export type GalleryLayout =
   | 'deck'
   | 'mosaic';
 
+export type MosaicDirection =
+  | 'top-to-bottom'
+  | 'bottom-to-top'
+  | 'left-to-right'
+  | 'right-to-left'
+  | 'random';
+
 export interface GalleryImage {
   src: string;
   alt: string;
@@ -19,6 +26,7 @@ export interface PhotoGalleryProps {
   title: string;
   images: GalleryImage[];
   layout?: GalleryLayout;
+  mosaicDirection?: MosaicDirection;
   columns?: 2 | 3 | 4;
   showCaptions?: boolean;
   revealCaption?: boolean;

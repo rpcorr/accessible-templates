@@ -11,7 +11,8 @@ export function PhotoGalleryPage() {
         viewing larger images, hover zoom, hover lift effects, image overlays,
         fade-in animations on scroll, staggered entrance animations, animated
         category filter transitions, manual photo deck navigation, automatic
-        slideshow playback, and mosaic image transitions.
+        slideshow playback, and five configurable mosaic tile-reveal options,
+        including four directions and a randomized sequence.
       </p>
 
       <p>
@@ -71,8 +72,10 @@ export function PhotoGalleryPage() {
             within a landscape 3:2 presentation.
           </li>
           <li>
-            Supports a randomized mosaic tile reveal transition when changing
-            photographs in the mosaic layout.
+            Supports five configurable mosaic tile-reveal options through the{' '}
+            <code>mosaicDirection</code> prop: top-to-bottom, bottom-to-top,
+            left-to-right, right-to-left, and random. The default direction is
+            top-to-bottom.
           </li>
           <li>
             Supports mosaic transitions during manual navigation and automatic
@@ -216,8 +219,11 @@ export function PhotoGalleryPage() {
 
         <p>
           Use the mosaic layout when a single-image presentation with a
-          distinctive tile reveal effect is desired. The transition can be used
-          with manual navigation and automatic slideshow playback.
+          tile-reveal effect is desired. Configure the{' '}
+          <code>mosaicDirection</code> prop to select top-to-bottom,
+          bottom-to-top, left-to-right, right-to-left, or random for a shuffled
+          tile sequence. The transition works with manual navigation and
+          automatic slideshow playback.
         </p>
 
         <p>
@@ -251,7 +257,8 @@ export function PhotoGalleryPage() {
           Explore the examples below to see the different layouts, configurable
           columns, captions, caption reveal, category filtering and animated
           filter transitions, photo deck navigation, automatic slideshow
-          playback, mosaic gallery transitions, lightbox functionality, hover
+          playback, mosaic galleries demonstrating four directional tile-reveal
+          transitions and randomized tile reveals, lightbox functionality, hover
           zoom, hover lift, image overlays, fade-in animations, staggered
           entrance animations, and responsive behaviour.
         </p>
