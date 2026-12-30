@@ -151,9 +151,9 @@ export function PhotoGallery({
           } ${
             layout !== 'deck' && layout !== 'mosaic' ? styles[layout] : ''
           } ${hoverZoom ? styles.hoverZoom : ''}
-  ${hoverLift ? styles.hoverLift : ''}
-  ${revealCaption ? styles.revealCaption : ''}
-  ${animateFilterChanges ? styles.filterAnimation : ''}`}
+            ${hoverLift ? styles.hoverLift : ''}
+            ${revealCaption ? styles.revealCaption : ''}
+            ${animateFilterChanges ? styles.filterAnimation : ''}`}
           style={{ '--gallery-columns': columns } as React.CSSProperties}
         >
           {layout === 'deck' || layout === 'mosaic' ? (
