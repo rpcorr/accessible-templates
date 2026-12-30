@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 
-import type { GalleryLayout } from '../PhotoGalleryTypes';
+import type { GalleryLayout, MosaicDirection } from '../PhotoGalleryTypes';
 import { createMosaicTileOrder } from '../utils/mosaicUtils';
 
 interface UseDeckControllerOptions {
@@ -8,6 +8,7 @@ interface UseDeckControllerOptions {
   deckMode: 'manual' | 'automatic';
   deckInterval: number;
   imageCount: number;
+  mosaicDirection: MosaicDirection;
 }
 
 export function useDeckController({
@@ -15,6 +16,7 @@ export function useDeckController({
   deckMode,
   deckInterval,
   imageCount,
+  mosaicDirection,
 }: UseDeckControllerOptions) {
   const [deckIndex, setDeckIndex] = useState(0);
   const [isDeckManuallyPaused, setIsDeckManuallyPaused] = useState(false);
@@ -41,7 +43,7 @@ export function useDeckController({
     }
 
     if (layout === 'mosaic') {
-      setMosaicTileOrder(createMosaicTileOrder());
+      setMosaicTileOrder(createMosaicTileOrder(mosaicDirection));
     }
 
     setDeckDirection('next');
@@ -59,7 +61,7 @@ export function useDeckController({
     }
 
     if (layout === 'mosaic') {
-      setMosaicTileOrder(createMosaicTileOrder());
+      setMosaicTileOrder(createMosaicTileOrder(mosaicDirection));
     }
 
     setDeckDirection('previous');
@@ -100,7 +102,7 @@ export function useDeckController({
           setDeckIndex((currentIndex) => (currentIndex + 1) % imageCount);
         } else {
           if (layout === 'mosaic') {
-            setMosaicTileOrder(createMosaicTileOrder());
+            setMosaicTileOrder(createMosaicTileOrder(mosaicDirection));
           }
 
           setDeckDirection('next');
@@ -118,6 +120,7 @@ export function useDeckController({
     isDeckAnimating,
     deckInterval,
     imageCount,
+    mosaicDirection,
   ]);
 
   return {

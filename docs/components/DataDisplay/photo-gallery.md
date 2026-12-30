@@ -1,6 +1,6 @@
 # Photo Gallery
 
-The `PhotoGallery` component provides an accessible way to display collections of photographs in grid, masonry, justified, stacked deck, or mosaic layouts. It supports configurable column counts, optional captions, caption reveal effects, category filtering, animated category filter transitions, an interactive lightbox, image hover zoom, hover lift effects, image overlays, fade-in animations when images enter the viewport, staggered entrance animations, and manual or automatic slideshow playback in the deck layout. The mosaic layout displays one photograph at a time with a randomized tile-reveal transition.
+The `PhotoGallery` component provides an accessible way to display collections of photographs in grid, masonry, justified, stacked deck, or mosaic layouts. It supports configurable column counts, optional captions, caption reveal effects, category filtering, animated category filter transitions, an interactive lightbox, image hover zoom, hover lift effects, image overlays, fade-in animations when images enter the viewport, staggered entrance animations, and manual or automatic slideshow playback in the deck layout. The mosaic layout displays one photograph at a time with a configurable tile-reveal transition, supporting four directional reveal patterns and a randomized tile order.
 
 The component is designed with WCAG 2.2 Level AA accessibility requirements in mind.
 
@@ -24,7 +24,9 @@ The component is designed with WCAG 2.2 Level AA accessibility requirements in m
 - Automatic slideshow pause on mouse hover and keyboard focus.
 - Automatic playback remains paused after keyboard focus leaves the deck until the user explicitly resumes playback.
 - Mosaic gallery layout displaying one photograph at a time.
-- Randomized mosaic tile-reveal transition when changing photographs.
+- Five configurable mosaic tile-reveal options: top-to-bottom, bottom-to-top, left-to-right, right-to-left, and random.
+- Top-to-bottom mosaic transition as the default direction.
+- Randomized tile-reveal order, reshuffled each time the photograph changes when `mosaicDirection="random"`.
 - Reduced-motion support for visual animations and transitions, including automatic deck playback without transition animations and mosaic tile transitions without animation.
 - Keyboard-accessible lightbox controls.
 - Automatic detection of natural image dimensions for justified layouts.
@@ -80,24 +82,25 @@ By default, the gallery displays images in a three-column grid without captions,
 
 ## Props
 
-| Prop                   | Type                                                       | Default    | Description                                                                                           |
-| ---------------------- | ---------------------------------------------------------- | ---------- | ----------------------------------------------------------------------------------------------------- |
-| `title`                | `string`                                                   | Required   | Gallery heading and accessible section label.                                                         |
-| `images`               | `GalleryImage[]`                                           | Required   | Array of images to display.                                                                           |
-| `layout`               | `'grid' \| 'masonry' \| 'justified' \| 'deck' \| 'mosaic'` | `'grid'`   | Controls the gallery layout.                                                                          |
-| `columns`              | `2 \| 3 \| 4`                                              | `3`        | Number of columns for grid and masonry layouts.                                                       |
-| `showCaptions`         | `boolean`                                                  | `false`    | Displays image captions when provided.                                                                |
-| `revealCaption`        | `boolean`                                                  | `false`    | Reveals image captions over the image on hover and keyboard focus.                                    |
-| `enableCategoryFilter` | `boolean`                                                  | `false`    | Enables category filter buttons, including an All option.                                             |
-| `animateFilterChanges` | `boolean`                                                  | `false`    | Enables fade-out and fade-in transitions when changing categories. Requires `enableCategoryFilter`.   |
-| `enableLightbox`       | `boolean`                                                  | `false`    | Allows users to open images in a larger modal view.                                                   |
-| `hoverZoom`            | `boolean`                                                  | `false`    | Enables an image zoom effect on hover and keyboard focus.                                             |
-| `hoverLift`            | `boolean`                                                  | `false`    | Enables an image lift effect with a subtle shadow on hover and keyboard focus.                        |
-| `showOverlay`          | `boolean`                                                  | `false`    | Displays an image title or caption in a visual overlay.                                               |
-| `animateOnView`        | `boolean`                                                  | `false`    | Enables a fade-in animation when images enter the viewport.                                           |
-| `staggerAnimation`     | `boolean`                                                  | `false`    | Enables fade-in animations with sequential delays between images.                                     |
-| `deckMode`             | `'manual' \| 'automatic'`                                  | `'manual'` | Controls whether the deck uses manual navigation or automatic slideshow playback.                     |
-| `deckInterval`         | `number`                                                   | `5000`     | Interval between automatic slideshow advances in milliseconds. Values below 1000 are treated as 1000. |
+| Prop                   | Type                                                                                                                                                                                                                                                                                             | Default           | Description                                                                                                                  |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| `title`                | `string`                                                                                                                                                                                                                                                                                         | Required          | Gallery heading and accessible section label.                                                                                |
+| `images`               | `GalleryImage[]`                                                                                                                                                                                                                                                                                 | Required          | Array of images to display.                                                                                                  |
+| `layout`               | `'grid' \| 'masonry' \| 'justified' \| 'deck' \| 'mosaic'`                                                                                                                                                                                                                                       | `'grid'`          | Controls the gallery layout.                                                                                                 |
+| `mosaicDirection`      | `'top-to-bottom' \| 'bottom-to-top' \| 'left-to-right' \| 'right-to-left' \| 'random' \| 'diagonal-top-left-to-bottom-right' \| 'diagonal-top-right-to-bottom-left' \| 'diagonal-bottom-left-to-top-right' \| 'diagonal-bottom-right-to-top-left' \| 'center-to-corners' \| 'corners-to-center'` | `'top-to-bottom'` | Controls the direction or randomized order in which mosaic tiles reveal the next photograph. Applies when `layout="mosaic"`. |
+| `columns`              | `2 \| 3 \| 4`                                                                                                                                                                                                                                                                                    | `3`               | Number of columns for grid and masonry layouts.                                                                              |
+| `showCaptions`         | `boolean`                                                                                                                                                                                                                                                                                        | `false`           | Displays image captions when provided.                                                                                       |
+| `revealCaption`        | `boolean`                                                                                                                                                                                                                                                                                        | `false`           | Reveals image captions over the image on hover and keyboard focus.                                                           |
+| `enableCategoryFilter` | `boolean`                                                                                                                                                                                                                                                                                        | `false`           | Enables category filter buttons, including an All option.                                                                    |
+| `animateFilterChanges` | `boolean`                                                                                                                                                                                                                                                                                        | `false`           | Enables fade-out and fade-in transitions when changing categories. Requires `enableCategoryFilter`.                          |
+| `enableLightbox`       | `boolean`                                                                                                                                                                                                                                                                                        | `false`           | Allows users to open images in a larger modal view.                                                                          |
+| `hoverZoom`            | `boolean`                                                                                                                                                                                                                                                                                        | `false`           | Enables an image zoom effect on hover and keyboard focus.                                                                    |
+| `hoverLift`            | `boolean`                                                                                                                                                                                                                                                                                        | `false`           | Enables an image lift effect with a subtle shadow on hover and keyboard focus.                                               |
+| `showOverlay`          | `boolean`                                                                                                                                                                                                                                                                                        | `false`           | Displays an image title or caption in a visual overlay.                                                                      |
+| `animateOnView`        | `boolean`                                                                                                                                                                                                                                                                                        | `false`           | Enables a fade-in animation when images enter the viewport.                                                                  |
+| `staggerAnimation`     | `boolean`                                                                                                                                                                                                                                                                                        | `false`           | Enables fade-in animations with sequential delays between images.                                                            |
+| `deckMode`             | `'manual' \| 'automatic'`                                                                                                                                                                                                                                                                        | `'manual'`        | Controls whether the deck uses manual navigation or automatic slideshow playback.                                            |
+| `deckInterval`         | `number`                                                                                                                                                                                                                                                                                         | `5000`            | Interval between automatic slideshow advances in milliseconds. Values below 1000 are treated as 1000.                        |
 
 ## GalleryImage Interface
 
@@ -208,17 +211,57 @@ Manual Previous and Next navigation remains available in automatic mode.
 
 ### Mosaic
 
-The mosaic layout displays one photograph at a time within a landscape 3:2 presentation. When the displayed photograph changes, a randomized mosaic of square tiles fades away to reveal the next image.
+The mosaic layout displays one photograph at a time within a landscape 3:2 presentation. When the displayed photograph changes, a grid of square tiles fades away in a configurable direction to reveal the next image.
+
+The `mosaicDirection` prop controls the order in which the tiles reveal the next photograph. It supports 11 transition patterns:
+
+| Direction                           | Transition                                                                                                               |
+| ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `top-to-bottom`                     | Tiles reveal the next photograph row by row, starting at the top.                                                        |
+| `bottom-to-top`                     | Tiles reveal the next photograph row by row, starting at the bottom.                                                     |
+| `left-to-right`                     | Tiles reveal the next photograph column by column, starting at the left.                                                 |
+| `right-to-left`                     | Tiles reveal the next photograph column by column, starting at the right.                                                |
+| `random`                            | Tiles reveal the next photograph in a newly shuffled sequence.                                                           |
+| `diagonal-top-left-to-bottom-right` | Tiles reveal the photograph diagonally, starting at the top-left corner and progressing towards the bottom-right corner. |
+| `diagonal-top-right-to-bottom-left` | Tiles reveal the photograph diagonally, starting at the top-right corner and progressing towards the bottom-left corner. |
+| `diagonal-bottom-left-to-top-right` | Tiles reveal the photograph diagonally, starting at the bottom-left corner and progressing towards the top-right corner. |
+| `diagonal-bottom-right-to-top-left` | Tiles reveal the photograph diagonally, starting at the bottom-right corner and progressing towards the top-left corner. |
+| `center-to-corners`                 | Tiles reveal the photograph outward from the centre towards all four corners.                                            |
+| `corners-to-center`                 | Tiles reveal the photograph inward from all four corners towards the centre.                                             |
+
+The default direction is `top-to-bottom`.
+
+Each transition uses all 96 mosaic tiles. Random ordering is reshuffled for each transition.
 
 ```tsx
-<PhotoGallery title="Mosaic Nature Gallery" images={images} layout="mosaic" />
+<PhotoGallery
+  title="Mosaic Nature Gallery"
+  images={images}
+  layout="mosaic"
+  mosaicDirection="bottom-to-top"
+/>
+
+<PhotoGallery
+  title="Diagonal Mosaic Gallery"
+  images={images}
+  layout="mosaic"
+  mosaicDirection="diagonal-top-left-to-bottom-right"
+/>
+
+<PhotoGallery
+  title="Centre-to-Corners Mosaic Gallery"
+  images={images}
+  layout="mosaic"
+  mosaicDirection="center-to-corners"
+/>
+
+<PhotoGallery
+  title="Random Mosaic Gallery"
+  images={images}
+  layout="mosaic"
+  mosaicDirection="random"
+/>
 ```
-
-The mosaic transition uses a grid of tiles that reveal the next photograph through a randomized fading effect.
-
-The transition respects the operating system's reduced-motion preference. When reduced motion is enabled, the tile animation is disabled so that the next image appears without the animated reveal.
-
-The mosaic layout is separate from the stacked deck presentation. It displays a single photograph rather than a stack of cards.
 
 ## Captions
 
@@ -499,7 +542,7 @@ When keyboard focus enters the deck, automatic playback pauses. It remains pause
 - Use masonry layouts when images have varied proportions.
 - Use justified layouts when images should be arranged into rows.
 - Use the deck layout when photographs should be presented as a navigable stack.
-- Use the mosaic layout when photographs should be displayed individually with a tile-reveal transition.
+- Use the mosaic layout when photographs should be displayed individually with a tile-reveal transition. Configure `mosaicDirection` to choose top-to-bottom, bottom-to-top, left-to-right, right-to-left, or random for a shuffled tile order.
 - Provide meaningful alternative text for informative images.
 - Enable captions when additional context is useful.
 - Use caption reveal when captions should appear over images on hover or keyboard focus.
@@ -534,7 +577,7 @@ The Photo Gallery examples demonstrate:
 11. Staggered entrance animation.
 12. Category filtering with animated filter transitions.
 13. Manual deck gallery.
-14. Mosaic gallery with randomized tile-reveal transitions.
+14. Mosaic galleries demonstrating four directional tile-reveal transitions and randomized tile reveals.
 15. Automatic deck slideshow with configurable playback interval and pause/resume controls.
 
 See `PhotoGalleryExamples.tsx` for working examples.

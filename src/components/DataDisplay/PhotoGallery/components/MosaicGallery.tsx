@@ -92,6 +92,8 @@ export function MosaicGallery({
                   style={
                     {
                       '--tile-delay': `${tileIndex * 8}ms`,
+                      gridColumn: (tile % 12) + 1,
+                      gridRow: Math.floor(tile / 12) + 1,
                       backgroundImage: `url("${currentImage.src}")`,
                       backgroundPosition: `${
                         ((tile % 12) / 11) * 100
