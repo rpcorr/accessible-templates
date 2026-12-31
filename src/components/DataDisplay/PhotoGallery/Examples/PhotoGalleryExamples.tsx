@@ -11,6 +11,10 @@ import {
   galleryDeckOptions,
   type GalleryDeckMode,
 } from '../../../../data/photoGalleryDeckOptions';
+import {
+  galleryAnimationOptions,
+  type GalleryAnimationMode,
+} from '../../../../data/photoGalleryAnimationOptions';
 import { Tabs } from '../../../ContentFeedback/Tab';
 import { RadioGroup } from '../../../FormControls/RadioGroup';
 
@@ -25,6 +29,9 @@ export default function PhotoGalleryExamples() {
 
   const [selectedDeckMode, setSelectedDeckMode] =
     useState<GalleryDeckMode>('manual');
+
+  const [selectedAnimationMode, setSelectedAnimationMode] =
+    useState<GalleryAnimationMode>('fade');
 
   return (
     <div className="stack">
@@ -268,35 +275,39 @@ export default function PhotoGalleryExamples() {
             content: (
               <div className="stack">
                 <section className="stack">
-                  <h4>Fade-in on Scroll</h4>
+                  <h4>Gallery Animations</h4>
                   <p>
-                    Images fade into view as they enter the viewport while
-                    scrolling. The animation respects reduced-motion
-                    preferences.
+                    Choose an animation style to explore how photographs appear
+                    as they enter the viewport.
                   </p>
-                  <PhotoGallery
-                    title="Nature Photography"
-                    images={galleryImages}
-                    layout="grid"
-                    columns={3}
-                    animateOnView
-                  />
-                </section>
 
-                <section className="stack">
-                  <h4>Staggered Entrance Animation</h4>
+                  <RadioGroup
+                    label="Gallery animation"
+                    name="gallery-animation"
+                    options={galleryAnimationOptions}
+                    value={selectedAnimationMode}
+                    onChange={(value) =>
+                      setSelectedAnimationMode(value as GalleryAnimationMode)
+                    }
+                    orientation="horizontal"
+                  />
+
                   <p>
-                    Images fade into view sequentially as they enter the
-                    viewport. Each image has a progressively longer delay,
-                    creating a staggered entrance effect. The animation respects
-                    reduced-motion preferences.
+                    {
+                      galleryAnimationOptions.find(
+                        (option) => option.value === selectedAnimationMode,
+                      )?.description
+                    }
                   </p>
+
                   <PhotoGallery
+                    key={selectedAnimationMode}
                     title="Nature Photography"
                     images={galleryImages}
                     layout="grid"
                     columns={3}
-                    staggerAnimation
+                    animateOnView={selectedAnimationMode === 'fade'}
+                    staggerAnimation={selectedAnimationMode === 'stagger'}
                   />
                 </section>
               </div>
