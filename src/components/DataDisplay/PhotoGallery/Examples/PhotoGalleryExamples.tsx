@@ -89,8 +89,8 @@ export default function PhotoGalleryExamples() {
             ),
           },
           {
-            id: 'captions-filtering',
-            label: 'Captions & Filtering',
+            id: 'captions-effects-filtering',
+            label: 'Captions, Effects & Filtering',
             content: (
               <div className="stack">
                 <section className="stack">
