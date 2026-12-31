@@ -1,8 +1,17 @@
+import { useState } from 'react';
 import { PhotoGallery } from '..';
+import type { PhotoGalleryProps } from '../PhotoGalleryTypes';
 import { galleryImages } from '../../../../data/photoGalleryExampleData';
+import { mosaicDirectionOptions } from '../../../../data/photoGalleryMosaicDirections';
 import { Tabs } from '../../../ContentFeedback/Tab';
+import { RadioGroup } from '../../../FormControls/RadioGroup';
 
 export default function PhotoGalleryExamples() {
+  const [selectedMosaicDirection, setSelectedMosaicDirection] =
+    useState<NonNullable<PhotoGalleryProps['mosaicDirection']>>(
+      'top-to-bottom',
+    );
+
   return (
     <div className="stack">
       <Tabs
@@ -183,162 +192,40 @@ export default function PhotoGalleryExamples() {
             content: (
               <div className="stack">
                 <section className="stack">
-                  <h4>Mosaic Gallery — Top to Bottom</h4>
+                  <h4>Mosaic Gallery</h4>
                   <p>
-                    Reveal the incoming photograph through fading mosaic tiles,
-                    progressing row by row from the top to the bottom. Supports
-                    manual navigation and automatic playback.
+                    Choose a transition direction to see how the incoming
+                    photograph is revealed through the mosaic tiles.
                   </p>
-                  <PhotoGallery
-                    title="Top-to-Bottom Mosaic Gallery"
-                    images={galleryImages}
-                    layout="mosaic"
-                    mosaicDirection="top-to-bottom"
-                  />
-                </section>
 
-                <section className="stack">
-                  <h4>Mosaic Gallery — Bottom to Top</h4>
-                  <p>
-                    Reveal the incoming photograph through fading mosaic tiles,
-                    progressing row by row from the bottom to the top.
-                  </p>
-                  <PhotoGallery
-                    title="Bottom-to-Top Mosaic Gallery"
-                    images={galleryImages}
-                    layout="mosaic"
-                    mosaicDirection="bottom-to-top"
+                  <RadioGroup
+                    label="Mosaic transition direction"
+                    name="mosaic-direction"
+                    options={mosaicDirectionOptions}
+                    value={selectedMosaicDirection}
+                    onChange={(value) =>
+                      setSelectedMosaicDirection(
+                        value as NonNullable<
+                          PhotoGalleryProps['mosaicDirection']
+                        >,
+                      )
+                    }
+                    orientation="horizontal"
                   />
-                </section>
 
-                <section className="stack">
-                  <h4>Mosaic Gallery — Left to Right</h4>
                   <p>
-                    Reveal the incoming photograph through fading mosaic tiles,
-                    progressing column by column from the left to the right.
+                    {
+                      mosaicDirectionOptions.find(
+                        (option) => option.value === selectedMosaicDirection,
+                      )?.description
+                    }
                   </p>
-                  <PhotoGallery
-                    title="Left-to-Right Mosaic Gallery"
-                    images={galleryImages}
-                    layout="mosaic"
-                    mosaicDirection="left-to-right"
-                  />
-                </section>
 
-                <section className="stack">
-                  <h4>Mosaic Gallery — Right to Left</h4>
-                  <p>
-                    Reveal the incoming photograph through fading mosaic tiles,
-                    progressing column by column from the right to the left.
-                  </p>
                   <PhotoGallery
-                    title="Right-to-Left Mosaic Gallery"
+                    title="Mosaic Transition Gallery"
                     images={galleryImages}
                     layout="mosaic"
-                    mosaicDirection="right-to-left"
-                  />
-                </section>
-
-                <section className="stack">
-                  <h4>Mosaic Gallery — Random</h4>
-                  <p>
-                    Reveal the incoming photograph through fading mosaic tiles
-                    in a randomized sequence. Each transition uses a newly
-                    shuffled tile order. Supports manual navigation and
-                    automatic playback.
-                  </p>
-                  <PhotoGallery
-                    title="Random Mosaic Gallery"
-                    images={galleryImages}
-                    layout="mosaic"
-                    mosaicDirection="random"
-                  />
-                </section>
-                <section className="stack">
-                  <h4>Mosaic Gallery — Diagonal Top Left to Bottom Right</h4>
-                  <p>
-                    Reveal the incoming photograph through fading mosaic tiles,
-                    sweeping diagonally from the top-left corner to the
-                    bottom-right corner.
-                  </p>
-                  <PhotoGallery
-                    title="Diagonal Top-Left-to-Bottom-Right Mosaic Gallery"
-                    images={galleryImages}
-                    layout="mosaic"
-                    mosaicDirection="diagonal-top-left-to-bottom-right"
-                  />
-                </section>
-
-                <section className="stack">
-                  <h4>Mosaic Gallery — Diagonal Top Right to Bottom Left</h4>
-                  <p>
-                    Reveal the incoming photograph through fading mosaic tiles,
-                    sweeping diagonally from the top-right corner to the
-                    bottom-left corner.
-                  </p>
-                  <PhotoGallery
-                    title="Diagonal Top-Right-to-Bottom-Left Mosaic Gallery"
-                    images={galleryImages}
-                    layout="mosaic"
-                    mosaicDirection="diagonal-top-right-to-bottom-left"
-                  />
-                </section>
-
-                <section className="stack">
-                  <h4>Mosaic Gallery — Diagonal Bottom Left to Top Right</h4>
-                  <p>
-                    Reveal the incoming photograph through fading mosaic tiles,
-                    sweeping diagonally from the bottom-left corner to the
-                    top-right corner.
-                  </p>
-                  <PhotoGallery
-                    title="Diagonal Bottom-Left-to-Top-Right Mosaic Gallery"
-                    images={galleryImages}
-                    layout="mosaic"
-                    mosaicDirection="diagonal-bottom-left-to-top-right"
-                  />
-                </section>
-
-                <section className="stack">
-                  <h4>Mosaic Gallery — Diagonal Bottom Right to Top Left</h4>
-                  <p>
-                    Reveal the incoming photograph through fading mosaic tiles,
-                    sweeping diagonally from the bottom-right corner to the
-                    top-left corner.
-                  </p>
-                  <PhotoGallery
-                    title="Diagonal Bottom-Right-to-Top-Left Mosaic Gallery"
-                    images={galleryImages}
-                    layout="mosaic"
-                    mosaicDirection="diagonal-bottom-right-to-top-left"
-                  />
-                </section>
-
-                <section className="stack">
-                  <h4>Mosaic Gallery — Centre to Corners</h4>
-                  <p>
-                    Reveal the incoming photograph through fading mosaic tiles,
-                    expanding outward from the centre towards all four corners.
-                  </p>
-                  <PhotoGallery
-                    title="Centre-to-Corners Mosaic Gallery"
-                    images={galleryImages}
-                    layout="mosaic"
-                    mosaicDirection="center-to-corners"
-                  />
-                </section>
-
-                <section className="stack">
-                  <h4>Mosaic Gallery — Corners to Centre</h4>
-                  <p>
-                    Reveal the incoming photograph through fading mosaic tiles,
-                    moving inward from all four corners towards the centre.
-                  </p>
-                  <PhotoGallery
-                    title="Corners-to-Centre Mosaic Gallery"
-                    images={galleryImages}
-                    layout="mosaic"
-                    mosaicDirection="corners-to-center"
+                    mosaicDirection={selectedMosaicDirection}
                   />
                 </section>
               </div>
