@@ -7,6 +7,10 @@ import {
   galleryEffectOptions,
   type GalleryEffect,
 } from '../../../../data/photoGalleryEffectOptions';
+import {
+  galleryDeckOptions,
+  type GalleryDeckMode,
+} from '../../../../data/photoGalleryDeckOptions';
 import { Tabs } from '../../../ContentFeedback/Tab';
 import { RadioGroup } from '../../../FormControls/RadioGroup';
 
@@ -18,6 +22,9 @@ export default function PhotoGalleryExamples() {
 
   const [selectedGalleryEffect, setSelectedGalleryEffect] =
     useState<GalleryEffect>('hoverZoom');
+
+  const [selectedDeckMode, setSelectedDeckMode] =
+    useState<GalleryDeckMode>('manual');
 
   return (
     <div className="stack">
@@ -219,32 +226,36 @@ export default function PhotoGalleryExamples() {
             content: (
               <div className="stack">
                 <section className="stack">
-                  <h4>Deck Gallery</h4>
+                  <h4>Photo Deck</h4>
                   <p>
-                    Display photographs in a stacked deck, with the current
-                    image prominently displayed above the others. Users can move
-                    through the collection using the Previous and Next controls.
+                    Choose manual navigation or automatic slideshow playback to
+                    explore the stacked photo deck.
                   </p>
+
+                  <RadioGroup
+                    label="Photo deck playback mode"
+                    name="photo-deck-mode"
+                    options={galleryDeckOptions}
+                    value={selectedDeckMode}
+                    onChange={(value) =>
+                      setSelectedDeckMode(value as GalleryDeckMode)
+                    }
+                    orientation="horizontal"
+                  />
+
+                  <p>
+                    {
+                      galleryDeckOptions.find(
+                        (option) => option.value === selectedDeckMode,
+                      )?.description
+                    }
+                  </p>
+
                   <PhotoGallery
                     title="Nature Photography"
                     images={galleryImages}
                     layout="deck"
-                  />
-                </section>
-
-                <section className="stack">
-                  <h4>Automatic Deck Slideshow</h4>
-                  <p>
-                    Automatically advance through photographs at a configurable
-                    interval. Users can pause and resume playback using the
-                    accessible Play and Pause controls. The slideshow respects
-                    reduced-motion preferences.
-                  </p>
-                  <PhotoGallery
-                    title="Automatic Nature Slideshow"
-                    images={galleryImages}
-                    layout="deck"
-                    deckMode="automatic"
+                    deckMode={selectedDeckMode}
                     deckInterval={3000}
                   />
                 </section>
