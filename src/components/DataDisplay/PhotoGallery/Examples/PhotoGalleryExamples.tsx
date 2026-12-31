@@ -5,8 +5,6 @@ import { Tabs } from '../../../ContentFeedback/Tab';
 export default function PhotoGalleryExamples() {
   return (
     <div className="stack">
-      <h3>Examples</h3>
-
       <Tabs
         tabs={[
           {
@@ -75,8 +73,8 @@ export default function PhotoGalleryExamples() {
             ),
           },
           {
-            id: 'viewing',
-            label: 'Viewing & Interaction',
+            id: 'captions-filtering',
+            label: 'Captions & Filtering',
             content: (
               <div className="stack">
                 <section className="stack">
@@ -176,40 +174,14 @@ export default function PhotoGalleryExamples() {
                     enableLightbox
                   />
                 </section>
-
-                <section className="stack">
-                  <h4>Deck Gallery</h4>
-                  <p>
-                    Display photographs in a stacked deck, with the current
-                    image prominently displayed above the others. Users can move
-                    through the collection using the Previous and Next controls.
-                    The layout also supports automatic slideshow playback when
-                    enabled.
-                  </p>
-                  <PhotoGallery
-                    title="Nature Photography"
-                    images={galleryImages}
-                    layout="deck"
-                  />
-                </section>
-
-                <section className="stack">
-                  <h4>Automatic Deck Slideshow</h4>
-                  <p>
-                    Automatically advance through photographs at a configurable
-                    interval. Users can pause and resume playback using the
-                    accessible Play and Pause controls. The slideshow respects
-                    reduced-motion preferences.
-                  </p>
-                  <PhotoGallery
-                    title="Automatic Nature Slideshow"
-                    images={galleryImages}
-                    layout="deck"
-                    deckMode="automatic"
-                    deckInterval={3000}
-                  />
-                </section>
-
+              </div>
+            ),
+          },
+          {
+            id: 'mosaic',
+            label: 'Mosaic Transitions',
+            content: (
+              <div className="stack">
                 <section className="stack">
                   <h4>Mosaic Gallery — Top to Bottom</h4>
                   <p>
@@ -367,6 +339,44 @@ export default function PhotoGalleryExamples() {
                     images={galleryImages}
                     layout="mosaic"
                     mosaicDirection="corners-to-center"
+                  />
+                </section>
+              </div>
+            ),
+          },
+          {
+            id: 'photo-deck',
+            label: 'Photo Deck',
+            content: (
+              <div className="stack">
+                <section className="stack">
+                  <h4>Deck Gallery</h4>
+                  <p>
+                    Display photographs in a stacked deck, with the current
+                    image prominently displayed above the others. Users can move
+                    through the collection using the Previous and Next controls.
+                  </p>
+                  <PhotoGallery
+                    title="Nature Photography"
+                    images={galleryImages}
+                    layout="deck"
+                  />
+                </section>
+
+                <section className="stack">
+                  <h4>Automatic Deck Slideshow</h4>
+                  <p>
+                    Automatically advance through photographs at a configurable
+                    interval. Users can pause and resume playback using the
+                    accessible Play and Pause controls. The slideshow respects
+                    reduced-motion preferences.
+                  </p>
+                  <PhotoGallery
+                    title="Automatic Nature Slideshow"
+                    images={galleryImages}
+                    layout="deck"
+                    deckMode="automatic"
+                    deckInterval={3000}
                   />
                 </section>
               </div>
