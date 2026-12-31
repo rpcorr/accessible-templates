@@ -2,16 +2,6 @@
 
 ## Accessible Templates – Planned Templates
 
-### 4. Booking Form
-
-**Components:** Date Picker, Date Range Picker, Time Picker and Multi-Step Form.
-
-**Demonstrates:**
-- Selecting individual dates and date ranges.
-- Choosing available appointment or booking times.
-- Guiding users through a multi-step booking process.
-- Validating booking information before proceeding.
-- Reviewing booking details before final submission.
 
 ### 5. Settings Page
 

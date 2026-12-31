@@ -51,19 +51,20 @@ export const templateGroups: TemplateGroup[] = [
       //       'Toast',
       //     ],
       //   },
-      //   {
-      //     name: 'Booking Form',
-      //     path: '/templates/booking-form',
-      //     description:
-      //       'A booking workflow demonstrating date selection, form validation and confirmation.',
-      //     components: [
-      //       'Date Picker',
-      //       'Select',
-      //       'Radio Group',
-      //       'Text Input',
-      //       'Button',
-      //     ],
-      //   },
+      {
+        name: 'Booking Form',
+        path: '/templates/booking-form',
+        description:
+          'An accessible multi-step booking workflow demonstrating appointment and accommodation dates, time selection, form validation, review and confirmation.',
+        components: [
+          'Date Picker',
+          'Date Range Picker',
+          'Time Picker',
+          'Multi-Step Form',
+          'Radio Group',
+          'Text Input',
+        ],
+      },
       //   {
       //     name: 'Job Application Form',
       //     path: '/templates/job-application',

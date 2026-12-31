@@ -317,14 +317,20 @@ export const navigationItems: NavigationItem[] = [
     label: 'Templates',
     children: [
       {
-        id: 'registration-form',
-        label: 'Registration Form',
-        href: '/templates/registration-form',
+        id: 'booking-form',
+        label: 'Booking Form',
+        href: '/templates/booking-form',
       },
+
       {
         id: 'financial-dashboard',
         label: 'Financial Dashboard',
         href: '/templates/financial-dashboard',
+      },
+      {
+        id: 'registration-form',
+        label: 'Registration Form',
+        href: '/templates/registration-form',
       },
       {
         id: 'search-results',

@@ -312,6 +312,18 @@ const NotFoundPage = lazy(() =>
 );
 
 // Templates
+const BookingFormPage = lazy(() =>
+  import('./templates/BookingForm/').then((m) => ({
+    default: m.BookingFormPage,
+  })),
+);
+
+const FinancialDashboardPage = lazy(() =>
+  import('./templates/FinancialDashboard/').then((m) => ({
+    default: m.FinancialDashboardPage,
+  })),
+);
+
 const RegistrationFormPage = lazy(() =>
   import('./templates/RegistrationForm/').then((m) => ({
     default: m.RegistrationFormPage,
@@ -321,12 +333,6 @@ const RegistrationFormPage = lazy(() =>
 const SearchResultsPage = lazy(() =>
   import('./templates/SearchResults/').then((m) => ({
     default: m.SearchResultsPage,
-  })),
-);
-
-const FinancialDashboardPage = lazy(() =>
-  import('./templates/FinancialDashboard/').then((m) => ({
-    default: m.FinancialDashboardPage,
   })),
 );
 
@@ -506,6 +512,16 @@ function App() {
             {/* Templates */}
 
             <Route
+              path="/templates/booking-form"
+              element={<BookingFormPage />}
+            />
+
+            <Route
+              path="/templates/financial-dashboard"
+              element={<FinancialDashboardPage />}
+            />
+
+            <Route
               path="/templates/registration-form"
               element={<RegistrationFormPage />}
             />
@@ -513,11 +529,6 @@ function App() {
             <Route
               path="/templates/search-results-form"
               element={<SearchResultsPage />}
-            />
-
-            <Route
-              path="/templates/financial-dashboard"
-              element={<FinancialDashboardPage />}
             />
 
             <Route path="*" element={<NotFoundPage />} />
