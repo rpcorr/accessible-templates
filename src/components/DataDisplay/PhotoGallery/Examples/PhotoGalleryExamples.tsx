@@ -3,6 +3,10 @@ import { PhotoGallery } from '..';
 import type { PhotoGalleryProps } from '../PhotoGalleryTypes';
 import { galleryImages } from '../../../../data/photoGalleryExampleData';
 import { mosaicDirectionOptions } from '../../../../data/photoGalleryMosaicDirections';
+import {
+  galleryEffectOptions,
+  type GalleryEffect,
+} from '../../../../data/photoGalleryEffectOptions';
 import { Tabs } from '../../../ContentFeedback/Tab';
 import { RadioGroup } from '../../../FormControls/RadioGroup';
 
@@ -11,6 +15,9 @@ export default function PhotoGalleryExamples() {
     useState<NonNullable<PhotoGalleryProps['mosaicDirection']>>(
       'top-to-bottom',
     );
+
+  const [selectedGalleryEffect, setSelectedGalleryEffect] =
+    useState<GalleryEffect>('hoverZoom');
 
   return (
     <div className="stack">
@@ -103,66 +110,41 @@ export default function PhotoGalleryExamples() {
                 </section>
 
                 <section className="stack">
-                  <h4>Image Hover Zoom</h4>
+                  <h4>Image Effects</h4>
                   <p>
-                    Images enlarge slightly when hovered over with a mouse or
-                    focused using the keyboard. The effect respects
-                    reduced-motion preferences.
+                    Choose an image effect to explore how it changes the gallery
+                    presentation.
                   </p>
+
+                  <RadioGroup
+                    label="Image effect"
+                    name="gallery-effect"
+                    options={galleryEffectOptions}
+                    value={selectedGalleryEffect}
+                    onChange={(value) =>
+                      setSelectedGalleryEffect(value as GalleryEffect)
+                    }
+                    orientation="horizontal"
+                  />
+
+                  <p>
+                    {
+                      galleryEffectOptions.find(
+                        (option) => option.value === selectedGalleryEffect,
+                      )?.description
+                    }
+                  </p>
+
                   <PhotoGallery
                     title="Nature Photography"
                     images={galleryImages}
                     layout="grid"
                     columns={3}
                     enableLightbox
-                    hoverZoom
-                  />
-                </section>
-
-                <section className="stack">
-                  <h4>Image Overlay on Hover</h4>
-                  <p>
-                    Display an image title or caption in a dark overlay when
-                    hovering over an image or focusing it with the keyboard.
-                  </p>
-                  <PhotoGallery
-                    title="Nature Photography"
-                    images={galleryImages}
-                    layout="grid"
-                    columns={3}
-                    enableLightbox
-                    showOverlay
-                  />
-                </section>
-
-                <section className="stack">
-                  <h4>Image Hover Lift</h4>
-                  <p>
-                    Images lift slightly and display a subtle shadow when
-                    hovered or keyboard-focused.
-                  </p>
-                  <PhotoGallery
-                    title="Image Hover Lift"
-                    images={galleryImages}
-                    hoverLift
-                    enableLightbox
-                  />
-                </section>
-
-                <section className="stack">
-                  <h4>Caption Reveal</h4>
-                  <p>
-                    Captions slide into view over the bottom of an image when
-                    hovered or keyboard-focused. The effect respects
-                    reduced-motion preferences.
-                  </p>
-                  <PhotoGallery
-                    title="Nature Photography"
-                    images={galleryImages}
-                    layout="grid"
-                    columns={3}
-                    revealCaption
-                    enableLightbox
+                    hoverZoom={selectedGalleryEffect === 'hoverZoom'}
+                    showOverlay={selectedGalleryEffect === 'showOverlay'}
+                    hoverLift={selectedGalleryEffect === 'hoverLift'}
+                    revealCaption={selectedGalleryEffect === 'revealCaption'}
                   />
                 </section>
 
