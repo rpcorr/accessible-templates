@@ -84,3 +84,10 @@
   outline: 2px solid var(--color-danger);
   outline-offset: 2px;
 }
+
+@media (max-width: 640px) {
+  .horizontal {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+}
